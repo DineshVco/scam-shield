@@ -14,7 +14,8 @@ test('rules reference real patterns and have both languages', () => {
   for (const r of K.rules) {
     assert.ok(!ids.has(r.id), `duplicate rule id ${r.id}`); ids.add(r.id);
     for (const k of ['all', 'any', 'none']) for (const p of r.when[k] || []) assert.ok(K.patterns[p], `${r.id} uses missing pattern ${p}`);
-    if (r.when.link) assert.ok(['fake_brand', 'shortener', 'odd', 'unofficial'].includes(r.when.link), `${r.id} bad link condition`);
+    if (r.when.link) assert.ok(['fake_brand', 'shortener', 'odd', 'unofficial', 'unofficial_phone'].includes(r.when.link), `${r.id} bad link condition`);
+    if (r.when.phone) assert.equal(r.when.phone, 'unofficial_phone');
     assert.ok((r.when.all || r.when.any || r.when.link), `${r.id} has no condition`);
     for (const lang of ['en', 'ms']) assert.equal(r.text[lang]?.length, 2, `${r.id} text.${lang}`);
     assert.ok(r.weight > 0 && r.weight <= 70, `${r.id} weight`);

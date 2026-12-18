@@ -2,11 +2,11 @@
  "version": 2,
  "updated": "2026-12-18",
  "patterns": {
-  "secretCode": "\\b(otp|tac|pin (number|nombor|kad|card|bank)|nombor pin|kata laluan|password|kod pengesahan|kod keselamatan|verification code|security code|kod 6 digit|6[- ]digit code)\\b",
+  "secretCode": "\\b(otp|tac|pin (number|nombor|kad|card|bank)|nombor pin|kod pin|kata laluan (bank|akaun|perbankan|maybank2u|m2u|ewallet)|(banking|bank|account|akaun|login|maybank2u|m2u|ewallet|online banking) (password|kata laluan)|your password|kata laluan anda|kod pengesahan|kod keselamatan|verification code|security code|(kod|code) 6 digit|6[- ]digit (code|kod)|kod 6-digit|(code|kod) (we|kami|yang) (just )?(sent|hantar|dihantar))\\b",
   "askVerb": "\\b(beri|berikan|bagi|hantar|hantarkan|send|share|kongsi|kongsikan|forward|reply|balas|sebut|sebutkan|tell me|provide|key in|masukkan|isi|type|bacakan|read out)\\b",
   "dontShare": "\\b(jangan|tidak boleh|do not|don't|never|jgn)\\s+(\\w+\\s+){0,2}(kongsi|kongsikan|beri|berikan|dedahkan|share|disclose|reveal|bagi|beritahu|give)\\b",
   "authority": "\\b(polis|pdrm|bukit aman|balai polis|inspektor|inspector|sarjan|lhdn|lembaga hasil|bank negara|bnm|sprm|macc|mahkamah|court|kastam|customs|imigresen|immigration|jpj|kkm|pegawai penyiasat|investigating officer|pejabat peguam|majistret|magistrate)\\b",
-  "threat": "\\b(waran tangkap|arrest warrant|warrant|ditangkap|ditahan|akan ditahan|tindakan undang[- ]undang|legal action|saman|pengubahan wang haram|money laundering|akaun (anda )?(akan )?(dibekukan|disekat|digantung|ditutup)|account (will be |has been |is )?(frozen|blocked|suspended|closed|deactivated)|dibekukan|disekat|blacklist|senarai hitam|kes jenayah|criminal case|terlibat dalam kes)\\b",
+  "threat": "\\b(waran tangkap|arrest warrant|warrant|ditangkap|ditahan|akan ditahan|tindakan undang[- ]undang|legal action|kes saman|waran|pengubahan wang haram|money laundering|akaun (anda )?(akan )?(dibekukan|disekat|digantung|ditutup)|account (will be |has been |is )?(frozen|blocked|suspended|closed|deactivated)|dibekukan|disekat|blacklist|senarai hitam|kes jenayah|tindakan mahkamah|court action|dibawa ke mahkamah|deleted|dipadam|will be terminated|akan dipotong|bekalan (akan )?dipotong|ditamatkan|locked|dikunci|deactivated|digantung||criminal case|terlibat dalam kes)\\b",
   "urgency": "\\b(segera|dengan segera|secepat mungkin|urgent|urgently|immediately|right now|sekarang juga|dalam (masa )?\\d+ (jam|minit|hari)|within \\d+ (hours?|minutes?|days?)|hari ini sahaja|today only|peluang terakhir|last chance|final notice|notis terakhir|amaran terakhir|before it expires|sebelum tamat|expires? (today|tonight|soon))\\b",
   "moneyVerb": "\\b(transfer|pindahkan|pindah wang|bayar|bayaran|pay|payment|deposit|masukkan (wang|duit)|bank in|bank-in|yuran|fee|caj|charges?|topup|top up|tambah nilai)\\b",
   "safeAccount": "\\b(akaun selamat|safe account|akaun sementara|temporary account|akaun pihak ketiga|third[- ]party account|akaun peribadi pegawai|akaun amanah|trust account|akaun yang (kami|saya) berikan)\\b",
@@ -14,18 +14,18 @@
   "accountNumber": "\\b\\d{10,16}\\b|\\b\\d{4}[- ]\\d{4}[- ]\\d{2,8}\\b",
   "parcelWord": "\\b(bungkusan|parcel|package|penghantaran|delivery|pos laju|poslaju|kurier|courier|j&t|ninja ?van|dhl|fedex|kastam)\\b",
   "parcelProblem": "\\b(tertahan|ditahan|gagal|failed|held|on hold|alamat tidak lengkap|incomplete address|redelivery|hantar semula|tidak dapat dihantar|could not be delivered|unable to deliver|caj tambahan|additional (fee|charge)|duti|duty)\\b",
-  "prizeLead": "\\b(tahniah|congratulations|congrats|anda (telah )?(menang|terpilih)|you (have )?(won|been selected)|pemenang|winner)\\b",
+  "prizeLead": "\\b(tahniah|congratulations|congrats|anda (telah )?(menang|terpilih)|you (have )?(won|been selected)|pemenang|winner|selamat! anda layak|you won|anda menang|terpilih untuk menerima|selected to receive)\\b",
   "prizeThing": "\\b(hadiah|prize|cabutan bertuah|lucky draw|ganjaran|reward|baucar|voucher|wang tunai|cash prize|iphone|percuma|free gift|claim|tuntut)\\b",
   "returnWord": "\\b(pulangan|return|returns|untung|profit|keuntungan|dividen|dividend|komisen|commission)\\b",
   "returnPromise": "\\b(\\d{1,3}\\s?%|dijamin|guaranteed|tanpa risiko|no risk|risk[- ]free|pendapatan pasif|passive income|double your|gandakan)\\b",
   "investThing": "\\b(pelaburan|invest|investment|crypto|kripto|bitcoin|usdt|forex|emas digital|digital gold|saham|trading|pakej pelaburan|investment package|skim)\\b",
-  "jobLead": "\\b(kerja dari rumah|work from home|wfh|part[- ]?time|sambilan|kerja kosong|job offer|tawaran kerja|freelance|online job|kerja online)\\b",
-  "jobBait": "\\b(rm ?\\d+ ?(sehari|per day|a day|daily|sejam|per hour|an hour|seminggu|per week)|like (and|&) follow|like video|follow (akaun|account)|tugasan|task|tasks|review produk|product review|rating|komisen|commission|tiada pengalaman|no experience)\\b",
-  "familyWho": "\\b(mak|ibu|ayah|abah|bapa|anak|abang|kakak|adik|mum|mom|mummy|dad|daddy|son|daughter|amma|appa)\\b",
-  "newNumber": "\\b(nombor baru|no baru|new number|tukar nombor|changed my number|telefon rosak|phone rosak|phone (is )?broken|lost my phone|hilang telefon|phone hilang|guna phone kawan|this is my new)\\b",
+  "jobLead": "\\b(kerja dari rumah|work from home|wfh|part[- ]?time|sambilan|kerja kosong|job offer|tawaran kerja|freelance|online job|kerja online|from home|dari rumah|remote job|kerja jarak jauh|earn rm ?[\\d,]+|selected for a (remote )?job|you have been hired|anda diterima bekerja)\\b",
+  "jobBait": "\\b(rm ?\\d+ ?(sehari|per day|a day|daily|sejam|per hour|an hour|seminggu|per week|a month|per month|sebulan)|like (and|&) follow|like video|follow (akaun|account)|tugasan|task|tasks|review produk|product review|rating|rate (hotels?|products?|apps?|movies?)|komisen|commission|tiada pengalaman|no experience)\\b",
+  "familyWho": "\\b(mak|ibu|ayah|abah|bapa|anak|abang|kakak|adik|mum|mom|mummy|dad|daddy|son|daughter|amma|appa|bro|sis|beb|bestie|dik|kak|bang|cik|uncle|aunty|kawan|geng|mira|adam)\\b",
+  "newNumber": "\\b(nombor baru|no baru|new number|tukar nombor|changed my number|telefon rosak|phone rosak|phone (is )?broken|lost my phone|hilang telefon|phone hilang|guna phone kawan|this is my new|nombor baru aku|phone lama (hilang|rosak|jatuh)|guna (nombor|phone|telefon) kawan|using (my )?friend'?s phone|phone (saya |aku |mira )?(hilang|rosak|jatuh))\\b",
   "movePlatform": "\\b(telegram|t\\.me|hubungi (saya|kami) di|whatsapp (saya|kami|nombor ini)|add me on|wa\\.me|klik (link|pautan) (ini|di bawah) untuk (chat|whatsapp))\\b",
   "personalInfo": "\\b(no(mbor)? ?ic|ic number|mykad|kad pengenalan|ic depan belakang|front and back of (your )?ic|gambar ic|photo of (your )?ic|selfie (dengan|with) ic|username (and|dan) password|maklumat perbankan|banking details|card number|nombor kad|cvv|tarikh luput kad)\\b",
-  "secrecy": "\\b(jangan beritahu|jangan bagitahu|jgn bagitau|don'?t tell|do not tell|rahsia|sulit|confidential|keep (this|it) (a )?secret|jangan maklumkan)\\b",
+  "secrecy": "\\b(jangan beritahu|jangan bagitahu|jgn bagitau|don'?t tell|do not tell|rahsia|sulit|confidential|keep (this|it) (a )?secret|jangan maklumkan|jangan bagitau|jangan cerita|jangan beritahu (keluarga|sesiapa)|don'?t tell anyone)\\b",
   "apkInstall": "\\b(muat turun aplikasi|download (the |this |our )?app|install (the |this |our )?app|pasang aplikasi|install aplikasi)\\b",
   "apkWord": "\\b[\\w-]+\\.apk\\b|\\bapk\\b",
   "guaranteed": "\\b(guaranteed|dijamin)\\b",
@@ -46,7 +46,22 @@
   "brandSender": "\\b(maybank|maybank2u|cimb|public bank|rhb|hong leong|bank islam|bsn|ambank|gxbank|bank rakyat|touch ?'?n ?go|tng|tng ewallet|boost|grabpay|shopeepay|whatsapp|pdrm|polis|lhdn|hasil|jpj|kwsp|epf|perkeso|pos laju|poslaju|pos malaysia|j&t|ninja ?van|shopee|lazada|maxis|celcom|digi|celcomdigi|unifi|tnb|mysejahtera|mof|kementerian kewangan)\\b",
   "codWord": "\\b(cod|cash on delivery|bayar semasa terima|bayar tunai semasa)\\b",
   "riderWord": "\\b(rider|penghantar|despatch|dispatch|kurier|courier|delivery man|abang (rider|despatch))\\b",
-  "weddingWord": "\\b(jemputan (perkahwinan|kahwin|majlis)|kad jemputan|undangan (perkahwinan|majlis)|wedding invitation|walimatul|majlis perkahwinan)\\b"
+  "weddingWord": "\\b(jemputan (perkahwinan|kahwin|majlis)|kad jemputan|undangan (perkahwinan|majlis)|wedding invitation|walimatul|majlis perkahwinan)\\b",
+  "callVerb": "\\b(hubungi|call|contact|telefon|whatsapp|tekan 1|press 1|press one)\\b",
+  "phoneNumber": "(\\+?6?0\\d{1,2}[- ]?\\d{3,4}[- ]?\\d{4})|\\b(03|1300|1800)[- ]?\\d{2,4}[- ]?\\d{4}\\b",
+  "giftParcel": "\\b(send you a (package|parcel|gift|box)|box of (gold|money|cash|jewel\\w*)|hantar (hadiah|bungkusan|kotak) (kepada|untuk|kat) (anda|awak|you)|parcel (for|untuk) (you|awak|anda)|package (for|to) you|usd ?[\\d,]+|\\$[\\d,]{4,}|us army|united nations|\\bun\\b|oil rig|doktor tentera)\\b",
+  "feeWord": "\\b(clearance|customs|kastam|insurance|insurans|fee|fees|caj|duti|duty|cukai|tax|yuran|bayaran pendahuluan|processing)\\b",
+  "topupWord": "\\b(top ?up|tambah nilai|deposit|isi semula|recharge|bayar (dulu|dahulu))\\b",
+  "taskWord": "\\b(tasks?|tugasan|vip|misi|missions?|unlock|komisen|commission|level \\d|order (task|tugasan)|rate|rating|review)\\b",
+  "dailyReturn": "\\b\\d{1,4} ?% (setiap hari|sehari|per day|daily|a day|setiap minggu|seminggu|per week|weekly|dalam \\d+ (hari|days?)|in \\d+ days?)\\b|\\b\\d{2,4} ?% (return|pulangan|untung|profit)[^.]{0,20}\\b(\\d+ (hari|days?)|seminggu|a week)\\b",
+  "loanBait": "\\b(pinjaman (peribadi|segera|mudah|tanpa)|personal loan|loan approved|lulus dalam \\d+|tanpa dokumen|no documents?|tanpa ctos|without ctos)\\b",
+  "moneyAsk": "\\b(transfer|pindahkan|bayar|tolong bayar|pinjam|loan me|lend me|send me|hantar duit|bank in|top ?up|belanja dulu)\\b",
+  "accountWord": "\\b(akaun|account|lesen|license|kad|card|storage|bil|bill|service|perkhidmatan|bekalan|whatsapp|icloud|instagram|facebook)\\b",
+  "feePay": "\\b(pay rm ?[\\d,]+|bayar rm ?[\\d,]+|bayar yuran|registration fee|yuran pendaftaran|training (kit|fee)|kit latihan|uniform fee|deposit rm ?[\\d,]+|processing fee|yuran (guaman|pemprosesan))\\b",
+  "chargeWord": "\\b(charged|has been charged|dicaj|telah dicaj|transaction of|transaksi (sebanyak|rm)|purchase of rm|pembelian rm|debited|didebitkan)\\b",
+  "notYou": "\\b(if this (was|is) not you|if you did not (make|authori[sz]e)|jika (ini )?bukan anda|jika anda tidak (membuat|melakukan)|not you\\?)\\b",
+  "wrongTransfer": "\\b(accidentally|mistakenly|by mistake|tersalah|tersilap|silap) (sent|transfer(red)?|hantar|masuk(kan)?|pindah(kan)?)\\b",
+  "sendBack": "\\b(transfer it back|send it back|return (it|the money)|pulangkan|hantar (balik|semula)|transfer balik|refund (it|me))\\b"
  },
  "rules": [
   {
@@ -708,6 +723,202 @@
     "https://www.thestar.com.my/news/nation/2026/03/09/beware-of-cod-parcel-scams-on-whatsapp-public-told"
    ],
    "added": "2026-12-18"
+  },
+  {
+   "id": "authority_call",
+   "weight": 25,
+   "when": {
+    "all": [
+     "authority",
+     "callVerb",
+     "phoneNumber"
+    ]
+   },
+   "text": {
+    "en": [
+     "\"Officer\" asks you to call a number",
+     "Scammers fake caller IDs and pose as police, LHDN or court officers. Never call a number from the message. Find the official number yourself."
+    ],
+    "ms": [
+     "\"Pegawai\" suruh anda telefon satu nombor",
+     "Penipu memalsukan ID pemanggil dan menyamar sebagai polis, LHDN atau pegawai mahkamah. Jangan telefon nombor dalam mesej. Cari nombor rasmi sendiri."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/01/25/scammers-using-caller-id-spoofing-to-impersonate-telcos-govt-agencies-says-bukit-aman"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "gift_fee",
+   "weight": 40,
+   "when": {
+    "all": [
+     "giftParcel",
+     "feeWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "A \"gift\" or package that needs a fee",
+     "Love and parcel scams promise gifts, gold or money from overseas, then ask you to pay \"customs\", \"insurance\" or \"clearance\" fees. The package does not exist."
+    ],
+    "ms": [
+     "\"Hadiah\" atau bungkusan yang perlukan bayaran",
+     "Penipuan cinta dan bungkusan menjanjikan hadiah, emas atau wang dari luar negara, kemudian minta bayar caj \"kastam\", \"insurans\" atau \"clearance\". Bungkusan itu tidak wujud."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/01/25/scammers-using-caller-id-spoofing-to-impersonate-telcos-govt-agencies-says-bukit-aman"
+   ],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "task_topup",
+   "weight": 40,
+   "when": {
+    "all": [
+     "topupWord",
+     "taskWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Pay or top up to \"unlock\" tasks or commission",
+     "This is how job-task scams take your money: small payouts first, then \"top up to unlock the next task\". Real jobs never ask you to pay."
+    ],
+    "ms": [
+     "Bayar atau top up untuk \"buka\" tugasan atau komisen",
+     "Beginilah penipuan kerja tugasan mengambil wang anda: bayaran kecil dahulu, kemudian \"top up untuk buka tugasan seterusnya\". Kerja sebenar tidak pernah minta anda bayar."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/04/07/easy-part-time-jobs-now-top-tactic-in-online-scam-wave-says-bukit-aman"
+   ],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "daily_return",
+   "weight": 40,
+   "when": {
+    "all": [
+     "dailyReturn"
+    ]
+   },
+   "text": {
+    "en": [
+     "Promises a % return every day or week",
+     "No legal investment pays a fixed percentage every day or week. This is the sign of a fake investment scheme."
+    ],
+    "ms": [
+     "Janji pulangan % setiap hari atau minggu",
+     "Tiada pelaburan sah yang bayar peratus tetap setiap hari atau minggu. Ini tanda skim pelaburan palsu."
+    ]
+   },
+   "sources": [
+    "https://www.thevibes.com/articles/news/125452/woman-loses-rm119599-in-fake-investment-scam-promising-rm15k-returns-within-two-hours"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "loan_fee",
+   "weight": 40,
+   "when": {
+    "all": [
+     "loanBait",
+     "feeWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Easy loan that needs a fee first",
+     "Licensed lenders do not ask for \"legal\" or \"processing\" fees before giving you a loan. Check lenders on the KPKT or Bank Negara lists."
+    ],
+    "ms": [
+     "Pinjaman mudah yang perlu bayar dahulu",
+     "Pemberi pinjam berlesen tidak minta yuran \"guaman\" atau \"pemprosesan\" sebelum beri pinjaman. Semak pemberi pinjam dalam senarai KPKT atau Bank Negara."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "job_fee",
+   "weight": 40,
+   "when": {
+    "all": [
+     "jobLead",
+     "feePay"
+    ]
+   },
+   "text": {
+    "en": [
+     "A job that asks you to pay",
+     "Real employers never ask you to pay for training kits, registration or deposits. Job offers that need money first are scams."
+    ],
+    "ms": [
+     "Kerja yang minta anda bayar",
+     "Majikan sebenar tidak pernah minta anda bayar kit latihan, pendaftaran atau deposit. Tawaran kerja yang perlu bayar dahulu ialah penipuan."
+    ]
+   },
+   "sources": [
+    "https://www.thevibes.com/articles/news/122477/job-scam-cases-pdrm-received-1537-reports-in-three-months"
+   ],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "fake_alert_call",
+   "weight": 40,
+   "when": {
+    "all": [
+     "chargeWord",
+     "notYou"
+    ],
+    "phone": "unofficial_phone"
+   },
+   "text": {
+    "en": [
+     "Fake \"suspicious transaction\" alert with a number to call",
+     "Scammers send fake card-charge alerts so you call them in a panic. Only call the number on the back of your card or in your bank's app."
+    ],
+    "ms": [
+     "Amaran \"transaksi mencurigakan\" palsu dengan nombor untuk dihubungi",
+     "Penipu hantar amaran caj kad palsu supaya anda panik dan telefon mereka. Hanya telefon nombor di belakang kad atau dalam aplikasi bank anda."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/01/25/scammers-using-caller-id-spoofing-to-impersonate-telcos-govt-agencies-says-bukit-aman"
+   ],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "wrong_transfer",
+   "weight": 40,
+   "when": {
+    "all": [
+     "wrongTransfer",
+     "sendBack"
+    ]
+   },
+   "text": {
+    "en": [
+     "\"I sent money to you by mistake, please send it back\"",
+     "The money may be stolen, and returning it yourself can make you a \"mule\". Don't transfer anything. Ask your bank to handle the reversal."
+    ],
+    "ms": [
+     "\"Saya tersalah transfer, tolong pulangkan\"",
+     "Wang itu mungkin dicuri, dan memulangkannya sendiri boleh jadikan anda \"akaun keldai\". Jangan pindahkan apa-apa. Minta bank anda uruskan."
+    ]
+   },
+   "sources": [
+    "https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity"
+   ],
+   "added": "2026-12-18"
   }
  ],
  "combos": [
@@ -838,6 +1049,120 @@
    }
   },
   {
+   "id": "family_money",
+   "needs": [
+    "new_number"
+   ],
+   "patterns": [
+    "moneyAsk"
+   ],
+   "bonus": 35,
+   "text": {
+    "en": "\"New number\" + asking for money: the classic family impersonation scam.",
+    "ms": "\"Nombor baru\" + minta wang: penipuan menyamar ahli keluarga yang biasa."
+   }
+  },
+  {
+   "id": "prize_fee",
+   "needs": [
+    "prize"
+   ],
+   "patterns": [
+    "feeWord"
+   ],
+   "bonus": 30,
+   "text": {
+    "en": "You \"won\" something but must pay first: a real prize is never like this.",
+    "ms": "Anda \"menang\" tetapi perlu bayar dahulu: hadiah sebenar tidak begini."
+   }
+  },
+  {
+   "id": "prize_link",
+   "needs": [
+    "prize"
+   ],
+   "link": "unofficial",
+   "bonus": 25,
+   "text": {
+    "en": "Prize + a link to claim it: common phishing.",
+    "ms": "Hadiah + pautan untuk tuntut: pancingan data biasa."
+   }
+  },
+  {
+   "id": "threat_ic",
+   "needs": [
+    "threat",
+    "personal_info"
+   ],
+   "bonus": 25,
+   "text": {
+    "en": "Threat + asking for your IC or bank details.",
+    "ms": "Ugutan + minta IC atau maklumat bank anda."
+   }
+  },
+  {
+   "id": "threat_link",
+   "needs": [
+    "threat"
+   ],
+   "link": "unofficial",
+   "bonus": 25,
+   "text": {
+    "en": "A threat about your account + a link to \"fix\" it.",
+    "ms": "Ugutan tentang akaun anda + pautan untuk \"betulkan\"."
+   }
+  },
+  {
+   "id": "officer_threat",
+   "needs": [
+    "authority_call",
+    "threat"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "Fake officer + threat + \"call this number\".",
+    "ms": "Pegawai palsu + ugutan + \"telefon nombor ini\"."
+   }
+  },
+  {
+   "id": "officer_owe",
+   "needs": [
+    "authority_call"
+   ],
+   "patterns": [
+    "owedWord"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "\"You owe money, call our officer\": a known LHDN/court impersonation.",
+    "ms": "\"Anda berhutang, hubungi pegawai kami\": penyamaran LHDN/mahkamah yang biasa."
+   }
+  },
+  {
+   "id": "invest_platform",
+   "needs": [
+    "investment",
+    "move_platform"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "Guaranteed returns + \"join our Telegram group\".",
+    "ms": "Pulangan dijamin + \"sertai group Telegram kami\"."
+   }
+  },
+  {
+   "id": "aid_ic",
+   "needs": [
+    "gov_aid",
+    "personal_info"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "Government aid that asks for your IC: real aid never does this by message.",
+    "ms": "Bantuan kerajaan yang minta IC: bantuan sebenar tidak buat begini melalui mesej."
+   }
+  },
+  {
    "id": "aid_link",
    "needs": [
     "gov_aid"
@@ -943,6 +1268,15 @@
   ],
   "brandTokens": [
    "maybank",
+   "m2u",
+   "icloud",
+   "apple-",
+   "insta",
+   "petronas",
+   "kwsp",
+   "grab-",
+   "unifi",
+   "celcomdigi",
    "cimb",
    "publicbank",
    "pbebank",
@@ -991,6 +1325,8 @@
   ],
   "typoTargets": [
    "whatsapp",
+   "cimbclicks",
+   "icloud",
    "maybank2u",
    "maybank",
    "cimbclicks",
@@ -1004,6 +1340,12 @@
    "poslaju",
    "facebook",
    "instagram"
+  ],
+  "officialPhones": [
+   "1300-88-6688",
+   "03-6204 7788",
+   "03-8911 1000",
+   "997"
   ],
   "shorteners": [
    "bit.ly",
@@ -1215,7 +1557,13 @@
   "STR Fasa 1 akan dikreditkan terus ke akaun bank penerima mulai minggu depan.",
   "Eh tol Duke naik ke? Semalam aku bayar lain macam.",
   "Dah redeem points Boost semalam, dapat kopi free haha",
-  "Can you send me the pin location of the cafe?"
+  "Can you send me the pin location of the cafe?",
+  "Can you share the WiFi password for the office? The new one.",
+  "Weh, nombor baru aku ni, save ya. Phone lama dah rosak.",
+  "Ayah dah bayar saman JPJ semalam guna MyJPJ app, settle dah.",
+  "Maybank: RM50.00 was transferred from your account to ALI BIN ABU on 18/12. If this was not you, call 1300-88-6688.",
+  "Sorry tersalah hantar mesej tadi, abaikan ya.",
+  "Kak, tolong bayar dulu parking, nanti saya ganti."
  ],
  "updates": [
   {
