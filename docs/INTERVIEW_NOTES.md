@@ -8,6 +8,16 @@ Read this before an interview. It covers what you need to explain the project in
 
 (Only say the last sentence once you've actually done it. See "Your homework" below.)
 
+## Version 2 in one paragraph
+
+> "I split the scam knowledge from the code. All patterns, rules, official domains and real examples live in one JSON file, and every rule links to the police, MOF, LHDN or news report it comes from. A scheduled job researches new scams daily, adds patterns, and opens a pull request. Tests check that the data file is valid and that no update causes false alarms on normal messages. I also added a link checker (look-alike domains using edit distance, punycode, fake .gov sites) and a file checker that reads magic bytes to catch APKs disguised as PDFs, Office macros and PDF scripts, all in the browser."
+
+Good follow-ups to be ready for:
+- **Why a JSON data file?** Updates become data changes, not code changes. They're easy to review, easy to test, and safe to automate.
+- **How do you detect "whtasapp"?** Damerau-Levenshtein distance ≤ 2 against a list of brand names, after skipping official domains.
+- **How do you know a file is really an APK?** It's a ZIP whose central directory contains `AndroidManifest.xml` and `classes.dex`, whatever its name says.
+- **Why not upload files to VirusTotal automatically?** Privacy. Files uploaded there can be seen by security companies. We explain that and let the user choose.
+
 ## Key design decisions (and why)
 
 | Decision | Why | Trade-off |
@@ -24,7 +34,7 @@ Read this before an interview. It covers what you need to explain the project in
 ## Questions you might get
 
 **"How do you know it works?"**
-30 automated tests: scam examples that must be caught, and real messages (bank TAC SMS, Shopee shipping, "laporan polis") that must NOT be flagged. CI runs them on every push, and the site only deploys if the tests pass.
+72 automated tests: scam examples that must be caught, and real messages (bank TAC SMS, Shopee shipping, "laporan polis") that must NOT be flagged. CI runs them on every push, and the site only deploys if the tests pass.
 
 **"What about false positives?"**
 I care more about them than most people expect, because if the tool cries wolf, people stop trusting it. That's why single words carry low weight and the score depends on combinations. Example: "Bank in RM50 to my Maybank for futsal" scores "Be careful", which is the right answer: check with your friend first.
