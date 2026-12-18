@@ -1,0 +1,1274 @@
+{
+ "version": 2,
+ "updated": "2026-12-18",
+ "patterns": {
+  "secretCode": "\\b(otp|tac|pin (number|nombor|kad|card|bank)|nombor pin|kata laluan|password|kod pengesahan|kod keselamatan|verification code|security code|kod 6 digit|6[- ]digit code)\\b",
+  "askVerb": "\\b(beri|berikan|bagi|hantar|hantarkan|send|share|kongsi|kongsikan|forward|reply|balas|sebut|sebutkan|tell me|provide|key in|masukkan|isi|type|bacakan|read out)\\b",
+  "dontShare": "\\b(jangan|tidak boleh|do not|don't|never|jgn)\\s+(\\w+\\s+){0,2}(kongsi|kongsikan|beri|berikan|dedahkan|share|disclose|reveal|bagi|beritahu|give)\\b",
+  "authority": "\\b(polis|pdrm|bukit aman|balai polis|inspektor|inspector|sarjan|lhdn|lembaga hasil|bank negara|bnm|sprm|macc|mahkamah|court|kastam|customs|imigresen|immigration|jpj|kkm|pegawai penyiasat|investigating officer|pejabat peguam|majistret|magistrate)\\b",
+  "threat": "\\b(waran tangkap|arrest warrant|warrant|ditangkap|ditahan|akan ditahan|tindakan undang[- ]undang|legal action|saman|pengubahan wang haram|money laundering|akaun (anda )?(akan )?(dibekukan|disekat|digantung|ditutup)|account (will be |has been |is )?(frozen|blocked|suspended|closed|deactivated)|dibekukan|disekat|blacklist|senarai hitam|kes jenayah|criminal case|terlibat dalam kes)\\b",
+  "urgency": "\\b(segera|dengan segera|secepat mungkin|urgent|urgently|immediately|right now|sekarang juga|dalam (masa )?\\d+ (jam|minit|hari)|within \\d+ (hours?|minutes?|days?)|hari ini sahaja|today only|peluang terakhir|last chance|final notice|notis terakhir|amaran terakhir|before it expires|sebelum tamat|expires? (today|tonight|soon))\\b",
+  "moneyVerb": "\\b(transfer|pindahkan|pindah wang|bayar|bayaran|pay|payment|deposit|masukkan (wang|duit)|bank in|bank-in|yuran|fee|caj|charges?|topup|top up|tambah nilai)\\b",
+  "safeAccount": "\\b(akaun selamat|safe account|akaun sementara|temporary account|akaun pihak ketiga|third[- ]party account|akaun peribadi pegawai|akaun amanah|trust account|akaun yang (kami|saya) berikan)\\b",
+  "bankName": "\\b(maybank|cimb|public bank|rhb|hong leong|bank islam|bsn|ambank|affin|alliance bank|bank rakyat|agrobank|uob|ocbc|hsbc|gxbank|tng|touch ?n ?go|boost|grabpay)\\b",
+  "accountNumber": "\\b\\d{10,16}\\b|\\b\\d{4}[- ]\\d{4}[- ]\\d{2,8}\\b",
+  "parcelWord": "\\b(bungkusan|parcel|package|penghantaran|delivery|pos laju|poslaju|kurier|courier|j&t|ninja ?van|dhl|fedex|kastam)\\b",
+  "parcelProblem": "\\b(tertahan|ditahan|gagal|failed|held|on hold|alamat tidak lengkap|incomplete address|redelivery|hantar semula|tidak dapat dihantar|could not be delivered|unable to deliver|caj tambahan|additional (fee|charge)|duti|duty)\\b",
+  "prizeLead": "\\b(tahniah|congratulations|congrats|anda (telah )?(menang|terpilih)|you (have )?(won|been selected)|pemenang|winner)\\b",
+  "prizeThing": "\\b(hadiah|prize|cabutan bertuah|lucky draw|ganjaran|reward|baucar|voucher|wang tunai|cash prize|iphone|percuma|free gift|claim|tuntut)\\b",
+  "returnWord": "\\b(pulangan|return|returns|untung|profit|keuntungan|dividen|dividend|komisen|commission)\\b",
+  "returnPromise": "\\b(\\d{1,3}\\s?%|dijamin|guaranteed|tanpa risiko|no risk|risk[- ]free|pendapatan pasif|passive income|double your|gandakan)\\b",
+  "investThing": "\\b(pelaburan|invest|investment|crypto|kripto|bitcoin|usdt|forex|emas digital|digital gold|saham|trading|pakej pelaburan|investment package|skim)\\b",
+  "jobLead": "\\b(kerja dari rumah|work from home|wfh|part[- ]?time|sambilan|kerja kosong|job offer|tawaran kerja|freelance|online job|kerja online)\\b",
+  "jobBait": "\\b(rm ?\\d+ ?(sehari|per day|a day|daily|sejam|per hour|an hour|seminggu|per week)|like (and|&) follow|like video|follow (akaun|account)|tugasan|task|tasks|review produk|product review|rating|komisen|commission|tiada pengalaman|no experience)\\b",
+  "familyWho": "\\b(mak|ibu|ayah|abah|bapa|anak|abang|kakak|adik|mum|mom|mummy|dad|daddy|son|daughter|amma|appa)\\b",
+  "newNumber": "\\b(nombor baru|no baru|new number|tukar nombor|changed my number|telefon rosak|phone rosak|phone (is )?broken|lost my phone|hilang telefon|phone hilang|guna phone kawan|this is my new)\\b",
+  "movePlatform": "\\b(telegram|t\\.me|hubungi (saya|kami) di|whatsapp (saya|kami|nombor ini)|add me on|wa\\.me|klik (link|pautan) (ini|di bawah) untuk (chat|whatsapp))\\b",
+  "personalInfo": "\\b(no(mbor)? ?ic|ic number|mykad|kad pengenalan|ic depan belakang|front and back of (your )?ic|gambar ic|photo of (your )?ic|selfie (dengan|with) ic|username (and|dan) password|maklumat perbankan|banking details|card number|nombor kad|cvv|tarikh luput kad)\\b",
+  "secrecy": "\\b(jangan beritahu|jangan bagitahu|jgn bagitau|don'?t tell|do not tell|rahsia|sulit|confidential|keep (this|it) (a )?secret|jangan maklumkan)\\b",
+  "apkInstall": "\\b(muat turun aplikasi|download (the |this |our )?app|install (the |this |our )?app|pasang aplikasi|install aplikasi)\\b",
+  "apkWord": "\\b[\\w-]+\\.apk\\b|\\bapk\\b",
+  "guaranteed": "\\b(guaranteed|dijamin)\\b",
+  "fastProfit": "\\b(pulangan|returns?|untung|profit|keuntungan|earn|dapat)\\b[^.]{0,40}\\b(dalam|within|in) (masa )?\\d+ ?(jam|hours?|minit|minutes?)\\b",
+  "settleWord": "\\b(jelaskan (bayaran|saman|tunggakan)|settle (your |the )?(payment|summons|balance)|pay (your |the )?(summons|fine|toll))\\b",
+  "tollWord": "\\b(tol|toll|tolls|saman|summons|kompaun|traffic offen[cs]e|kesalahan trafik|mybayar|myeg|plus highway|lebuh raya)\\b",
+  "owedWord": "\\b(tertunggak|outstanding|unpaid|belum dibayar|tunggakan|overdue|arrears)\\b",
+  "aidWord": "\\b(str|sara|sumbangan tunai rahmah|sumbangan asas rahmah|bantuan (tunai|kerajaan|khas|rahmah|negara)|budi ?95|budi madani|government aid|cash aid|bantuan rm ?\\d+|epemula|ebelia|str bujang)\\b",
+  "claimVerb": "\\b(semak kelayakan|semak status|check (your )?eligibility|confirm (your )?eligibility|sahkan kelayakan|mohon sekarang|apply now|klik|click|tap|tuntut|claim|daftar|register|isi borang|fill in)\\b",
+  "platformName": "\\b(whatsapp|facebook|instagram|telegram|tiktok|google|gmail|apple id|icloud|akaun whatsapp)\\b",
+  "banWord": "\\b(akan disekat|akan diblok|akan disekat secara automatik|banned|will be banned|blocked|will be blocked|suspended|digantung|deactivated|dinyahaktifkan|melanggar|violat(e|ed|ion)|terms of service)\\b",
+  "pointsWord": "\\b(mata ganjaran|reward points?|points?|poin|mata (bonus|ganjaran)|loyalty points?)\\b",
+  "expireWord": "\\b(expir(e|es|ing|ed)|tamat tempoh|akan luput|luput|hangus)\\b",
+  "recoverWord": "\\b(recover(y)? (your )?(lost |scammed )?(money|funds)|dapatkan semula (wang|duit)|pulangkan semula wang|tuntut semula|wang (yang )?(hilang|ditipu)|duit (yang )?(hilang|kena tipu)|refund (your )?lost|fund recovery|kes penipuan anda|your scam case)\\b",
+  "recoverAgent": "\\b(nsrc|997|peguam|lawyer|ejen|agent|pegawai|officer|bank negara|caj|fee|yuran|bayaran pendahuluan|upfront|processing fee|deposit)\\b",
+  "taxWord": "\\b(lhdn|lembaga hasil|hasil|cukai|tax|mytax|irbm)\\b",
+  "refundWord": "\\b(bayaran balik|refund|pulangan cukai|lebihan bayaran|tax rebate|rebat)\\b",
+  "brandSender": "\\b(maybank|maybank2u|cimb|public bank|rhb|hong leong|bank islam|bsn|ambank|gxbank|bank rakyat|touch ?'?n ?go|tng|tng ewallet|boost|grabpay|shopeepay|whatsapp|pdrm|polis|lhdn|hasil|jpj|kwsp|epf|perkeso|pos laju|poslaju|pos malaysia|j&t|ninja ?van|shopee|lazada|maxis|celcom|digi|celcomdigi|unifi|tnb|mysejahtera|mof|kementerian kewangan)\\b",
+  "codWord": "\\b(cod|cash on delivery|bayar semasa terima|bayar tunai semasa)\\b",
+  "riderWord": "\\b(rider|penghantar|despatch|dispatch|kurier|courier|delivery man|abang (rider|despatch))\\b",
+  "weddingWord": "\\b(jemputan (perkahwinan|kahwin|majlis)|kad jemputan|undangan (perkahwinan|majlis)|wedding invitation|walimatul|majlis perkahwinan)\\b"
+ },
+ "rules": [
+  {
+   "id": "secret_code",
+   "weight": 45,
+   "when": {
+    "all": [
+     "secretCode",
+     "askVerb"
+    ],
+    "none": [
+     "dontShare"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks for your OTP / TAC / password",
+     "No bank, police or company will EVER ask for your OTP, TAC or password. Anyone who asks is trying to take money from your account."
+    ],
+    "ms": [
+     "Minta OTP / TAC / kata laluan anda",
+     "Bank, polis atau syarikat TIDAK AKAN minta OTP, TAC atau kata laluan anda. Sesiapa yang minta sedang cuba ambil wang dari akaun anda."
+    ]
+   },
+   "sources": [
+    "https://h5-web.tngdigital.com.my/policies/safetyandsecuritymeasures"
+   ],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "apk_file",
+   "weight": 45,
+   "when": {
+    "any": [
+     "apkWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Sends an .apk app file",
+     "An .apk file installs an app from outside the Play Store. Scammers use these to read your SMS and empty your bank account. Do not open it."
+    ],
+    "ms": [
+     "Hantar fail aplikasi .apk",
+     "Fail .apk memasang aplikasi dari luar Play Store. Penipu guna fail ini untuk baca SMS dan kosongkan akaun bank anda. Jangan buka."
+    ]
+   },
+   "sources": [
+    "https://securelist.com/tria-stealer-collects-sms-data/115295/",
+    "https://www.thevibes.com/articles/news/102258/beware-of-wedding-invites-carrying-malware-says-bukit-aman"
+   ],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "safe_account",
+   "weight": 35,
+   "when": {
+    "all": [
+     "safeAccount"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks you to move money to a \"safe account\"",
+     "There is no such thing as a \"safe account\". Police and Bank Negara never ask you to move your money. This is a classic Macau scam."
+    ],
+    "ms": [
+     "Suruh pindah wang ke \"akaun selamat\"",
+     "Tiada \"akaun selamat\". Polis dan Bank Negara tidak pernah suruh anda pindahkan wang. Ini taktik biasa Macau scam."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "fake_link",
+   "weight": 35,
+   "when": {
+    "link": "fake_brand"
+   },
+   "text": {
+    "en": [
+     "Link pretends to be a bank, courier or government site",
+     "The link uses a well-known name but it is NOT the official website. Fake sites steal your login details."
+    ],
+    "ms": [
+     "Pautan menyamar laman bank, kurier atau kerajaan",
+     "Pautan ini guna nama terkenal tetapi BUKAN laman rasmi. Laman palsu mencuri maklumat log masuk anda."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/true-or-not/2026/01/02/quickcheck-has-whatsapp-been-sending-smses-warning-to-users"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "authority",
+   "weight": 15,
+   "when": {
+    "all": [
+     "authority"
+    ]
+   },
+   "text": {
+    "en": [
+     "Claims to be police, LHDN, Bank Negara or a court",
+     "Scammers often pretend to be officials to scare you. Real officials do not handle cases over WhatsApp or SMS."
+    ],
+    "ms": [
+     "Mengaku polis, LHDN, Bank Negara atau mahkamah",
+     "Penipu selalu menyamar sebagai pegawai untuk menakutkan anda. Pegawai sebenar tidak urus kes melalui WhatsApp atau SMS."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/01/25/scammers-using-caller-id-spoofing-to-impersonate-telcos-govt-agencies-says-bukit-aman"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "threat",
+   "weight": 20,
+   "when": {
+    "all": [
+     "threat"
+    ]
+   },
+   "text": {
+    "en": [
+     "Threatens arrest, legal action or a frozen account",
+     "Threats are used to make you panic so you stop thinking. Hang up and check with the agency yourself, using a number from their official website."
+    ],
+    "ms": [
+     "Ugut tangkap, tindakan undang-undang atau akaun dibekukan",
+     "Ugutan digunakan supaya anda panik dan tidak berfikir. Letak telefon dan semak sendiri dengan agensi, guna nombor dari laman web rasmi mereka."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/01/25/scammers-using-caller-id-spoofing-to-impersonate-telcos-govt-agencies-says-bukit-aman"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "urgency",
+   "weight": 12,
+   "when": {
+    "all": [
+     "urgency"
+    ]
+   },
+   "text": {
+    "en": [
+     "Rushes you (\"now\", \"within 24 hours\")",
+     "Pressure to act fast is a warning sign. A real problem can wait 10 minutes while you check."
+    ],
+    "ms": [
+     "Desak anda (\"segera\", \"dalam 24 jam\")",
+     "Desakan supaya bertindak cepat adalah tanda amaran. Masalah sebenar boleh tunggu 10 minit untuk anda semak."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "money_to_account",
+   "weight": 25,
+   "when": {
+    "all": [
+     "moneyVerb",
+     "accountNumber",
+     "bankName"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks you to transfer money to a bank account",
+     "Before sending money to an account you do not know, check the account number on Semak Mule (semakmule.rmp.gov.my)."
+    ],
+    "ms": [
+     "Minta anda pindahkan wang ke akaun bank",
+     "Sebelum hantar wang ke akaun yang anda tidak kenal, semak nombor akaun di Semak Mule (semakmule.rmp.gov.my)."
+    ]
+   },
+   "sources": [
+    "https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "parcel",
+   "weight": 22,
+   "when": {
+    "all": [
+     "parcelWord",
+     "parcelProblem"
+    ]
+   },
+   "text": {
+    "en": [
+     "Says your parcel is held or failed delivery",
+     "Fake courier messages ask for a small \"fee\" to steal your card details. Check tracking only in the official courier app."
+    ],
+    "ms": [
+     "Kata bungkusan anda tertahan atau gagal dihantar",
+     "Mesej kurier palsu minta \"caj\" kecil untuk curi maklumat kad anda. Semak penjejakan hanya dalam aplikasi rasmi kurier."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/03/09/beware-of-cod-parcel-scams-on-whatsapp-public-told"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "prize",
+   "weight": 25,
+   "when": {
+    "all": [
+     "prizeLead",
+     "prizeThing"
+    ]
+   },
+   "text": {
+    "en": [
+     "Says you won a prize",
+     "If you did not join a contest, you did not win. \"Prizes\" that need a fee or your details are scams."
+    ],
+    "ms": [
+     "Kata anda menang hadiah",
+     "Jika anda tidak masuk peraduan, anda tidak menang. \"Hadiah\" yang perlukan bayaran atau maklumat anda adalah penipuan."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "investment",
+   "weight": 28,
+   "when": {
+    "all": [
+     "returnWord",
+     "returnPromise"
+    ],
+    "any": [
+     "investThing",
+     "guaranteed"
+    ]
+   },
+   "text": {
+    "en": [
+     "Promises high or guaranteed returns",
+     "No real investment can guarantee big profits. Check if the company is licensed on the Securities Commission (SC) website."
+    ],
+    "ms": [
+     "Janji pulangan tinggi atau dijamin",
+     "Tiada pelaburan sebenar boleh jamin untung besar. Semak sama ada syarikat itu berlesen di laman web Suruhanjaya Sekuriti (SC)."
+    ]
+   },
+   "sources": [
+    "https://www.thevibes.com/articles/news/125452/woman-loses-rm119599-in-fake-investment-scam-promising-rm15k-returns-within-two-hours"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "fast_profit",
+   "weight": 40,
+   "when": {
+    "all": [
+     "fastProfit"
+    ]
+   },
+   "text": {
+    "en": [
+     "Promises big money in a few hours",
+     "Real investments cannot turn RM300 into thousands in hours. Police reported a woman who lost RM119,599 to an offer exactly like this."
+    ],
+    "ms": [
+     "Janji untung besar dalam beberapa jam",
+     "Pelaburan sebenar tidak boleh jadikan RM300 kepada ribuan ringgit dalam beberapa jam. Polis melaporkan seorang wanita hilang RM119,599 kerana tawaran seperti ini."
+    ]
+   },
+   "sources": [
+    "https://www.thevibes.com/articles/news/125452/woman-loses-rm119599-in-fake-investment-scam-promising-rm15k-returns-within-two-hours"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "job",
+   "weight": 35,
+   "when": {
+    "all": [
+     "jobLead",
+     "jobBait"
+    ]
+   },
+   "text": {
+    "en": [
+     "Easy online job with high pay",
+     "\"Like and follow\" or \"task\" jobs start by paying you small amounts, then ask you to deposit money to unlock bigger tasks. You lose the deposit."
+    ],
+    "ms": [
+     "Kerja online mudah dengan gaji tinggi",
+     "Kerja \"like dan follow\" atau \"tugasan\" mula dengan bayar sedikit, kemudian minta anda deposit wang untuk tugasan lebih besar. Deposit itu akan hilang."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/04/07/easy-part-time-jobs-now-top-tactic-in-online-scam-wave-says-bukit-aman",
+    "https://www.thevibes.com/articles/news/122477/job-scam-cases-pdrm-received-1537-reports-in-three-months"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "new_number",
+   "weight": 28,
+   "when": {
+    "all": [
+     "familyWho",
+     "newNumber"
+    ]
+   },
+   "text": {
+    "en": [
+     "\"Family member\" with a new number",
+     "Call your family member on their OLD number before sending anything. Scammers pretend to be your child or parent."
+    ],
+    "ms": [
+     "\"Ahli keluarga\" dengan nombor baru",
+     "Telefon ahli keluarga anda di nombor LAMA mereka sebelum hantar apa-apa. Penipu menyamar sebagai anak atau ibu bapa anda."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "personal_info",
+   "weight": 22,
+   "when": {
+    "all": [
+     "personalInfo"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks for your IC, card or banking details",
+     "Your IC photo and card details can be used to open accounts or take loans in your name."
+    ],
+    "ms": [
+     "Minta IC, kad atau maklumat perbankan anda",
+     "Gambar IC dan maklumat kad anda boleh digunakan untuk buka akaun atau ambil pinjaman atas nama anda."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "secrecy",
+   "weight": 15,
+   "when": {
+    "all": [
+     "secrecy"
+    ]
+   },
+   "text": {
+    "en": [
+     "Tells you to keep it secret",
+     "Scammers say \"don't tell anyone\" so family cannot stop you. Always tell someone you trust."
+    ],
+    "ms": [
+     "Suruh anda rahsiakan",
+     "Penipu kata \"jangan beritahu sesiapa\" supaya keluarga tidak dapat halang anda. Sentiasa beritahu orang yang anda percaya."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "move_platform",
+   "weight": 8,
+   "when": {
+    "all": [
+     "movePlatform"
+    ]
+   },
+   "text": {
+    "en": [
+     "Moves the chat to Telegram or another number",
+     "Moving you to another app is a way to avoid platform safety checks."
+    ],
+    "ms": [
+     "Pindahkan chat ke Telegram atau nombor lain",
+     "Memindahkan anda ke aplikasi lain adalah cara untuk elak pemeriksaan keselamatan platform."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "short_link",
+   "weight": 15,
+   "when": {
+    "link": "shortener"
+   },
+   "text": {
+    "en": [
+     "Uses a short link that hides the real website",
+     "Short links (like bit.ly) hide where they go. Do not tap them in messages from people you do not know."
+    ],
+    "ms": [
+     "Guna pautan pendek yang sembunyikan laman sebenar",
+     "Pautan pendek (seperti bit.ly) sembunyikan destinasinya. Jangan tekan dalam mesej daripada orang yang anda tidak kenal."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "odd_link",
+   "weight": 12,
+   "when": {
+    "link": "odd"
+   },
+   "text": {
+    "en": [
+     "Link to an unusual website address",
+     "The website ending (like .xyz or .top) or a number-only address is often used by throwaway scam sites."
+    ],
+    "ms": [
+     "Pautan ke alamat laman web yang luar biasa",
+     "Hujung laman web (seperti .xyz atau .top) atau alamat nombor sahaja sering digunakan oleh laman penipuan sementara."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "app_install",
+   "weight": 15,
+   "when": {
+    "all": [
+     "apkInstall"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks you to download or install an app",
+     "Only install apps from the official Play Store or App Store, never from a link in a message."
+    ],
+    "ms": [
+     "Suruh muat turun atau pasang aplikasi",
+     "Hanya pasang aplikasi dari Play Store atau App Store rasmi, bukan dari pautan dalam mesej."
+    ]
+   },
+   "sources": [],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "toll_summons",
+   "weight": 30,
+   "when": {
+    "all": [
+     "tollWord"
+    ],
+    "any": [
+     "owedWord",
+     "settleWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Unpaid toll or traffic summons notice",
+     "PDRM and JPJ never send payment notices through random links or WhatsApp. Check summons only in the MyBayar or MyJPJ app, and tolls in your Touch 'n Go app."
+    ],
+    "ms": [
+     "Notis tol atau saman trafik tertunggak",
+     "PDRM dan JPJ tidak pernah hantar notis bayaran melalui pautan rawak atau WhatsApp. Semak saman hanya dalam aplikasi MyBayar atau MyJPJ, dan tol dalam aplikasi Touch 'n Go."
+    ]
+   },
+   "sources": [
+    "https://www.thevibes.com/articles/news/117747/cops-warn-public-against-scams-using-pdrm-and-mybayar-names",
+    "https://www.police.gov.sg/Media-Hub/News/2026/02/20260210_phishing_scams_involving_smses_that_impersonate_royal_malaysia_police"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "gov_aid",
+   "weight": 30,
+   "when": {
+    "all": [
+     "aidWord",
+     "claimVerb"
+    ]
+   },
+   "text": {
+    "en": [
+     "Government aid (STR / SARA) you must \"claim\"",
+     "The Ministry of Finance says no STR or SARA applications or payments happen through WhatsApp. Real aid is paid automatically. Only trust websites ending in .gov.my."
+    ],
+    "ms": [
+     "Bantuan kerajaan (STR / SARA) yang perlu \"dituntut\"",
+     "Kementerian Kewangan menyatakan tiada permohonan atau bayaran STR atau SARA dibuat melalui WhatsApp. Bantuan sebenar dibayar secara automatik. Hanya percaya laman yang berakhir dengan .gov.my."
+    ]
+   },
+   "sources": [
+    "https://mof.gov.my/portal/en/component/content/article/viral-str-bujang-2026-sara-on-whatsapp-is-fake-mof",
+    "https://says.com/my/news/crime/beware-of-this-sms-claiming-rm300-sara-payment-its-a-scam",
+    "https://www.thevibes.com/articles/news/107817/public-warned-against-fraudulent-str-links-masquerading-as-government-sites"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "account_ban",
+   "weight": 25,
+   "when": {
+    "all": [
+     "platformName",
+     "banWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Says your WhatsApp or social account will be banned",
+     "WhatsApp does not send SMS warnings or links before blocking an account. These messages lead to fake login pages that steal your account."
+    ],
+    "ms": [
+     "Kata akaun WhatsApp atau media sosial anda akan disekat",
+     "WhatsApp tidak hantar amaran SMS atau pautan sebelum menyekat akaun. Mesej ini membawa ke laman log masuk palsu yang mencuri akaun anda."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/true-or-not/2026/01/02/quickcheck-has-whatsapp-been-sending-smses-warning-to-users",
+    "https://www.lowyat.net/2026/378343/psa-whatsapp-ban-warnings-through-sms-are-fake/"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "reward_points",
+   "weight": 25,
+   "when": {
+    "all": [
+     "pointsWord",
+     "expireWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Reward points \"expiring today\"",
+     "Banks and telcos have warned about fake \"redeem your points\" messages. Check points only inside the official app."
+    ],
+    "ms": [
+     "Mata ganjaran \"tamat tempoh hari ini\"",
+     "Bank dan syarikat telko telah memberi amaran tentang mesej palsu \"tebus mata anda\". Semak mata ganjaran hanya dalam aplikasi rasmi."
+    ]
+   },
+   "sources": [
+    "https://www.theborneopost.com/?p=1240227",
+    "https://www.malaymail.com/news/malaysia/2024/08/26/scam-alert-that-maxis-sms-might-be-phishing-heres-why-you-should-ignore-the-link/148236"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "recovery",
+   "weight": 35,
+   "when": {
+    "all": [
+     "recoverWord"
+    ],
+    "any": [
+     "recoverAgent",
+     "moneyVerb"
+    ]
+   },
+   "text": {
+    "en": [
+     "Offers to recover money you lost to a scam",
+     "Police warn of a \"double scam\": fake recovery agents, sometimes pretending to be NSRC, ask for fees and take more money. NSRC never charges a fee."
+    ],
+    "ms": [
+     "Tawar untuk dapatkan semula wang yang hilang ditipu",
+     "Polis memberi amaran tentang \"penipuan berganda\": ejen pemulihan palsu, kadang-kadang menyamar sebagai NSRC, minta yuran dan ambil lebih banyak wang. NSRC tidak pernah mengenakan bayaran."
+    ]
+   },
+   "sources": [
+    "https://www.malaymail.com/news/malaysia/2026/04/13/pay-more-lose-more-police-warn-of-double-scam-trapping-victims-with-fake-recovery-offers/216147"
+   ],
+   "added": "2026-12-18",
+   "critical": true
+  },
+  {
+   "id": "tax_refund",
+   "weight": 30,
+   "when": {
+    "all": [
+     "taxWord",
+     "refundWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Tax refund message",
+     "LHDN says it has never sent links about refund status. Refunds go straight to your bank account. Check only at mytax.hasil.gov.my."
+    ],
+    "ms": [
+     "Mesej bayaran balik cukai",
+     "LHDN menyatakan ia tidak pernah menghantar pautan tentang status bayaran balik. Bayaran balik terus masuk ke akaun bank anda. Semak hanya di mytax.hasil.gov.my."
+    ]
+   },
+   "sources": [
+    "https://thesun.my/news/malaysia-news/no-links-sent-to-taxpayers-regarding-refund-status-via-mytax-portal-lhdn-hd13237145/",
+    "https://www.hasil.gov.my/en/polisi-portal/peringatan-penipuan/"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "brand_link",
+   "weight": 25,
+   "when": {
+    "all": [
+     "brandSender"
+    ],
+    "link": "unofficial"
+   },
+   "text": {
+    "en": [
+     "A bank, eWallet or agency name with a link",
+     "Malaysian banks and eWallets no longer send links by SMS. Touch 'n Go says it never sends login links. A message like this with a link is almost always fake."
+    ],
+    "ms": [
+     "Nama bank, eWallet atau agensi dengan pautan",
+     "Bank dan eWallet di Malaysia tidak lagi menghantar pautan melalui SMS. Touch 'n Go menyatakan ia tidak pernah hantar pautan log masuk. Mesej seperti ini dengan pautan hampir pasti palsu."
+    ]
+   },
+   "sources": [
+    "https://www.malaymail.com/news/malaysia/2024/08/26/scam-alert-that-maxis-sms-might-be-phishing-heres-why-you-should-ignore-the-link/148236",
+    "https://h5-web.tngdigital.com.my/policies/safetyandsecuritymeasures"
+   ],
+   "added": "2026-12-18"
+  },
+  {
+   "id": "cod_rider",
+   "weight": 22,
+   "when": {
+    "all": [
+     "codWord",
+     "riderWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "\"Rider\" asking you to pay for a COD parcel",
+     "Fake riders message people on WhatsApp to pay for parcels they never ordered. Only pay COD to the rider in person, after you check the order in your shopping app."
+    ],
+    "ms": [
+     "\"Rider\" minta bayar bungkusan COD",
+     "Rider palsu menghantar mesej WhatsApp supaya anda bayar bungkusan yang tidak pernah dipesan. Bayar COD hanya kepada rider secara bersemuka, selepas semak pesanan dalam aplikasi beli-belah anda."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/nation/2026/03/09/beware-of-cod-parcel-scams-on-whatsapp-public-told"
+   ],
+   "added": "2026-12-18"
+  }
+ ],
+ "combos": [
+  {
+   "id": "macau_scam",
+   "needs": [
+    "authority",
+    "threat"
+   ],
+   "bonus": 25,
+   "text": {
+    "en": "Matches the \"Macau scam\" pattern: fake official + threat.",
+    "ms": "Sepadan dengan corak \"Macau scam\": pegawai palsu + ugutan."
+   }
+  },
+  {
+   "id": "macau_scam_money",
+   "needs": [
+    "authority",
+    "money_to_account"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "Fake official asking for money: a known scam pattern.",
+    "ms": "Pegawai palsu minta wang: corak penipuan yang biasa."
+   }
+  },
+  {
+   "id": "pressure_pay",
+   "needs": [
+    "urgency",
+    "money_to_account"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "Pressure + payment request together.",
+    "ms": "Desakan + permintaan bayaran bersama."
+   }
+  },
+  {
+   "id": "link_pressure",
+   "needs": [
+    "urgency",
+    "short_link"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "Pressure + hidden link together.",
+    "ms": "Desakan + pautan tersembunyi bersama."
+   }
+  },
+  {
+   "id": "parcel_link",
+   "needs": [
+    "parcel",
+    "short_link"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "Parcel problem + hidden link: common courier scam.",
+    "ms": "Masalah bungkusan + pautan tersembunyi: penipuan kurier biasa."
+   }
+  },
+  {
+   "id": "job_deposit",
+   "needs": [
+    "job",
+    "money_to_account"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "Job offer that needs a deposit: common job scam.",
+    "ms": "Tawaran kerja yang perlukan deposit: penipuan kerja biasa."
+   }
+  },
+  {
+   "id": "job_telegram",
+   "needs": [
+    "job",
+    "move_platform"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "Easy job + \"chat on Telegram\": common task-scam pattern.",
+    "ms": "Kerja mudah + \"chat di Telegram\": corak penipuan tugasan biasa."
+   }
+  },
+  {
+   "id": "wedding_apk",
+   "needs": [
+    "apk_file"
+   ],
+   "patterns": [
+    "weddingWord"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "Fake wedding invitation app: a known malware trick in Malaysia.",
+    "ms": "Aplikasi kad jemputan kahwin palsu: helah perisian hasad yang biasa di Malaysia."
+   }
+  },
+  {
+   "id": "fast_invest",
+   "needs": [
+    "fast_profit"
+   ],
+   "patterns": [
+    "investThing"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "Investment package + huge profit in hours: a top police-reported scam.",
+    "ms": "Pakej pelaburan + untung besar dalam beberapa jam: penipuan utama yang dilaporkan polis."
+   }
+  },
+  {
+   "id": "cod_pay",
+   "needs": [
+    "cod_rider"
+   ],
+   "patterns": [
+    "moneyVerb"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "A \"rider\" asking you to transfer money before you get the parcel.",
+    "ms": "\"Rider\" minta anda pindahkan wang sebelum terima bungkusan."
+   }
+  },
+  {
+   "id": "aid_link",
+   "needs": [
+    "gov_aid"
+   ],
+   "link": "unofficial",
+   "bonus": 15,
+   "text": {
+    "en": "Government aid + a link that is not .gov.my.",
+    "ms": "Bantuan kerajaan + pautan yang bukan .gov.my."
+   }
+  },
+  {
+   "id": "toll_link",
+   "needs": [
+    "toll_summons"
+   ],
+   "link": "unofficial",
+   "bonus": 15,
+   "text": {
+    "en": "Toll/summons notice + a payment link: matches police warnings.",
+    "ms": "Notis tol/saman + pautan bayaran: sepadan dengan amaran polis."
+   }
+  },
+  {
+   "id": "ban_link",
+   "needs": [
+    "account_ban"
+   ],
+   "link": "unofficial",
+   "bonus": 15,
+   "text": {
+    "en": "Account ban warning + login link: a known account-stealing trick.",
+    "ms": "Amaran akaun disekat + pautan log masuk: helah curi akaun yang biasa."
+   }
+  },
+  {
+   "id": "points_link",
+   "needs": [
+    "reward_points"
+   ],
+   "link": "unofficial",
+   "bonus": 15,
+   "text": {
+    "en": "Points expiring + a link: common bank/telco phishing.",
+    "ms": "Mata tamat tempoh + pautan: pancingan data bank/telko yang biasa."
+   }
+  },
+  {
+   "id": "refund_link",
+   "needs": [
+    "tax_refund"
+   ],
+   "link": "unofficial",
+   "bonus": 15,
+   "text": {
+    "en": "Tax refund + a link: LHDN never does this.",
+    "ms": "Bayaran balik cukai + pautan: LHDN tidak pernah buat begini."
+   }
+  }
+ ],
+ "domains": {
+  "official": [
+   "maybank2u.com.my",
+   "maybank.com",
+   "maybank.com.my",
+   "cimb.com.my",
+   "cimbclicks.com.my",
+   "pbebank.com",
+   "publicbank.com.my",
+   "rhbgroup.com",
+   "hlb.com.my",
+   "bankislam.com",
+   "mybsn.com.my",
+   "ambank.com.my",
+   "gxbank.my",
+   "bankrakyat.com.my",
+   "pos.com.my",
+   "jtexpress.my",
+   "ninjavan.co",
+   "touchngo.com.my",
+   "tngdigital.com.my",
+   "myboost.com.my",
+   "grab.com",
+   "shopee.com.my",
+   "lazada.com.my",
+   "whatsapp.com",
+   "wa.me",
+   "facebook.com",
+   "instagram.com",
+   "telegram.org",
+   "google.com",
+   "apple.com",
+   "maxis.com.my",
+   "celcomdigi.com",
+   "celcom.com.my",
+   "digi.com.my",
+   "unifi.com.my",
+   "tm.com.my",
+   "tnb.com.my",
+   "myeg.com.my",
+   "kwsp.gov.my",
+   "gov.my"
+  ],
+  "brandTokens": [
+   "maybank",
+   "cimb",
+   "publicbank",
+   "pbebank",
+   "rhb",
+   "hongleong",
+   "bankislam",
+   "bsn",
+   "ambank",
+   "gxbank",
+   "bankrakyat",
+   "poslaju",
+   "posmalaysia",
+   "pos-my",
+   "jnt",
+   "ninjavan",
+   "lhdn",
+   "hasil",
+   "mytax",
+   "jpj",
+   "pdrm",
+   "rmp",
+   "mybayar",
+   "bnm",
+   "banknegara",
+   "mysejahtera",
+   "touchngo",
+   "tngdigital",
+   "tng-",
+   "shopee",
+   "lazada",
+   "mykad",
+   "kwsp",
+   "epf",
+   "perkeso",
+   "whatsapp",
+   "maxis",
+   "celcom",
+   "unifi",
+   "tnb",
+   "myeg",
+   "str-",
+   "sara-",
+   "bantuan",
+   "budi95",
+   "mof-"
+  ],
+  "typoTargets": [
+   "whatsapp",
+   "maybank2u",
+   "maybank",
+   "cimbclicks",
+   "touchngo",
+   "tngdigital",
+   "shopee",
+   "lazada",
+   "hasil",
+   "mytax",
+   "mybayar",
+   "poslaju",
+   "facebook",
+   "instagram"
+  ],
+  "shorteners": [
+   "bit.ly",
+   "tinyurl.com",
+   "cutt.ly",
+   "s.id",
+   "t.ly",
+   "rb.gy",
+   "shorturl.at",
+   "is.gd",
+   "ow.ly",
+   "tiny.cc",
+   "shorturl.asia",
+   "urlz.fr",
+   "goo.su",
+   "qrco.de",
+   "linktr.ee"
+  ],
+  "riskyTlds": [
+   "xyz",
+   "top",
+   "click",
+   "icu",
+   "vip",
+   "cyou",
+   "buzz",
+   "rest",
+   "monster",
+   "sbs",
+   "cfd",
+   "live",
+   "online",
+   "site",
+   "shop",
+   "lol",
+   "mom",
+   "bond",
+   "win",
+   "cc"
+  ]
+ },
+ "samples": [
+  {
+   "id": "macau",
+   "expect": "high",
+   "featured": true,
+   "label": {
+    "en": "Police / Macau",
+    "ms": "Polis / Macau"
+   },
+   "text": "Salam, saya Inspektor Rahman dari Ibu Pejabat Polis Bukit Aman. Nombor IC anda terlibat dalam kes pengubahan wang haram dan waran tangkap telah dikeluarkan. Akaun bank anda akan dibekukan dalam 24 jam. Untuk siasatan, sila pindahkan wang anda ke akaun selamat Maybank 5641 2233 9087 dengan segera. Jangan beritahu sesiapa, kes ini sulit.",
+   "basedOn": [
+    "https://www.thestar.com.my/news/nation/2026/01/25/scammers-using-caller-id-spoofing-to-impersonate-telcos-govt-agencies-says-bukit-aman"
+   ]
+  },
+  {
+   "id": "toll",
+   "expect": "high",
+   "featured": true,
+   "label": {
+    "en": "Unpaid toll",
+    "ms": "Tol tertunggak"
+   },
+   "text": "PDRM: Anda mempunyai bayaran tol tertunggak RM48.60. Sila jelaskan segera sebelum saman dikeluarkan: https://mybayar-pdrm-tol.com/bayar",
+   "basedOn": [
+    "https://www.thevibes.com/articles/news/117747/cops-warn-public-against-scams-using-pdrm-and-mybayar-names",
+    "https://www.police.gov.sg/Media-Hub/News/2026/02/20260210_phishing_scams_involving_smses_that_impersonate_royal_malaysia_police"
+   ]
+  },
+  {
+   "id": "str",
+   "expect": "high",
+   "featured": true,
+   "label": {
+    "en": "STR / SARA aid",
+    "ms": "Bantuan STR / SARA"
+   },
+   "text": "STR Bujang 2026 - Permohonan & Bayaran Bantuan SARA RM600 Untuk Yang Layak. Semak kelayakan anda sekarang di https://bantuan-str2026.com sebelum tamat tempoh!",
+   "basedOn": [
+    "https://mof.gov.my/portal/en/component/content/article/viral-str-bujang-2026-sara-on-whatsapp-is-fake-mof",
+    "https://www.thevibes.com/articles/news/107817/public-warned-against-fraudulent-str-links-masquerading-as-government-sites"
+   ]
+  },
+  {
+   "id": "whatsapp_ban",
+   "expect": "high",
+   "featured": false,
+   "label": {
+    "en": "WhatsApp ban",
+    "ms": "WhatsApp disekat"
+   },
+   "text": "WhatsApp: Your account will be automatically blocked within 6 hours due to terms of service violation. Log in to cancel: https://whtasapp-a.com",
+   "basedOn": [
+    "https://www.thestar.com.my/news/true-or-not/2026/01/02/quickcheck-has-whatsapp-been-sending-smses-warning-to-users"
+   ]
+  },
+  {
+   "id": "points",
+   "expect": "high",
+   "featured": false,
+   "label": {
+    "en": "Points expiring",
+    "ms": "Mata ganjaran"
+   },
+   "text": "CIMB Bank reminds you that your 5,340 reward points are expiring today. Redeem now: https://cimb-rewards-my.top",
+   "basedOn": [
+    "https://www.theborneopost.com/?p=1240227"
+   ]
+  },
+  {
+   "id": "parcel",
+   "expect": "high",
+   "featured": true,
+   "label": {
+    "en": "Parcel fee",
+    "ms": "Caj bungkusan"
+   },
+   "text": "PosLaju: Bungkusan anda tertahan kerana alamat tidak lengkap. Sila kemas kini dan bayar caj RM1.99 dalam 24 jam di https://bit.ly/pos-my-redelivery atau bungkusan akan dipulangkan.",
+   "basedOn": [
+    "https://www.thestar.com.my/news/nation/2026/03/09/beware-of-cod-parcel-scams-on-whatsapp-public-told"
+   ]
+  },
+  {
+   "id": "job",
+   "expect": "high",
+   "featured": true,
+   "label": {
+    "en": "Online job",
+    "ms": "Kerja online"
+   },
+   "text": "Hi! We are hiring part-time staff. Work from home, just like & follow TikTok videos and earn RM300 per day. No experience needed! Add me on Telegram @hr_jobs_my to start your first task.",
+   "basedOn": [
+    "https://www.thestar.com.my/news/nation/2026/04/07/easy-part-time-jobs-now-top-tactic-in-online-scam-wave-says-bukit-aman",
+    "https://www.thevibes.com/articles/news/122477/job-scam-cases-pdrm-received-1537-reports-in-three-months"
+   ]
+  },
+  {
+   "id": "family",
+   "expect": "high",
+   "featured": true,
+   "label": {
+    "en": "New number",
+    "ms": "Nombor baru"
+   },
+   "text": "Mum, this is my new number, my phone broken. Can you transfer RM850 to my friend CIMB 7012345678 for my rent? Urgent, I will pay back tomorrow. Don't tell dad ok",
+   "basedOn": []
+  },
+  {
+   "id": "wedding",
+   "expect": "high",
+   "featured": false,
+   "label": {
+    "en": "Wedding invite",
+    "ms": "Kad kahwin"
+   },
+   "text": "Assalamualaikum, dengan segala hormatnya kami menjemput anda ke majlis perkahwinan anak kami. Sila buka kad jemputan di bawah 👇\nKAD JEMPUTAN PERKAHWINAN.apk",
+   "basedOn": [
+    "https://securelist.com/tria-stealer-collects-sms-data/115295/",
+    "https://www.thevibes.com/articles/news/102258/beware-of-wedding-invites-carrying-malware-says-bukit-aman"
+   ]
+  },
+  {
+   "id": "recovery",
+   "expect": "high",
+   "featured": false,
+   "label": {
+    "en": "Money recovery",
+    "ms": "Tuntut semula wang"
+   },
+   "text": "Saya pegawai NSRC. Kami boleh bantu dapatkan semula wang yang hilang dalam kes penipuan anda. Sila bayar yuran pemprosesan RM1,500 dahulu ke akaun peguam kami.",
+   "basedOn": [
+    "https://www.malaymail.com/news/malaysia/2026/04/13/pay-more-lose-more-police-warn-of-double-scam-trapping-victims-with-fake-recovery-offers/216147"
+   ]
+  },
+  {
+   "id": "invest",
+   "expect": "high",
+   "featured": false,
+   "label": {
+    "en": "Fast profit",
+    "ms": "Untung cepat"
+   },
+   "text": "Pakej pelaburan bermula RM300 sahaja! Dapat pulangan sehingga RM15,000 dalam 2 jam. Ramai dah berjaya, jangan lepaskan peluang.",
+   "basedOn": [
+    "https://www.thevibes.com/articles/news/125452/woman-loses-rm119599-in-fake-investment-scam-promising-rm15k-returns-within-two-hours"
+   ]
+  },
+  {
+   "id": "normal",
+   "expect": "low",
+   "featured": true,
+   "label": {
+    "en": "Normal message",
+    "ms": "Mesej biasa"
+   },
+   "text": "Hey, are we still on for lunch tomorrow at 1pm? I can pick you up from the LRT station.",
+   "basedOn": []
+  }
+ ],
+ "safeExamples": [
+  "RM0.00 Maybank2u: Your TAC for fund transfer is 482913. Do NOT share this TAC with anyone. Valid for 3 mins.",
+  "CIMB: Kod TAC anda ialah 774421. Jangan kongsi kod ini dengan sesiapa.",
+  "Your Shopee order #2412ABC has been shipped. Track it in the Shopee app.",
+  "Bro saya dah buat laporan polis pasal motor kena curi semalam.",
+  "Meeting moved to 3pm, room 2.04. See you there!",
+  "Mak, saya sampai rumah pukul 8 malam nanti. Nak kirim apa-apa?",
+  "Check out my project https://github.com/DineshVco/scam-shield",
+  "Bayaran yuran semester boleh dibuat melalui portal pelajar sebelum 20 Januari.",
+  "STR Fasa 1 akan dikreditkan terus ke akaun bank penerima mulai minggu depan.",
+  "Eh tol Duke naik ke? Semalam aku bayar lain macam.",
+  "Dah redeem points Boost semalam, dapat kopi free haha",
+  "Can you send me the pin location of the cafe?"
+ ],
+ "updates": [
+  {
+   "date": "2026-12-18",
+   "en": "First research pass: added unpaid toll/summons, STR/SARA aid, WhatsApp ban, reward points, money-recovery, tax refund, COD rider and fast-profit patterns from police, MOF, LHDN and news reports.",
+   "ms": "Kajian pertama: tambah corak tol/saman tertunggak, bantuan STR/SARA, WhatsApp disekat, mata ganjaran, tuntut semula wang, bayaran balik cukai, rider COD dan untung cepat daripada laporan polis, MOF, LHDN dan berita.",
+   "sources": [
+    "https://www.thevibes.com/articles/news/117747/cops-warn-public-against-scams-using-pdrm-and-mybayar-names",
+    "https://mof.gov.my/portal/en/component/content/article/viral-str-bujang-2026-sara-on-whatsapp-is-fake-mof",
+    "https://www.thestar.com.my/news/true-or-not/2026/01/02/quickcheck-has-whatsapp-been-sending-smses-warning-to-users",
+    "https://www.malaymail.com/news/malaysia/2026/04/13/pay-more-lose-more-police-warn-of-double-scam-trapping-victims-with-fake-recovery-offers/216147",
+    "https://thesun.my/news/malaysia-news/no-links-sent-to-taxpayers-regarding-refund-status-via-mytax-portal-lhdn-hd13237145/",
+    "https://www.thestar.com.my/news/nation/2026/03/09/beware-of-cod-parcel-scams-on-whatsapp-public-told",
+    "https://www.thevibes.com/articles/news/125452/woman-loses-rm119599-in-fake-investment-scam-promising-rm15k-returns-within-two-hours"
+   ]
+  }
+ ],
+ "watchSources": [
+  {
+   "name": "Bernama crime & courts",
+   "url": "https://www.bernama.com/en/crime_courts/"
+  },
+  {
+   "name": "The Star nation news (scams)",
+   "url": "https://www.thestar.com.my/tag/scams"
+  },
+  {
+   "name": "The Star QuickCheck / MyCheck",
+   "url": "https://www.thestar.com.my/news/true-or-not"
+  },
+  {
+   "name": "LHDN scam alert",
+   "url": "https://www.hasil.gov.my/en/polisi-portal/peringatan-penipuan/"
+  },
+  {
+   "name": "Ministry of Finance",
+   "url": "https://mof.gov.my/portal/en/"
+  },
+  {
+   "name": "Malay Mail",
+   "url": "https://www.malaymail.com/news/malaysia"
+  },
+  {
+   "name": "SAYS crime",
+   "url": "https://says.com/my/news/crime"
+  },
+  {
+   "name": "Lowyat.NET",
+   "url": "https://www.lowyat.net/"
+  },
+  {
+   "name": "SoyaCincau",
+   "url": "https://soyacincau.com/"
+  }
+ ]
+}
