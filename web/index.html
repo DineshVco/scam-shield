@@ -5,68 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Scam Shield: check a suspicious message</title>
   <meta name="description" content="Free and private scam message checker for Malaysia. Paste a WhatsApp or SMS message to see warning signs. Works in BM and English.">
-  <meta name="theme-color" content="#0f3d3a">
+  <meta name="theme-color" content="#e9edf2">
   <meta property="og:title" content="Scam Shield: is this message a scam?">
   <meta property="og:description" content="Paste a suspicious WhatsApp/SMS message. Free, private, BM + English.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%230f3d3a'/><path d='m10 16 4 4 8-8' stroke='%23f2c14e' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%230e1e36'/><rect x='9' y='14' width='14' height='5' fill='%23ffe066'/></svg>">
+  <link rel="preload" href="fonts/ahn-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ahn-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <!-- Privacy: no analytics, no trackers, no external scripts. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'">
+  <!-- Privacy: no analytics, no trackers, no external scripts or fonts. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'">
 </head>
 <body>
-  <header class="top">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z"/><path class="tick" d="m10 16 4 4 8-8"/></svg>
-      <h1 data-i18n="title">Scam Shield</h1>
-    </div>
-    <button id="lang" class="lang" type="button" aria-label="Tukar bahasa / Change language">BM</button>
-  </header>
+  <div class="page">
+    <header class="top">
+      <a class="brand" href="./">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z"/><rect x="9" y="14" width="14" height="5"/></svg>
+        <span data-i18n="title">Scam Shield</span>
+      </a>
+      <button id="lang" class="lang" type="button" aria-label="Tukar bahasa / Change language">BM</button>
+    </header>
 
-  <main>
-    <p class="tagline" data-i18n="tagline"></p>
+    <main>
+      <h1 class="ask" data-i18n="tagline"></h1>
 
-    <label for="msg" class="sr-only">Message</label>
-    <textarea id="msg" rows="7" autocomplete="off" spellcheck="false"></textarea>
-
-    <div class="actions">
-      <button id="check" class="primary" type="button" data-i18n="check"></button>
-      <button id="clear" class="ghost" type="button" data-i18n="clear"></button>
-    </div>
-    <p id="hint" class="hint" role="status" aria-live="polite"></p>
-
-    <div class="examples">
-      <span data-i18n="tryExample"></span>
-      <div id="exampleButtons" class="chips"></div>
-    </div>
-
-    <section id="result" class="result" hidden aria-live="polite">
-      <div id="verdict" class="verdict">
-        <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
-        <h2 id="verdictTitle"></h2>
-        <p id="verdictHelp"></p>
-        <p class="score"><span data-i18n="score"></span>: <strong id="scoreNum"></strong>/100</p>
+      <div class="composer">
+        <label for="msg" class="sr-only" data-i18n="placeholder"></label>
+        <textarea id="msg" rows="6" autocomplete="off" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="check" class="primary" type="button" data-i18n="check"></button>
+          <button id="clear" class="quiet" type="button" data-i18n="clear"></button>
+        </div>
       </div>
+      <p id="hint" class="hint" role="status" aria-live="polite"></p>
 
-      <div id="reasonsBox">
-        <h3 data-i18n="why"></h3>
-        <ul id="reasons" class="reasons"></ul>
-      </div>
+      <p class="examples"><span data-i18n="tryExample"></span> <span id="exampleButtons"></span></p>
 
-      <div id="todoBox" class="todo">
-        <h3 data-i18n="whatToDo"></h3>
-        <ol id="steps"></ol>
-      </div>
+      <section id="result" class="result" hidden aria-live="polite">
+        <div class="verdict">
+          <p id="verdictTitle" class="verdict-title"></p>
+          <ol class="scale" aria-hidden="true">
+            <li data-level="low"></li><li data-level="medium"></li><li data-level="high"></li>
+          </ol>
+          <p id="verdictHelp" class="verdict-help"></p>
+        </div>
 
-      <button id="copy" class="secondary" type="button" data-i18n="copy"></button>
-    </section>
+        <div id="markedBox" class="marked">
+          <p class="section-title" data-i18n="yourMessage"></p>
+          <div id="bubble" class="bubble"></div>
+        </div>
 
-    <p class="privacy">🔒 <span data-i18n="privacy"></span></p>
-  </main>
+        <div id="reasonsBox">
+          <p class="section-title" data-i18n="why"></p>
+          <ol id="reasons" class="reasons"></ol>
+        </div>
 
-  <footer>
-    <p data-i18n="footer"></p>
-    <p><a href="https://github.com/DineshVco/scam-shield">GitHub</a></p>
-  </footer>
+        <div id="todoBox" class="todo">
+          <p class="section-title" data-i18n="whatToDo"></p>
+          <ol id="steps"></ol>
+          <p class="hotline"><span data-i18n="hotlineLabel"></span> <a href="tel:997">997</a></p>
+        </div>
+
+        <button id="copy" class="share" type="button" data-i18n="copy"></button>
+        <p class="score-note"><span data-i18n="score"></span> <span id="scoreNum"></span>/100</p>
+      </section>
+
+      <p class="privacy" data-i18n="privacy"></p>
+    </main>
+
+    <footer>
+      <p data-i18n="footer"></p>
+      <p><a href="https://github.com/DineshVco/scam-shield" data-i18n="source"></a></p>
+    </footer>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>

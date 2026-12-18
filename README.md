@@ -21,6 +21,7 @@ Scams are an everyday problem in Malaysia: fake police calls ("Macau scams"), fa
 A one-page website you can send to your family on WhatsApp. They paste the message and get an answer in seconds:
 
 - 🔴 **Very likely a scam** / 🟡 **Be careful** / 🟢 **No common scam signs found**
+- **Your message, marked up**: the scam phrases are highlighted and numbered
 - **Why**: each warning sign explained in simple words
 - **What to do**: including Semak Mule and the NSRC 997 hotline
 - **Copy result**: share the explanation back into the family group chat
@@ -87,6 +88,8 @@ web/
   index.html    page
   style.css     mobile-first styles (large text for older users)
   app.js        UI logic
+  marks.js      finds the scam phrases in your message so the page can highlight them
+  fonts/        Atkinson Hyperlegible Next (made for low-vision readers), self-hosted
   engine.js     the scam-detection rules (no UI code, easy to test)
   i18n.js       all text in English + Bahasa Melayu
   samples.js    example messages (used by the page AND the tests)
