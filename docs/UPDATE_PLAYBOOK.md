@@ -71,3 +71,8 @@ Create a branch `update/YYYY-MM-DD`, commit `Knowledge update YYYY-MM-DD: <short
 - Prefer official sources. Use news only when it reports a real case or an official warning.
 - Never add text that tells people to contact a phone number or website other than official ones (997, semakmule.rmp.gov.my, .gov.my sites, a company's own app).
 - Don't weaken or remove existing rules unless a test proves a false alarm.
+
+## Accuracy tracking
+
+- `bench/dev.json` is the practice set. Add every real scam you find (and harmless look-alikes) here. Tests require 100% on it, so nothing can get worse.
+- `bench/holdout.json` is the sealed set. **Never tune rules while looking at its misses.** Run `node scripts/benchmark.mjs` (without `--show`) and report the number in the pull request. Once a month, move it into dev.json and write a new sealed set from fresh real messages.

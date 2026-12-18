@@ -49,8 +49,13 @@ function hits(re, text) {
 }
 
 // Which link conditions are true for this message.
-function linkConditions(links) {
+const PHONE_RE = /(?:\+?6?0\d{1,2}|\b03|\b1[38]00)[- ]?\d{2,4}[- ]?\d{3,4}\b/g;
+const digits = (s) => s.replace(/\D/g, '').replace(/^6(?=0)/, '');
+
+function linkConditions(links, phones, K) {
+  const official = new Set((K.domains.officialPhones || []).map(digits));
   return {
+    unofficial_phone: phones.filter((p) => !official.has(digits(p))),
     fake_brand: links.filter((l) => l.facts.brandHit || l.facts.typoOf || l.facts.govClaim).map((l) => l.host),
     shortener: links.filter((l) => l.facts.shortener).map((l) => l.host),
     odd: links.filter((l) => l.facts.ip || l.facts.punycode || l.facts.riskyTld || l.facts.userinfo).map((l) => l.host),
@@ -71,10 +76,11 @@ export function createEngine(K) {
     if (any.length && !any.some((p) => P[p].test(t))) return null;
     if (none.some((p) => P[p].test(t))) return null;
     let matched = [];
-    if (w.link) {
-      const hosts = conds[w.link];
-      if (!hosts.length) return null;
-      matched = [...hosts];
+    for (const key of ['link', 'phone']) {
+      if (!w[key]) continue;
+      const found = conds[w[key]];
+      if (!found || !found.length) return null;
+      matched.push(...found);
     }
     for (const p of [...all, ...any]) matched.push(...hits(P[p], t));
     matched = [...new Set(matched)].slice(0, 5);
@@ -85,7 +91,8 @@ export function createEngine(K) {
     const t0 = normalize(message);
     const t = deobfuscate(t0);
     const links = extractLinks(t0).map((l) => ({ ...l, facts: linkFacts(l, K) }));
-    const conds = linkConditions(links);
+    const phones = t0.match(PHONE_RE) || [];
+    const conds = linkConditions(links, phones, K);
 
     const findings = [];
     for (const rule of K.rules) {
