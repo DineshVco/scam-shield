@@ -18,7 +18,7 @@
   <link rel="preload" href="fonts/ahn-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <!-- Privacy: no analytics, no trackers, nothing loaded from other websites. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'">
 </head>
 <body>
   <header class="bar">
@@ -118,6 +118,32 @@
           </div>
 
           <button id="copy" class="share" type="button" data-i18n="copy"></button>
+
+          <div id="feedback" class="feedback">
+            <p class="feedback-q" data-i18n="fbQuestion"></p>
+            <div class="feedback-actions">
+              <button type="button" class="chip-btn" data-verdict="missed-scam" data-i18n="fbMissed"></button>
+              <button type="button" class="chip-btn" data-verdict="false-alarm" data-i18n="fbFalse"></button>
+            </div>
+            <form id="reportForm" name="report-miss" method="POST" data-netlify="true" netlify-honeypot="company" hidden>
+              <input type="hidden" name="form-name" value="report-miss">
+              <input type="hidden" name="verdict">
+              <input type="hidden" name="mode">
+              <input type="hidden" name="our_result">
+              <input type="hidden" name="language">
+              <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+              <label for="reportText" class="h3" data-i18n="fbTextLabel"></label>
+              <p class="panel-note" data-i18n="fbPrivacy"></p>
+              <textarea id="reportText" name="content" rows="5" maxlength="5000"></textarea>
+              <label for="reportNote" class="small-label" data-i18n="fbNoteLabel"></label>
+              <input id="reportNote" name="note" type="text" maxlength="300" autocomplete="off">
+              <div class="actions">
+                <button type="submit" class="primary" data-i18n="fbSend"></button>
+                <button type="button" id="reportCancel" class="quiet" data-i18n="fbCancel"></button>
+              </div>
+            </form>
+            <p id="reportStatus" class="report-status" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </div>
     </section>

@@ -193,6 +193,7 @@ function showResult({ level, score, title, help, note, marked, reasons, showTodo
   $('hotlineBox').hidden = level !== 'high';
   $('result').hidden = false;
   $('copy').textContent = t.copy;
+  resetFeedback();
 }
 
 function renderMessage(text, r) {
@@ -302,6 +303,63 @@ function shareText() {
   lines.push('', t.steps[0], `NSRC: 997`, '', location.href.split('#')[0]);
   return lines.join('\n');
 }
+
+// ---------------------------------------------------------------- report a miss
+// Nothing is sent unless the person presses "Send report". Netlify Forms stores it.
+
+function resetFeedback() {
+  $('reportForm').hidden = true;
+  $('reportStatus').textContent = '';
+  $('reportStatus').className = 'report-status';
+  document.querySelectorAll('[data-verdict]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+}
+
+function reportDraft() {
+  if (!last) return '';
+  if (last.mode === 'file') {
+    const ids = last.r.findings.map((f) => f.id).join(', ') || '-';
+    return `${last.input} ${UI[lang].fbFileNote}\nreal type: ${last.r.realName}\nfound: ${ids}`;
+  }
+  return last.input;
+}
+
+document.querySelectorAll('[data-verdict]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-verdict]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const f = $('reportForm');
+    f.elements.verdict.value = btn.dataset.verdict;
+    f.elements.mode.value = last ? last.mode : '';
+    f.elements.our_result.value = last ? `${last.r.level} ${last.r.score} ${last.r.findings.map((x) => x.id).join(',')}` : '';
+    f.elements.language.value = lang;
+    $('reportText').value = reportDraft();
+    $('reportStatus').textContent = '';
+    f.hidden = false;
+    $('reportText').focus();
+  });
+});
+
+$('reportCancel').addEventListener('click', resetFeedback);
+
+$('reportForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = $('reportForm');
+  const body = new URLSearchParams(new FormData(f)).toString();
+  const btn = f.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  try {
+    const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    if (!res.ok) throw new Error(res.status);
+    f.hidden = true;
+    f.reset();
+    $('reportStatus').textContent = UI[lang].fbThanks;
+    $('reportStatus').className = 'report-status ok';
+  } catch {
+    $('reportStatus').textContent = UI[lang].fbFailed;
+    $('reportStatus').className = 'report-status err';
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 // ---------------------------------------------------------------- events
 
