@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scam Shield: check a suspicious message</title>
+  <meta name="description" content="Free and private scam message checker for Malaysia. Paste a WhatsApp or SMS message to see warning signs. Works in BM and English.">
+  <meta name="theme-color" content="#0f3d3a">
+  <meta property="og:title" content="Scam Shield: is this message a scam?">
+  <meta property="og:description" content="Paste a suspicious WhatsApp/SMS message. Free, private, BM + English.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%230f3d3a'/><path d='m10 16 4 4 8-8' stroke='%23f2c14e' stroke-width='3' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <!-- Privacy: no analytics, no trackers, no external scripts. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z"/><path class="tick" d="m10 16 4 4 8-8"/></svg>
+      <h1 data-i18n="title">Scam Shield</h1>
+    </div>
+    <button id="lang" class="lang" type="button" aria-label="Tukar bahasa / Change language">BM</button>
+  </header>
+
+  <main>
+    <p class="tagline" data-i18n="tagline"></p>
+
+    <label for="msg" class="sr-only">Message</label>
+    <textarea id="msg" rows="7" autocomplete="off" spellcheck="false"></textarea>
+
+    <div class="actions">
+      <button id="check" class="primary" type="button" data-i18n="check"></button>
+      <button id="clear" class="ghost" type="button" data-i18n="clear"></button>
+    </div>
+    <p id="hint" class="hint" role="status" aria-live="polite"></p>
+
+    <div class="examples">
+      <span data-i18n="tryExample"></span>
+      <div id="exampleButtons" class="chips"></div>
+    </div>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div id="verdict" class="verdict">
+        <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+        <h2 id="verdictTitle"></h2>
+        <p id="verdictHelp"></p>
+        <p class="score"><span data-i18n="score"></span>: <strong id="scoreNum"></strong>/100</p>
+      </div>
+
+      <div id="reasonsBox">
+        <h3 data-i18n="why"></h3>
+        <ul id="reasons" class="reasons"></ul>
+      </div>
+
+      <div id="todoBox" class="todo">
+        <h3 data-i18n="whatToDo"></h3>
+        <ol id="steps"></ol>
+      </div>
+
+      <button id="copy" class="secondary" type="button" data-i18n="copy"></button>
+    </section>
+
+    <p class="privacy">🔒 <span data-i18n="privacy"></span></p>
+  </main>
+
+  <footer>
+    <p data-i18n="footer"></p>
+    <p><a href="https://github.com/DineshVco/scam-shield">GitHub</a></p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
