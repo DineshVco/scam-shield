@@ -1,0 +1,31 @@
+name: Update guard
+
+# Daily automatic updates may only change scam data and tests, never code or workflows.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    if: startsWith(github.head_ref, 'update/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Only data files changed
+        run: |
+          git fetch origin main --depth=50
+          changed=$(git diff --name-only origin/main...HEAD)
+          echo "$changed"
+          bad=$(echo "$changed" | grep -v -E '^(web/data/knowledge\.json|bench/dev\.json|tests/.*\.test\.js)$' || true)
+          if [ -n "$bad" ]; then echo "::error::Automatic updates may not change: $bad"; exit 1; fi
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm test
+      - name: Sealed accuracy must not drop
+        run: node scripts/benchmark.mjs

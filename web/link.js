@@ -69,7 +69,13 @@ export function linkFacts(link, K) {
   const labels = host.split('.');
   const tokens = host.split(/[.-]/).filter((t) => t.length >= 4);
 
-  const brandHit = isOfficial ? null : brandTokens.find((b) => flat.includes(b.replace(/-$/, '')) && (b.endsWith('-') ? host.includes(b) : true)) || null;
+  // A brand counts only as a whole part of the address (maybank2u-login.com, bantuan-str.com),
+  // not hidden inside another word (deepfake.com contains "epf" but is not about EPF).
+  const parts = host.split(/[.-]/);
+  const brandHit = isOfficial ? null : brandTokens.find((raw) => {
+    const b = raw.replace(/-$/, '');
+    return parts.some((t) => t === b || (b.length >= 5 && (t.startsWith(b) || t.endsWith(b))));
+  }) || null;
   let typoOf = null;
   if (!isOfficial && !brandHit) {
     for (const t of tokens) {
