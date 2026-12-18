@@ -2,7 +2,7 @@
 
 **Check a message, a link or a file before you trust it. Free, private, in BM and English, built for Malaysia.**
 
-👉 **Try it:** https://dineshvco.github.io/scam-shield/
+👉 **Try it:** https://scamshield-my.netlify.app/ (also on [GitHub Pages](https://dineshvco.github.io/scam-shield/))
 
 Scam Shield shows *why* something looks like a scam, in plain words. It highlights the exact phrases in your message, and links every warning to the police, government or news report it comes from.
 
