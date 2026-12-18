@@ -16,17 +16,17 @@ Scam Shield shows *why* something looks like a scam, in plain words. It highligh
 
 It is **not an antivirus** and it can miss brand-new tricks. It gives a clear, explainable second opinion.
 
-## Updated every day
+## Updated every week
 
 All scam knowledge lives in one data file: [`web/data/knowledge.json`](web/data/knowledge.json) (patterns, rules, official websites, real examples, sources).
 
-A scheduled job runs every day. It follows [`docs/UPDATE_PLAYBOOK.md`](docs/UPDATE_PLAYBOOK.md):
-1. Search police (PDRM/CCID), Bank Negara, MCMC, MOF, LHDN, fact-checkers and news for newly reported scams.
+A scheduled job runs every Sunday morning. It follows [`docs/UPDATE_PLAYBOOK.md`](docs/UPDATE_PLAYBOOK.md):
+1. Search police (PDRM/CCID), Bank Negara, MCMC, MOF, LHDN, fact-checkers and news for scams reported that week.
 2. Test each new example against the engine.
 3. If one slips through, add or widen a pattern, with sources, and add a harmless look-alike message so the change can't cause false alarms.
 4. Run all tests, then open a pull request.
 
-The website shows the latest additions and when it was last updated.
+The website shows the latest additions and when it was last updated. If nothing new was found, nothing is deployed.
 
 ## How it decides
 
@@ -67,7 +67,7 @@ web/
   file.js          file checker (magic bytes, zip contents, PDF scripts)
   marks.js         finds the scam phrases to highlight
   i18n.js          interface text, English + Bahasa Melayu
-  data/knowledge.json   all scam knowledge, updated daily
+  data/knowledge.json   all scam knowledge, updated weekly
   fonts/           Atkinson Hyperlegible Next (for low-vision readers)
 tests/             messages, links, files, knowledge-file checks
 scripts/check.mjs  command-line checker

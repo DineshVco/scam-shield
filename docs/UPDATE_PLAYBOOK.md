@@ -1,10 +1,10 @@
-# Daily update playbook
+# Weekly update playbook
 
-This is the checklist the daily scheduled update follows. A person can follow it too.
+This is the checklist the weekly scheduled update (Sundays) follows. A person can follow it too.
 
 The goal: keep `web/data/knowledge.json` up to date with **new scam tricks reported in Malaysia**, without breaking anything and without adding false alarms.
 
-## 1. Look for new reports (last 2–3 days)
+## 1. Look for new reports (last 7 days)
 
 Search for new scam warnings from these places, in this order:
 
