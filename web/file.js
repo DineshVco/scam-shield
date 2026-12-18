@@ -64,7 +64,8 @@ const NAMES = {
 };
 
 // Read the list of files inside a ZIP without unpacking (central directory).
-export function zipEntries(b) {
+// offsetBase: where this buffer starts inside the real file (used for big files read from the end).
+export function zipEntries(b, offsetBase = 0) {
   const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
   let eocd = -1;
   for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) {
@@ -72,7 +73,8 @@ export function zipEntries(b) {
   }
   if (eocd < 0) return null; // no end record: the zip is cut off or broken
   const count = dv.getUint16(eocd + 10, true);
-  let p = dv.getUint32(eocd + 16, true);
+  let p = dv.getUint32(eocd + 16, true) - offsetBase;
+  if (p < 0) return null;
   const names = [];
   const dec = new TextDecoder();
   for (let k = 0; k < count && p + 46 <= b.length; k++) {
@@ -92,7 +94,7 @@ function latin1(b, start = 0, end = b.length) {
   return s;
 }
 
-export function analyzeFileBytes(name, bytes, size = bytes.length) {
+export function analyzeFileBytes(name, bytes, size = bytes.length, big = null) {
   const lower = String(name || '').toLowerCase().trim();
   const parts = lower.split('.');
   const ext = parts.length > 1 ? parts.pop() : '';
@@ -102,7 +104,7 @@ export function analyzeFileBytes(name, bytes, size = bytes.length) {
   const add = (id, weight, critical = false, detail = null) => findings.push({ id, weight, critical, detail });
 
   let entries = null;
-  if (real === 'zip') entries = zipEntries(bytes);
+  if (real === 'zip') entries = big ? zipEntries(big.tail, big.tailStart) : zipEntries(bytes);
   const isApk = real === 'zip' && entries && entries.some((e) => e === 'AndroidManifest.xml') && entries.some((e) => /^classes\d*\.dex$/.test(e));
 
   // Android apps: the #1 file trick in Malaysia (fake wedding cards, parcel apps, "bank" apps).
@@ -168,7 +170,12 @@ export function analyzeFileBytes(name, bytes, size = bytes.length) {
 }
 
 export async function analyzeFile(file) {
-  const slice = file.size > MAX_BYTES ? file.slice(0, MAX_BYTES) : file;
-  const bytes = new Uint8Array(await slice.arrayBuffer());
-  return analyzeFileBytes(file.name, bytes, file.size);
+  if (file.size <= MAX_BYTES) {
+    return analyzeFileBytes(file.name, new Uint8Array(await file.arrayBuffer()), file.size);
+  }
+  // Big file: read the start (for the real type) and the end (where a ZIP/APK keeps its file list).
+  const head = new Uint8Array(await file.slice(0, 4 * 1024 * 1024).arrayBuffer());
+  const tailStart = Math.max(0, file.size - 8 * 1024 * 1024);
+  const tail = new Uint8Array(await file.slice(tailStart).arrayBuffer());
+  return analyzeFileBytes(file.name, head, file.size, { tail, tailStart });
 }

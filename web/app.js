@@ -35,6 +35,7 @@ let mode = 'message';
 let K = null;
 let engine = null;
 let pickedFile = null;
+let loadFailed = false;
 let last = null; // { mode, input, r }
 
 function el(tag, attrs = {}, ...children) {
@@ -259,7 +260,11 @@ function reveal() {
 async function runCheck() {
   const t = UI[lang];
   $('hint').textContent = '';
-  if (!engine) return;
+  if (!engine && mode !== 'file') {
+    $('hint').textContent = loadFailed ? t.loadFailed : t.loading;
+    if (loadFailed) loadKnowledge();
+    return;
+  }
   if (mode === 'message') {
     const text = $('msg').value;
     const r = engine.analyze(text);
@@ -335,7 +340,13 @@ $('copy').addEventListener('click', async () => {
   setTimeout(() => { $('copy').textContent = UI[lang].copy; }, 2500);
 });
 
+function loadKnowledge() {
+  loadFailed = false;
+  return fetch('data/knowledge.json', { cache: 'no-cache' })
+    .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then((data) => { K = data; engine = createEngine(K); renderStatic(); $('hint').textContent = ''; })
+    .catch(() => { loadFailed = true; $('hint').textContent = UI[lang].loadFailed; });
+}
+
 renderStatic();
-fetch('data/knowledge.json', { cache: 'no-cache' })
-  .then((res) => res.json())
-  .then((data) => { K = data; engine = createEngine(K); renderStatic(); });
+loadKnowledge();
