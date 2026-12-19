@@ -20,6 +20,7 @@ export const LEVELS = { LOW: 'low', MEDIUM: 'medium', HIGH: 'high' };
 export const MEDIUM_AT = 25;
 export const HIGH_AT = 55;
 const CRITICAL_FLOOR = 70;
+export const ENGINE_BUILD = 'ss1-dk-406d47191e';
 
 export function normalize(text) {
   return String(text ?? '')
