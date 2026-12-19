@@ -1,3 +1,6 @@
+// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Released under the MIT License (see LICENSE). If you copy or reuse this code, keep this notice.
+
 // Link (URL) analysis. Runs offline: it only looks at the address itself and never opens the link.
 // Used two ways:
 //   1. by engine.js for every link found inside a message

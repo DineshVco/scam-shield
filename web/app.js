@@ -1,3 +1,6 @@
+// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Released under the MIT License (see LICENSE). If you copy or reuse this code, keep this notice.
+
 import { createEngine } from './engine.js';
 import { analyzeLink } from './link.js';
 import { analyzeFile } from './file.js';

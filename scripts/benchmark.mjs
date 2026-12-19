@@ -1,3 +1,6 @@
+// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Released under the MIT License (see LICENSE). If you copy or reuse this code, keep this notice.
+
 // Measure accuracy on the benchmark sets.
 //   node scripts/benchmark.mjs            -> dev + holdout summary
 //   node scripts/benchmark.mjs --show     -> also list every miss and false alarm

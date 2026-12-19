@@ -80,4 +80,10 @@ Call your bank and the **National Scam Response Centre at 997** (24 hours) strai
 
 ---
 
-Built by [Nash (Dinesh Kumar)](https://github.com/DineshVco) with Claude. MIT licensed. Font: Atkinson Hyperlegible Next, SIL Open Font License.
+## Copyright and license
+
+Copyright (c) 2026 Dinesh Kumar ([Nash, @DineshVco](https://github.com/DineshVco)). Scam Shield was designed and built by Nash, with help from Claude.
+
+The code is open source under the [MIT License](LICENSE). You are free to use, copy and change it, but you must keep the copyright notice and the license text in every copy, so Nash stays credited as the author.
+
+The font, Atkinson Hyperlegible Next, has its own license: the SIL Open Font License ([`web/fonts/OFL-LICENSE.txt`](web/fonts/OFL-LICENSE.txt)).
