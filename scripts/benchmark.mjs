@@ -1,5 +1,5 @@
 // Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
-// Released under the MIT License (see LICENSE). If you copy or reuse this code, keep this notice.
+// Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice.
 
 // Measure accuracy on the benchmark sets.
 //   node scripts/benchmark.mjs            -> dev + holdout summary
