@@ -1,12 +1,12 @@
 {
  "version": 2,
- "updated": "2026-12-18",
+ "updated": "2026-12-20",
  "patterns": {
   "secretCode": "\\b(otp|tac|pin (number|nombor|kad|card|bank)|nombor pin|kod pin|kata laluan (bank|akaun|perbankan|maybank2u|m2u|ewallet)|(banking|bank|account|akaun|login|maybank2u|m2u|ewallet|online banking) (password|kata laluan)|your password|kata laluan anda|kod pengesahan|kod keselamatan|verification code|security code|(kod|code) 6 digit|6[- ]digit (code|kod)|kod 6-digit|(code|kod) (we|kami|yang) (just )?(sent|hantar|dihantar))\\b",
   "askVerb": "\\b(beri|berikan|bagi|hantar|hantarkan|send|share|kongsi|kongsikan|forward|reply|balas|sebut|sebutkan|tell me|provide|key in|masukkan|isi|type|bacakan|read out)\\b",
   "dontShare": "\\b(jangan|tidak boleh|do not|don't|never|jgn)\\s+(\\w+\\s+){0,2}(kongsi|kongsikan|beri|berikan|dedahkan|share|disclose|reveal|bagi|beritahu|give)\\b",
-  "authority": "\\b(polis|pdrm|bukit aman|balai polis|inspektor|inspector|sarjan|lhdn|lembaga hasil|bank negara|bnm|sprm|macc|mahkamah|court|kastam|customs|imigresen|immigration|jpj|kkm|pegawai penyiasat|investigating officer|pejabat peguam|majistret|magistrate)\\b",
-  "threat": "\\b(waran tangkap|arrest warrant|warrant|ditangkap|ditahan|akan ditahan|tindakan undang[- ]undang|legal action|kes saman|waran|pengubahan wang haram|money laundering|akaun (anda )?(akan )?(dibekukan|disekat|digantung|ditutup)|account (will be |has been |is )?(frozen|blocked|suspended|closed|deactivated)|dibekukan|disekat|blacklist|senarai hitam|kes jenayah|tindakan mahkamah|court action|dibawa ke mahkamah|deleted|dipadam|will be terminated|akan dipotong|bekalan (akan )?dipotong|ditamatkan|locked|dikunci|deactivated|digantung||criminal case|terlibat dalam kes)\\b",
+  "authority": "\\b(polis|police|pdrm|mcmc|skmm|kementerian komunikasi|ministry of communications|bukit aman|balai polis|inspektor|inspector|sarjan|lhdn|lembaga hasil|bank negara|bnm|sprm|macc|mahkamah|court|kastam|customs|imigresen|immigration|jpj|kkm|pegawai penyiasat|investigating officer|pejabat peguam|majistret|magistrate)\\b",
+  "threat": "\\b(waran tangkap|arrest warrant|warrant|ditangkap|ditahan|akan ditahan|tindakan undang[- ]undang|legal action|kes saman|waran|pengubahan wang haram|money laundering|akaun (anda )?(akan )?(dibekukan|disekat|digantung|ditutup)|account (will be |has been |is )?(frozen|blocked|suspended|closed|deactivated)|dibekukan|disekat|blacklist|senarai hitam|kes jenayah|tindakan mahkamah|court action|dibawa ke mahkamah|deleted|dipadam|will be terminated|akan dipotong|bekalan (akan )?dipotong|ditamatkan|locked|dikunci|deactivated|digantung|criminal case|linked to a( \\w+){0,2} case|dikaitkan dengan( \\w+){0,2} kes|talian (telefon )?(anda )?(akan )?(dipotong|diputuskan|ditamatkan)|line will be (cut|disconnected|terminated)|terlibat dalam kes)\\b",
   "urgency": "\\b(segera|dengan segera|secepat mungkin|urgent|urgently|immediately|right now|sekarang juga|dalam (masa )?\\d+ (jam|minit|hari)|within \\d+ (hours?|minutes?|days?)|hari ini sahaja|today only|peluang terakhir|last chance|final notice|notis terakhir|amaran terakhir|before it expires|sebelum tamat|expires? (today|tonight|soon))\\b",
   "moneyVerb": "\\b(transfer|pindahkan|pindah wang|bayar|bayaran|pay|payment|deposit|masukkan (wang|duit)|bank in|bank-in|yuran|fee|caj|charges?|topup|top up|tambah nilai)\\b",
   "safeAccount": "\\b(akaun selamat|safe account|akaun sementara|temporary account|akaun pihak ketiga|third[- ]party account|akaun peribadi pegawai|akaun amanah|trust account|akaun yang (kami|saya) berikan)\\b",
@@ -62,7 +62,11 @@
   "notYou": "\\b(if this (was|is) not you|if you did not (make|authori[sz]e)|jika (ini )?bukan anda|jika anda tidak (membuat|melakukan)|not you\\?)\\b",
   "wrongTransfer": "\\b(accidentally|mistakenly|by mistake|tersalah|tersilap|silap) (sent|transfer(red)?|hantar|masuk(kan)?|pindah(kan)?)\\b",
   "sendBack": "\\b((can|could) you( please)?|please|pls|boleh (tak )?(tolong )?|tolong|sila|mohon) (transfer|send|return|pulangkan|hantar|bank in|refund)\\b[^.?!]{0,30}\\b(back|balik|semula|pulangkan)?|\\bboleh tolong pulangkan\\b|\\btolong pulangkan\\b",
-  "clickAction": "\\b(login|log in|log masuk|sign in|verify|sahkan|update|kemas ?kini|claim|tuntut|redeem|tebus|semak|check (your|now)|klik|click|tap|bayar|pay|activate|aktifkan|reactivate|confirm|daftar|register|isi|unlock|mohon|apply|jelaskan|dijelaskan|settle|enter|masukkan|complete|lengkapkan|survey|kaji selidik)\\b"
+  "clickAction": "\\b(login|log in|log masuk|sign in|verify|sahkan|update|kemas ?kini|claim|tuntut|redeem|tebus|semak|check (your|now)|klik|click|tap|bayar|pay|activate|aktifkan|reactivate|confirm|daftar|register|isi|unlock|mohon|apply|jelaskan|dijelaskan|settle|enter|masukkan|complete|lengkapkan|survey|kaji selidik)\\b",
+  "cashOut": "\\b(withdraw(al|als)?|in cash|cash withdrawals?|secara tunai|wang tunai|keluarkan( semua)? (wang|simpanan|duit))\\b",
+  "handOver": "\\b(hand (it |them |the cash |the money )?(over )?to|hand (it |them )?over|serahkan|serah kepada|pass (it )?to our|our (officer|agent|staff) will (collect|meet|come)|pegawai kami akan (ambil|datang|jumpa))\\b",
+  "probeWord": "\\b(for (the purpose of )?(investigation|verification)|verification of (your )?(funds|money|savings|financial sources?)|verify (your )?(funds|savings)|untuk (tujuan )?(siasatan|pengesahan)|pengesahan sumber (kewangan|wang|dana))\\b",
+  "noCashAdvice": "\\b(jangan|jgn|do not|don't|never|tidak pernah|tidak akan|will never|tidak)\\s+(\\w+\\s+){0,3}(keluarkan|withdraw|serahkan|serah|hand|beri|give)\\b"
  },
  "rules": [
   {
@@ -921,6 +925,38 @@
     "https://www.malaysia.gov.my/en/categories/safety-and-community/cybersecurity"
    ],
    "added": "2026-12-18"
+  },
+  {
+   "id": "cash_handover",
+   "weight": 40,
+   "when": {
+    "all": [
+     "cashOut",
+     "handOver"
+    ],
+    "any": [
+     "authority",
+     "probeWord"
+    ],
+    "none": [
+     "noCashAdvice"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks you to take out cash and hand it to an \"officer\"",
+     "Scammers posing as police (even Chinese police on WeChat or Zoom) tell victims to withdraw savings \"for investigation\" and give the cash to someone who comes to collect it. Real police never do this. Hang up and call 997."
+    ],
+    "ms": [
+     "Suruh anda keluarkan wang tunai dan serahkan kepada \"pegawai\"",
+     "Penipu yang menyamar polis (termasuk polis China di WeChat atau Zoom) suruh mangsa keluarkan simpanan \"untuk siasatan\" dan beri wang tunai kepada orang yang datang ambil. Polis sebenar tidak pernah buat begini. Letak telefon dan hubungi 997."
+    ]
+   },
+   "sources": [
+    "https://www.malaymail.com/news/malaysia/2026/12/12/woman-loses-rm860000-in-phone-scam-after-syndicates-impersonate-chinese-police-over-money-laundering-claims/246990",
+    "https://gsmglobalnews.com/article/d20261219-sub13711-johorscam1.html"
+   ],
+   "added": "2026-12-20"
   }
  ],
  "combos": [
@@ -1555,6 +1591,32 @@
    },
    "text": "Hey, are we still on for lunch tomorrow at 1pm? I can pick you up from the LRT station.",
    "basedOn": []
+  },
+  {
+   "id": "cash_courier_police",
+   "expect": "high",
+   "label": {
+    "en": "Fake police / cash pickup",
+    "ms": "Polis palsu / ambil wang tunai"
+   },
+   "text": "This is Inspector Wang from the China police. Your account is linked to a money laundering case. For investigation and verification of your funds, withdraw your savings in cash and hand it to our officer who will meet you at your car park. Do not tell your family.",
+   "basedOn": [
+    "https://www.malaymail.com/news/malaysia/2026/12/12/woman-loses-rm860000-in-phone-scam-after-syndicates-impersonate-chinese-police-over-money-laundering-claims/246990",
+    "https://gsmglobalnews.com/article/d20261219-sub13711-johorscam1.html"
+   ]
+  },
+  {
+   "id": "mcmc_line_cut",
+   "expect": "high",
+   "label": {
+    "en": "Fake MCMC / line cut",
+    "ms": "MCMC palsu / talian dipotong"
+   },
+   "text": "Ini panggilan daripada MCMC. Talian telefon anda akan ditamatkan dalam 2 jam kerana nombor anda digunakan untuk penipuan. Tekan 1 untuk bercakap dengan pegawai polis.",
+   "basedOn": [
+    "https://www.thevibes.com/articles/news/130750/thirty-eight-arrested-as-scammers-use-fake-police-offices-to-deceive-victims-in-video-calls",
+    "https://mediaselangor.com/en/2026/12/413693"
+   ]
   }
  ],
  "safeExamples": [
@@ -1582,9 +1644,23 @@
   "Kak boleh tolong top up Touch n Go saya RM20, nanti saya bayar balik",
   "Pelaburan ASB pulangan 5% setahun, okay la",
   "Bro check this job posting https://www.jobstreet.com.my/job/123 gaji RM3,000 sebulan",
-  "Kak, tolong bayar dulu parking, nanti saya ganti."
+  "Kak, tolong bayar dulu parking, nanti saya ganti.",
+  "Mak, nanti tolong keluarkan duit tunai RM200 dan serahkan kepada Pak Long untuk kenduri ya.",
+  "Polis menasihatkan orang ramai supaya jangan keluarkan wang tunai dan serahkan kepada sesiapa atas alasan siasatan. Hubungi 997 jika ragu.",
+  "MCMC says it cannot terminate phone lines. If someone calls claiming this, hang up."
  ],
  "updates": [
+  {
+   "date": "2026-12-20",
+   "en": "Added a warning for fake police (including \"Chinese police\" on WeChat/Zoom video calls) who tell victims to withdraw cash \"for investigation\" and hand it to a collector. Also now spots fake MCMC / Communications Ministry callers threatening to cut your phone line, and English \"police\".",
+   "ms": "Tambah amaran untuk polis palsu (termasuk \"polis China\" melalui panggilan video WeChat/Zoom) yang suruh mangsa keluarkan wang tunai \"untuk siasatan\" dan serahkan kepada pengutip. Kini juga mengesan pemanggil MCMC / Kementerian Komunikasi palsu yang ugut potong talian telefon, dan perkataan Inggeris \"police\".",
+   "sources": [
+    "https://www.malaymail.com/news/malaysia/2026/12/12/woman-loses-rm860000-in-phone-scam-after-syndicates-impersonate-chinese-police-over-money-laundering-claims/246990",
+    "https://gsmglobalnews.com/article/d20261219-sub13711-johorscam1.html",
+    "https://www.thevibes.com/articles/news/130750/thirty-eight-arrested-as-scammers-use-fake-police-offices-to-deceive-victims-in-video-calls",
+    "https://mediaselangor.com/en/2026/12/413693"
+   ]
+  },
   {
    "date": "2026-12-18",
    "en": "First research pass: added unpaid toll/summons, STR/SARA aid, WhatsApp ban, reward points, money-recovery, tax refund, COD rider and fast-profit patterns from police, MOF, LHDN and news reports.",
