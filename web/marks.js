@@ -1,3 +1,6 @@
+// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Released under the MIT License (see LICENSE). If you copy or reuse this code, keep this notice.
+
 // Find where each matched phrase appears in the original message, so the page can highlight it.
 // Returns non-overlapping ranges, each tagged with the number of the reason it belongs to.
 // Kept separate from app.js so it can be tested in Node.

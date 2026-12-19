@@ -1,3 +1,6 @@
+// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Released under the MIT License (see LICENSE). If you copy or reuse this code, keep this notice.
+
 // File checker. Reads the file inside the browser only: nothing is uploaded anywhere.
 //
 // This is NOT an antivirus. It answers simpler questions that catch the tricks

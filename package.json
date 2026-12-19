@@ -2,6 +2,7 @@
   "name": "scam-shield",
   "version": "0.1.0",
   "description": "Free, private scam message checker for Malaysians (BM + English). Runs fully in the browser.",
+  "author": "Dinesh Kumar (Nash) (https://github.com/DineshVco)",
   "type": "module",
   "private": true,
   "scripts": {
