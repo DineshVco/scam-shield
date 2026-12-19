@@ -107,6 +107,12 @@ export function linkFacts(link, K) {
 }
 
 // Full report for the "Check a link" tab.
+// Dangerous signs come first: an .apk download, a fake brand or a lookalike name always gives high risk.
+// If a link only looks odd (an IP address or punycode), it reaches medium risk.
+// No single small sign, like plain http, is enough to call a link a scam on its own.
+// Each check below adds its weight; any critical one lifts the score to at least 70.
+// Scores of 50 and up are high risk, 25 and up are medium (see LINK_HIGH_AT, LINK_MEDIUM_AT).
+// Higher weight means a stronger sign; the total is capped at 100.
 const CHECKS = [
   { id: 'l_apk', weight: 55, critical: true, test: (f) => f.apk },
   { id: 'l_fake_brand', weight: 45, critical: true, test: (f) => f.brandHit, show: (f) => f.brandHit },
