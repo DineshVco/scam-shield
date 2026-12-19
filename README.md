@@ -84,6 +84,14 @@ Call your bank and the **National Scam Response Centre at 997** (24 hours) strai
 
 Copyright (c) 2026 Dinesh Kumar ([Nash, @DineshVco](https://github.com/DineshVco)). Scam Shield was designed and built by Nash, with help from Claude.
 
-The code is open source under the [MIT License](LICENSE). You are free to use, copy and change it, but you must keep the copyright notice and the license text in every copy, so Nash stays credited as the author.
+The code is public, but it is **not** free for commercial use. It is released under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+
+- **Allowed:** reading, learning from, using, copying and changing the code for personal, study, research, hobby or other noncommercial purposes. Noncommercial groups such as charities, schools, public research groups and government bodies may also use it.
+- **Not allowed:** using it to make money, for example selling it or putting it in a paid product or service, without Nash's written permission.
+- **Always:** keep the copyright notice and the license text (or its link) in every copy, so Nash stays credited as the author.
+
+For commercial use, contact Nash through [GitHub](https://github.com/DineshVco).
+
+Versions of the code published before this change were released under the MIT License, and copies taken under those terms keep them.
 
 The font, Atkinson Hyperlegible Next, has its own license: the SIL Open Font License ([`web/fonts/OFL-LICENSE.txt`](web/fonts/OFL-LICENSE.txt)).
