@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-20",
+ "updated": "2026-12-27",
  "patterns": {
   "secretCode": "\\b(otp|tac|pin (number|nombor|kad|card|bank)|nombor pin|kod pin|kata laluan (bank|akaun|perbankan|maybank2u|m2u|ewallet)|(banking|bank|account|akaun|login|maybank2u|m2u|ewallet|online banking) (password|kata laluan)|your password|kata laluan anda|kod pengesahan|kod keselamatan|verification code|security code|(kod|code) 6 digit|6[- ]digit (code|kod)|kod 6-digit|(code|kod) (we|kami|yang) (just )?(sent|hantar|dihantar))\\b",
   "askVerb": "\\b(beri|berikan|bagi|hantar|hantarkan|send|share|kongsi|kongsikan|forward|reply|balas|sebut|sebutkan|tell me|provide|key in|masukkan|isi|type|bacakan|read out)\\b",
@@ -66,7 +66,10 @@
   "cashOut": "\\b(withdraw(al|als)?|in cash|cash withdrawals?|secara tunai|wang tunai|keluarkan( semua)? (wang|simpanan|duit))\\b",
   "handOver": "\\b(hand (it |them |the cash |the money )?(over )?to|hand (it |them )?over|serahkan|serah kepada|pass (it )?to our|our (officer|agent|staff) will (collect|meet|come)|pegawai kami akan (ambil|datang|jumpa))\\b",
   "probeWord": "\\b(for (the purpose of )?(investigation|verification)|verification of (your )?(funds|money|savings|financial sources?)|verify (your )?(funds|savings)|untuk (tujuan )?(siasatan|pengesahan)|pengesahan sumber (kewangan|wang|dana))\\b",
-  "noCashAdvice": "\\b(jangan|jgn|do not|don't|never|tidak pernah|tidak akan|will never|tidak)\\s+(\\w+\\s+){0,3}(keluarkan|withdraw|serahkan|serah|hand|beri|give)\\b"
+  "noCashAdvice": "\\b(jangan|jgn|do not|don't|never|tidak pernah|tidak akan|will never|tidak)\\s+(\\w+\\s+){0,3}(keluarkan|withdraw|serahkan|serah|hand|beri|give)\\b",
+  "offPlatform": "\\b(pm tepi|dm tepi|pm (saya|aku|me)|private message|deal (di )?luar (platform|aplikasi|app|shopee|lazada|tiktok)|deal outside (the )?(platform|app|shopee|lazada|tiktok)|(urusan|deal|beli) terus (dengan|dgn) (saya|aku)|direct deal)\\b",
+  "cheapDeal": "\\b(murah gila|super murah|harga (murah|termurah|borong|kilang|lelong)|bawah harga pasaran|below market( price)?|jauh lebih murah|separuh harga|half price|stok terhad|limited stock|rm ?[\\d,]+ (sahaja|saja|je|only))\\b",
+  "payFirst": "\\b((transfer|bank in|bayar|bayaran|deposit|pay|full payment) (penuh )?(dulu|dahulu|first)|bayar penuh dulu)\\b"
  },
  "rules": [
   {
@@ -957,6 +960,56 @@
     "https://gsmglobalnews.com/article/d20261219-sub13711-johorscam1.html"
    ],
    "added": "2026-12-20"
+  },
+  {
+   "id": "off_platform_cheap",
+   "weight": 30,
+   "when": {
+    "all": [
+     "offPlatform",
+     "cheapDeal"
+    ]
+   },
+   "text": {
+    "en": [
+     "\"PM tepi\" deal at a too-cheap price",
+     "Bukit Aman CCID says moving a deal to private chat (\"PM tepi\") with prices far below market is a top online shopping scam trick. Phones, laptops, gold and health products are common bait. Buy and pay inside the shopping app."
+    ],
+    "ms": [
+     "Urusan \"PM tepi\" dengan harga terlalu murah",
+     "JSJK Bukit Aman kata urusan di luar platform (\"PM tepi\") dengan harga jauh bawah pasaran ialah taktik utama penipuan beli-belah dalam talian. Telefon, laptop, emas dan produk kesihatan selalu dijadikan umpan. Beli dan bayar dalam aplikasi beli-belah."
+    ]
+   },
+   "sources": [
+    "https://newswav.com/article/pm-tepi-taktik-penjenayah-e-dagang-perdaya-pembeli-A2612_DfrmuG",
+    "https://penangtoday.my/news/11249/police-warn-shoppers-against-pm-tepi-deals-as-e-commerce-scams-surge/"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "off_platform_pay_first",
+   "weight": 30,
+   "when": {
+    "all": [
+     "offPlatform",
+     "payFirst"
+    ]
+   },
+   "text": {
+    "en": [
+     "Seller wants payment first outside the app",
+     "When a seller takes you to private chat and asks you to transfer first, you lose the shopping app's buyer protection. Check the seller's account at semakmule.rmp.gov.my, and pay only inside the app."
+    ],
+    "ms": [
+     "Penjual minta bayar dulu di luar aplikasi",
+     "Bila penjual bawa anda ke chat peribadi dan minta transfer dulu, anda hilang perlindungan pembeli aplikasi. Semak akaun penjual di semakmule.rmp.gov.my, dan bayar hanya dalam aplikasi."
+    ]
+   },
+   "sources": [
+    "https://newswav.com/article/pm-tepi-taktik-penjenayah-e-dagang-perdaya-pembeli-A2612_DfrmuG",
+    "https://penangtoday.my/news/11249/police-warn-shoppers-against-pm-tepi-deals-as-e-commerce-scams-surge/"
+   ],
+   "added": "2026-12-27"
   }
  ],
  "combos": [
@@ -1617,6 +1670,32 @@
     "https://www.thevibes.com/articles/news/130750/thirty-eight-arrested-as-scammers-use-fake-police-offices-to-deceive-victims-in-video-calls",
     "https://mediaselangor.com/en/2026/12/413693"
    ]
+  },
+  {
+   "id": "pm_tepi_deal",
+   "expect": "high",
+   "label": {
+    "en": "\"PM tepi\" cheap phone deal",
+    "ms": "Urusan \"PM tepi\" telefon murah"
+   },
+   "text": "iPhone 16 Pro Max original, harga bawah harga pasaran RM1,800 sahaja! Stok terhad. PM tepi ye, transfer dulu ke akaun saya, saya pos hari ni juga.",
+   "basedOn": [
+    "https://newswav.com/article/pm-tepi-taktik-penjenayah-e-dagang-perdaya-pembeli-A2612_DfrmuG",
+    "https://penangtoday.my/news/11249/police-warn-shoppers-against-pm-tepi-deals-as-e-commerce-scams-surge/"
+   ]
+  },
+  {
+   "id": "pdrm_saman_discount",
+   "expect": "high",
+   "label": {
+    "en": "Fake PDRM 50% summons discount",
+    "ms": "Diskaun saman 50% PDRM palsu"
+   },
+   "text": "PDRM: Anda mempunyai saman e-parking tertunggak RM300. Dapatkan diskaun 50% (RM150) jika dibayar segera. https://kv8tpay.com/s/9df2",
+   "basedOn": [
+    "https://newswav.com/article/psa-received-a-pdrm-sms-offering-50-discount-on-your-saman-it-s-a-scam-A2612_nsMc4T",
+    "https://fuzz.my/20261225213245369"
+   ]
   }
  ],
  "safeExamples": [
@@ -1647,9 +1726,22 @@
   "Kak, tolong bayar dulu parking, nanti saya ganti.",
   "Mak, nanti tolong keluarkan duit tunai RM200 dan serahkan kepada Pak Long untuk kenduri ya.",
   "Polis menasihatkan orang ramai supaya jangan keluarkan wang tunai dan serahkan kepada sesiapa atas alasan siasatan. Hubungi 997 jika ragu.",
-  "MCMC says it cannot terminate phone lines. If someone calls claiming this, hang up."
+  "MCMC says it cannot terminate phone lines. If someone calls claiming this, hang up.",
+  "Barang ni ada lagi? Nanti saya PM tepi tanya saiz dan warna.",
+  "Polis nasihat jangan buat urusan PM tepi. Beli dan bayar terus dalam aplikasi Shopee supaya ada perlindungan pembeli."
  ],
  "updates": [
+  {
+   "date": "2026-12-27",
+   "en": "Added warnings for \"PM tepi\" online shopping scams: sellers who move the deal to private chat with too-cheap prices or ask you to transfer first (Bukit Aman CCID says 19,262 e-commerce scam cases in Jan-Nov 2026). Checked the new fake PDRM \"50% summons discount\" SMS: it is already caught.",
+   "ms": "Tambah amaran untuk penipuan beli-belah \"PM tepi\": penjual yang bawa urusan ke chat peribadi dengan harga terlalu murah atau minta transfer dulu (JSJK Bukit Aman catat 19,262 kes penipuan e-dagang pada Jan-Nov 2026). Semak SMS palsu PDRM \"diskaun saman 50%\" yang baharu: ia sudah dikesan.",
+   "sources": [
+    "https://newswav.com/article/pm-tepi-taktik-penjenayah-e-dagang-perdaya-pembeli-A2612_DfrmuG",
+    "https://penangtoday.my/news/11249/police-warn-shoppers-against-pm-tepi-deals-as-e-commerce-scams-surge/",
+    "https://newswav.com/article/psa-received-a-pdrm-sms-offering-50-discount-on-your-saman-it-s-a-scam-A2612_nsMc4T",
+    "https://fuzz.my/20261225213245369"
+   ]
+  },
   {
    "date": "2026-12-20",
    "en": "Added a warning for fake police (including \"Chinese police\" on WeChat/Zoom video calls) who tell victims to withdraw cash \"for investigation\" and hand it to a collector. Also now spots fake MCMC / Communications Ministry callers threatening to cut your phone line, and English \"police\".",
