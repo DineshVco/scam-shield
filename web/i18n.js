@@ -1,4 +1,4 @@
-// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Sus or Safe (formerly Scam Shield). Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
 // Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice.
 
 // Interface text in English (en) and Bahasa Melayu (ms).
@@ -126,11 +126,12 @@ export const UI = {
   en: {
     lang: 'BM',
     countryLabel: 'Checking for',
+    tagline: 'Free scam checker',
     navCheck: 'Check',
     navHow: 'How it works',
     navLatest: 'Latest scams',
     heroTitle: 'Check it before you click, pay or reply.',
-    heroText: 'Paste a message, a link or drop a file. Scam Shield shows the warning signs in plain words, using patterns from Malaysian police, Bank Negara, LHDN, MOF and news reports.',
+    heroText: 'Is it sus (suspicious) or safe? Paste a message, a link or drop a file. Sus or Safe shows the warning signs in plain words, using patterns from Malaysian police, Bank Negara, LHDN, MOF and news reports.',
     trust: [
       ['Private', 'Everything is checked on your phone. Nothing is uploaded.'],
       ['Updated weekly', 'New scam patterns from police and news reports are added every week.'],
@@ -175,7 +176,7 @@ export const UI = {
     fbMissed: 'It is a scam, you missed it',
     fbFalse: 'It is safe, not a scam',
     fbTextLabel: 'What should we look at?',
-    fbPrivacy: 'This is the only time anything leaves your device: what you send here goes to the Scam Shield team to improve the checks. Remove names, phone numbers, IC and account numbers first.',
+    fbPrivacy: 'This is the only time anything leaves your device: what you send here goes to the Sus or Safe team to improve the checks. Remove names, phone numbers, IC and account numbers first.',
     fbNoteLabel: 'Anything else? (optional, e.g. "my aunt got this on WhatsApp")',
     fbSend: 'Send report',
     fbCancel: 'Cancel',
@@ -185,8 +186,8 @@ export const UI = {
     copied: 'Copied. Paste it in WhatsApp.',
     score: 'Risk score',
     learnMore: 'Source',
-    shareIntro: 'I checked this with Scam Shield:',
-    howTitle: 'How Scam Shield decides',
+    shareIntro: 'I checked this with Sus or Safe:',
+    howTitle: 'How Sus or Safe decides',
     howIntro: 'There is no AI guessing here. Every result can be traced back to a rule, and every rule to a real report.',
     how: [
       ['Read', 'Your text is cleaned up: hidden characters removed, tricks like "0TP" or "p@ssword" undone. Links are pulled out and their addresses checked against official websites.'],
@@ -200,9 +201,9 @@ export const UI = {
     statsSources: 'official and news sources',
     statsUpdated: 'Last updated',
     latestTitle: 'Latest scam patterns we added',
-    latestIntro: 'Scam Shield checks Malaysian police, government and news reports every week. When a new trick appears, a pattern is added here.',
+    latestIntro: 'Sus or Safe checks Malaysian police, government and news reports every week. When a new trick appears, a pattern is added here.',
     sourcesTitle: 'Where the patterns come from',
-    sourcesIntro: 'Each warning in Scam Shield links to the report it is based on.',
+    sourcesIntro: 'Each warning in Sus or Safe links to the report it is based on.',
     privacy: 'Your message, link or file never leaves your device, unless you choose to report a mistake. No accounts, no tracking.',
     footer: 'Free, open-source project. Rule-based: it can miss new scams. Not legal or financial advice.',
     source: 'Source code on GitHub',
@@ -210,11 +211,12 @@ export const UI = {
   ms: {
     lang: 'EN',
     countryLabel: 'Semak untuk',
+    tagline: 'Penyemak penipuan percuma',
     navCheck: 'Semak',
     navHow: 'Cara ia berfungsi',
     navLatest: 'Penipuan terkini',
     heroTitle: 'Semak dulu sebelum tekan, bayar atau balas.',
-    heroText: 'Tampal mesej, pautan atau letak fail. Scam Shield tunjukkan tanda amaran dalam bahasa mudah, berdasarkan corak daripada polis, Bank Negara, LHDN, MOF dan laporan berita Malaysia.',
+    heroText: 'Sus (mencurigakan) atau selamat? Tampal mesej, pautan atau letak fail. Sus or Safe tunjukkan tanda amaran dalam bahasa mudah, berdasarkan corak daripada polis, Bank Negara, LHDN, MOF dan laporan berita Malaysia.',
     trust: [
       ['Peribadi', 'Semua disemak dalam telefon anda. Tiada apa dimuat naik.'],
       ['Dikemas kini setiap minggu', 'Corak penipuan baru daripada laporan polis dan berita ditambah setiap minggu.'],
@@ -259,7 +261,7 @@ export const UI = {
     fbMissed: 'Ini penipuan, anda terlepas',
     fbFalse: 'Ini selamat, bukan penipuan',
     fbTextLabel: 'Apa yang perlu kami semak?',
-    fbPrivacy: 'Hanya kali ini sahaja sesuatu keluar dari peranti anda: apa yang anda hantar di sini pergi kepada pasukan Scam Shield untuk menambah baik semakan. Buang nama, nombor telefon, IC dan nombor akaun dahulu.',
+    fbPrivacy: 'Hanya kali ini sahaja sesuatu keluar dari peranti anda: apa yang anda hantar di sini pergi kepada pasukan Sus or Safe untuk menambah baik semakan. Buang nama, nombor telefon, IC dan nombor akaun dahulu.',
     fbNoteLabel: 'Apa-apa lagi? (pilihan, cth. "makcik saya dapat ini di WhatsApp")',
     fbSend: 'Hantar laporan',
     fbCancel: 'Batal',
@@ -269,8 +271,8 @@ export const UI = {
     copied: 'Disalin. Tampal dalam WhatsApp.',
     score: 'Skor risiko',
     learnMore: 'Sumber',
-    shareIntro: 'Saya semak ini dengan Scam Shield:',
-    howTitle: 'Bagaimana Scam Shield membuat keputusan',
+    shareIntro: 'Saya semak ini dengan Sus or Safe:',
+    howTitle: 'Bagaimana Sus or Safe membuat keputusan',
     howIntro: 'Tiada AI yang meneka di sini. Setiap keputusan boleh dijejak kepada satu peraturan, dan setiap peraturan kepada laporan sebenar.',
     how: [
       ['Baca', 'Teks anda dibersihkan: aksara tersembunyi dibuang, helah seperti "0TP" atau "p@ssword" dibetulkan. Pautan dikeluarkan dan alamatnya disemak dengan laman rasmi.'],
@@ -284,9 +286,9 @@ export const UI = {
     statsSources: 'sumber rasmi dan berita',
     statsUpdated: 'Kemas kini terakhir',
     latestTitle: 'Corak penipuan terkini yang kami tambah',
-    latestIntro: 'Scam Shield menyemak laporan polis, kerajaan dan berita Malaysia setiap minggu. Apabila helah baru muncul, corak ditambah di sini.',
+    latestIntro: 'Sus or Safe menyemak laporan polis, kerajaan dan berita Malaysia setiap minggu. Apabila helah baru muncul, corak ditambah di sini.',
     sourcesTitle: 'Dari mana corak ini datang',
-    sourcesIntro: 'Setiap amaran dalam Scam Shield dipautkan kepada laporan asalnya.',
+    sourcesIntro: 'Setiap amaran dalam Sus or Safe dipautkan kepada laporan asalnya.',
     privacy: 'Mesej, pautan atau fail anda tidak keluar dari peranti anda, kecuali jika anda memilih untuk melaporkan kesilapan. Tiada akaun, tiada penjejakan.',
     footer: 'Projek percuma dan sumber terbuka. Berasaskan peraturan: ia mungkin terlepas penipuan baru. Bukan nasihat undang-undang atau kewangan.',
     source: 'Kod sumber di GitHub',
@@ -299,7 +301,7 @@ export const UI = {
 
 const WORLD_UI = {
   en: (c, K) => ({
-    heroText: `Paste a message, a link or drop a file. Scam Shield shows the warning signs in plain words, using warnings from police, government and consumer agencies.${c ? ` Now checking for: ${c}.` : ''}`,
+    heroText: `Is it sus (suspicious) or safe? Paste a message, a link or drop a file. Sus or Safe shows the warning signs in plain words, using warnings from police, government and consumer agencies.${c ? ` Now checking for: ${c}.` : ''}`,
     trust: [
       UI.en.trust[0],
       ['Real warnings', 'Every scam pattern links to the official warning it is based on.'],
@@ -316,7 +318,7 @@ const WORLD_UI = {
     latestIntro: 'These patterns come from police, government and consumer agency warnings. They are checked in English messages only for now.',
   }),
   ms: (c, K) => ({
-    heroText: `Tampal mesej, pautan atau letak fail. Scam Shield tunjukkan tanda amaran dalam bahasa mudah, berdasarkan amaran polis, kerajaan dan agensi pengguna.${c ? ` Sedang menyemak untuk: ${c}.` : ''}`,
+    heroText: `Sus (mencurigakan) atau selamat? Tampal mesej, pautan atau letak fail. Sus or Safe tunjukkan tanda amaran dalam bahasa mudah, berdasarkan amaran polis, kerajaan dan agensi pengguna.${c ? ` Sedang menyemak untuk: ${c}.` : ''}`,
     trust: [
       UI.ms.trust[0],
       ['Amaran sebenar', 'Setiap corak penipuan dipautkan kepada amaran rasmi asalnya.'],

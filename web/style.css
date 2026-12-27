@@ -1,7 +1,7 @@
-/* Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+/* Sus or Safe (formerly Scam Shield). Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
    Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice. */
 
-/* Scam Shield
+/* Sus or Safe
    Type: Atkinson Hyperlegible Next (Braille Institute), made for low-vision readers.
    Palette: cool fog + deep navy ink, with one accent: a yellow highlighter.
    The signature: your own message comes back marked up, like someone went over it with a highlighter. */
@@ -57,6 +57,8 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .bar { border-bottom: 1px solid var(--rule); background: var(--fog); }
 .bar-inner { display: flex; align-items: center; gap: 1.5rem; height: 4rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 800; text-decoration: none; letter-spacing: -0.01em; font-size: var(--s-1); }
+.brand-text { display: grid; line-height: 1.1; }
+.brand-text small { font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--quiet); }
 .logo { width: 1.75rem; height: 1.75rem; }
 .logo path { fill: var(--ink); }
 .logo rect { fill: var(--marker); }
@@ -92,7 +94,6 @@ h1 {
 .country-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.5rem 0.6rem; font-size: var(--s--1); }
 .country-row label { color: var(--quiet); font-weight: 700; }
 .country-row select { flex: 0 1 auto; min-width: 0; font: inherit; font-weight: 700; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0.4rem 0.5rem; min-height: 2.5rem; }
-.country-note { margin: 0 0.5rem 0.6rem; padding-left: 0.7rem; border-left: 4px solid var(--marker); font-size: var(--s--1); color: var(--ink-2); }
 .checker { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 0.5rem; }
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; background: var(--fog); border-radius: 7px; padding: 0.25rem; }
 .tabs button {

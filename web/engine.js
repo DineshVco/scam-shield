@@ -1,7 +1,7 @@
-// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Sus or Safe (formerly Scam Shield). Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
 // Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice.
 
-// Scam Shield message engine.
+// Sus or Safe message engine.
 // Runs fully offline (in the browser or in Node). No network calls, nothing stored.
 //
 // The scam knowledge (word patterns, rules, official websites, examples) lives in

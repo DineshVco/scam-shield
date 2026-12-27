@@ -1,10 +1,12 @@
-# 🛡️ Scam Shield
+# 🛡️ Sus or Safe
+
+*Formerly called Scam Shield. The new name avoids a mix-up with the Singapore Government's ScamShield app and T-Mobile's Scam Shield app.*
 
 **Check a message, a link or a file before you trust it. Free, private, in BM and English. Built in Malaysia, now for more countries.**
 
-👉 **Try it:** https://scamshield-my.netlify.app/ (also on [GitHub Pages](https://dineshvco.github.io/scam-shield/))
+👉 **Try it:** https://susorsafe.netlify.app/ (also on [GitHub Pages](https://dineshvco.github.io/scam-shield/))
 
-Scam Shield shows *why* something looks like a scam, in plain words. It highlights the exact phrases in your message, and links every warning to the police, government or news report it comes from.
+Sus or Safe shows *why* something looks like a scam, in plain words. It highlights the exact phrases in your message, and links every warning to the police, government or news report it comes from.
 
 ## Countries
 
@@ -101,7 +103,7 @@ Call your bank straight away. Then, in Malaysia, call the **National Scam Respon
 
 ## Copyright and license
 
-Copyright (c) 2026 Dinesh Kumar ([Nash, @DineshVco](https://github.com/DineshVco)). Scam Shield was designed and built by Nash, with help from Claude.
+Copyright (c) 2026 Dinesh Kumar ([Nash, @DineshVco](https://github.com/DineshVco)). Sus or Safe was designed and built by Nash, with help from Claude.
 
 The code is public, but it is **not** free for commercial use. It is released under the [PolyForm Noncommercial License 1.0.0](LICENSE).
 

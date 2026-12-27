@@ -34,7 +34,6 @@ for (const c of codes) {
     for (const id of Object.keys(p.ruleText || {})) assert.ok(world.rules.some((r) => r.id === id), `ruleText for unknown rule ${id}`);
     for (const l of ['en', 'ms']) {
       assert.ok(p.help.hotline[l] && p.help.step[l], `help ${l}`);
-      if (p.notice) assert.ok(p.notice[l]);
     }
     if (p.help.href) assert.match(p.help.href, /^(tel:[\d+]+|https:\/\/.+)$/);
     assert.match(p.help.source, /^https:\/\//);

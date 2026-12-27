@@ -176,10 +176,6 @@
   },
   "source": "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/"
  },
- "notice": {
-  "en": "Scam Shield is an independent project. It is not the Singapore Government's ScamShield app. That one is at scamshield.gov.sg.",
-  "ms": "Scam Shield ialah projek bebas. Ia bukan aplikasi ScamShield Kerajaan Singapura. Yang itu ada di scamshield.gov.sg."
- },
  "patterns": {
   "sgInsurance": "\\b(insurance|unionpay|ntuc|prudential|policy|premium)\\b"
  },

@@ -1,4 +1,4 @@
-// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Sus or Safe (formerly Scam Shield). Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
 // Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice.
 
 import { createEngine } from './engine.js';
@@ -82,9 +82,6 @@ function renderCountry() {
   $('countryLabel').textContent = t.countryLabel;
   $('country').replaceChildren(...COUNTRIES.map((c) => el('option', { value: c.code }, c.name[lang])));
   $('country').value = country;
-  const note = K && K.notice && K.notice[lang];
-  $('countryNote').hidden = !note;
-  $('countryNote').textContent = note || '';
   const help = (K && K.help) || (country === HOME ? { label: '997', href: 'tel:997' } : { href: null });
   $('hotlineLink').hidden = !help.href;
   if (help.href) {
