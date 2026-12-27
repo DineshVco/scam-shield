@@ -1,16 +1,31 @@
 # 🛡️ Scam Shield
 
-**Check a message, a link or a file before you trust it. Free, private, in BM and English, built for Malaysia.**
+**Check a message, a link or a file before you trust it. Free, private, in BM and English. Built in Malaysia, now for more countries.**
 
 👉 **Try it:** https://scamshield-my.netlify.app/ (also on [GitHub Pages](https://dineshvco.github.io/scam-shield/))
 
 Scam Shield shows *why* something looks like a scam, in plain words. It highlights the exact phrases in your message, and links every warning to the police, government or news report it comes from.
 
+## Countries
+
+| Country | Data | Help shown |
+|---|---|---|
+| **Malaysia** | `knowledge.json`, BM + English messages | 997 (NSRC) |
+| **Singapore** | shared world list + `countries/sg.json` | 1799 (ScamShield Helpline) |
+| **United Kingdom** | shared world list + `countries/gb.json` | 159, Report Fraud |
+| **Australia** | shared world list + `countries/au.json` | IDCARE, Scamwatch |
+| **United States** | shared world list + `countries/us.json` | ReportFraud.ftc.gov |
+| **Another country** | shared world list only | your bank and local police |
+
+The page starts with the country that matches your device's time zone. Nothing is sent anywhere to work this out, and you can change it. Outside Malaysia, the checker reads **English messages only** for now.
+
+Accuracy on sealed messages that were not used to write the rules (27 Dec 2026, 48 scams and 40 normal messages for the four new countries): 32 of 48 scams rated red, 34 of 48 rated red or orange, 2 of 40 normal messages wrongly flagged. Most of those messages were rebuilt from official warnings, not copied word for word. Run `node scripts/benchmark.mjs` for the current numbers.
+
 ## What it checks
 
 | Mode | What it looks for |
 |---|---|
-| **Message** | 28 scam patterns from real Malaysian cases: Macau scam (fake police/LHDN/court), unpaid toll & summons SMS, fake STR/SARA aid, WhatsApp "account will be banned", reward points expiring, parcel fees & COD riders, "like & follow" job tasks, fast-profit investment, "Mum, new number", fake money-recovery agents, OTP/TAC requests, .apk files and more. |
+| **Message** | Scam patterns from real cases. In Malaysia: Macau scam (fake police/LHDN/court), unpaid toll & summons SMS, fake STR/SARA aid, WhatsApp "account will be banned", reward points expiring, parcel fees & COD riders, "like & follow" job tasks, fast-profit investment, "Mum, new number", fake money-recovery agents, OTP/TAC requests, .apk files and more. |
 | **Link** | Look-alike spellings (`whtasapp-a.com`), brand names on fake domains (`maybank2u-secure-verify.com`), fake government sites (not `.gov.my`), short links, odd endings (.xyz, .top), number-only addresses, look-alike letters from other alphabets, the `@` trick, app downloads. The link is **never opened**. |
 | **File** | What the file *really* is (from its first bytes), Android apps (APK) like the fake wedding invitations, programs disguised as PDFs or photos, double extensions (`resit.pdf.exe`), Office macros, PDFs with scripts or auto-actions, zips hiding apps, and damaged/cut-off files. The file is **never uploaded**. |
 
@@ -43,18 +58,19 @@ Rule-based, not AI: free to run, works offline, gives the same answer every time
 
 ## Privacy
 
-Everything runs in the browser. No server, no accounts, no analytics. A strict Content-Security-Policy blocks requests to other websites. The only thing saved on your device is your language choice.
+Everything runs in the browser. No server, no accounts, no analytics. A strict Content-Security-Policy blocks requests to other websites. The only things saved on your device are your language and country choice.
 
 ## Run it
 
 Node.js 20+:
 
 ```bash
-npm test                                  # 72 tests
+npm test
 npm start                                 # site at http://localhost:3000
 node scripts/check.mjs "message text"     # check from the terminal
 node scripts/check.mjs --link "bit.ly/x"
 node scripts/check.mjs --file some.apk
+node scripts/check.mjs --country sg "message text"   # sg, gb, au, us, int
 ```
 
 ## Project structure
@@ -67,7 +83,10 @@ web/
   file.js          file checker (magic bytes, zip contents, PDF scripts)
   marks.js         finds the scam phrases to highlight
   i18n.js          interface text, English + Bahasa Melayu
-  data/knowledge.json   all scam knowledge, updated weekly
+  country.js       country list, starting country, joins world + country data
+  data/knowledge.json   Malaysia: all scam knowledge, updated every week
+  data/world.json       scam tricks that are the same in every other country
+  data/countries/       one small file per country: banks, agencies, hotline, examples
   fonts/           Atkinson Hyperlegible Next (for low-vision readers)
 tests/             messages, links, files, knowledge-file checks
 scripts/check.mjs  command-line checker
@@ -76,7 +95,7 @@ docs/              interview notes, update playbook
 
 ## If you've been scammed
 
-Call your bank and the **National Scam Response Centre at 997** (24 hours) straight away. Check phone and account numbers at [Semak Mule](https://semakmule.rmp.gov.my).
+Call your bank straight away. Then, in Malaysia, call the **National Scam Response Centre at 997** (24 hours) and check phone and account numbers at [Semak Mule](https://semakmule.rmp.gov.my). For other countries, choose your country on the site to see who to call.
 
 ---
 

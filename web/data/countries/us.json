@@ -1,0 +1,368 @@
+{
+ "code": "us",
+ "updated": "2026-12-27",
+ "phone": {
+  "code": "1",
+  "length": 10,
+  "pattern": "(?:\\+?1[- .]?)?\\(?\\b[2-9]\\d{2}\\)?[- .]?\\d{3}[- .]?\\d{4}\\b"
+ },
+ "words": {
+  "authority": [
+   "irs",
+   "fbi",
+   "ftc",
+   "social security( administration)?",
+   "medicare",
+   "dmv",
+   "department of motor vehicles",
+   "ice",
+   "dea",
+   "homeland security",
+   "u\\.?s\\.? marshals?",
+   "treasury",
+   "county clerk",
+   "district attorney"
+  ],
+  "bankName": [
+   "chase",
+   "bank of america",
+   "wells fargo",
+   "citi",
+   "capital one",
+   "us bank",
+   "u\\.s\\. bank",
+   "zelle",
+   "venmo",
+   "cash ?app",
+   "credit union"
+  ],
+  "parcelWord": [
+   "usps",
+   "ups",
+   "u\\.s\\. post(al service)?",
+   "post office"
+  ],
+  "personalInfo": [
+   "ssn",
+   "social security number",
+   "medicare (number|card)"
+  ],
+  "tollWord": [
+   "e-?z ?-?pass",
+   "ez ?pass",
+   "sunpass",
+   "txtag",
+   "fastrak",
+   "i-?pass",
+   "peach pass",
+   "paytollo",
+   "toll services",
+   "dmv",
+   "department of motor vehicles",
+   "jury duty",
+   "turnpike"
+  ],
+  "aidWord": [
+   "stimulus (check|payment)",
+   "economic impact payment",
+   "inflation (refund|relief|rebate)( check| payment)?",
+   "medicare (benefits?|card)",
+   "snap (benefits?|card)",
+   "ebt (card|benefits?)",
+   "(tariff|doge) (rebate|dividend|check|refund)( check)?",
+   "health subsidy"
+  ],
+  "taxWord": [
+   "irs"
+  ],
+  "brandSender": [
+   "usps",
+   "ups",
+   "irs",
+   "dmv",
+   "e-?z ?-?pass",
+   "ez ?pass",
+   "sunpass",
+   "txtag",
+   "fastrak",
+   "chase",
+   "bank of america",
+   "wells fargo",
+   "citibank",
+   "capital one",
+   "zelle",
+   "venmo",
+   "cash ?app",
+   "walmart",
+   "costco",
+   "verizon",
+   "at&t",
+   "t-mobile",
+   "xfinity",
+   "social security",
+   "medicare"
+  ],
+  "techBrand": [
+   "walmart",
+   "costco"
+  ]
+ },
+ "domains": {
+  "official": [
+   "usps.com",
+   "chase.com",
+   "bankofamerica.com",
+   "wellsfargo.com",
+   "citi.com",
+   "citibank.com",
+   "capitalone.com",
+   "usbank.com",
+   "zelle.com",
+   "venmo.com",
+   "cash.app",
+   "verizon.com",
+   "att.com",
+   "t-mobile.com",
+   "e-zpassiag.com",
+   "e-zpassny.com",
+   "ezpassva.com",
+   "sunpass.com",
+   "bayareafastrak.org",
+   "thetollroads.com",
+   "paturnpike.com",
+   "illinoistollway.com",
+   "aarp.org"
+  ],
+  "brandTokens": [
+   "usps",
+   "irs",
+   "ezpass",
+   "e-zpass",
+   "ezdrive",
+   "sunpass",
+   "fastrak",
+   "txtag",
+   "bankofamerica",
+   "wellsfargo",
+   "capitalone",
+   "medicare",
+   "zelle"
+  ],
+  "cautiousTokens": [
+   "chase",
+   "citi",
+   "venmo",
+   "dmv",
+   "ssa",
+   "walmart",
+   "costco",
+   "verizon",
+   "paytollo",
+   "usbank"
+  ],
+  "typoTargets": [
+   "bankofamerica",
+   "wellsfargo",
+   "sunpass",
+   "capitalone"
+  ],
+  "officialPhones": [
+   "1-877-382-4357",
+   "1-877-876-2455",
+   "911",
+   "988"
+  ]
+ },
+ "help": {
+  "label": "ReportFraud.ftc.gov",
+  "href": "https://reportfraud.ftc.gov/",
+  "share": "US: call your bank, then report at ReportFraud.ftc.gov",
+  "hotline": {
+   "en": "Already sent money or shared a code? Call your bank or card company now, using the number on your card. Then report it to the FTC.",
+   "ms": "Sudah hantar wang atau beri kod? Telefon bank atau syarikat kad anda sekarang guna nombor pada kad. Kemudian laporkan kepada FTC."
+  },
+  "step": {
+   "en": "Forward scam texts to 7726 (SPAM), then delete them.",
+   "ms": "Majukan teks penipuan ke 7726 (SPAM), kemudian padam."
+  },
+  "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+ },
+ "notice": {
+  "en": "Scam Shield is an independent project. It is not connected to T-Mobile's Scam Shield app.",
+  "ms": "Scam Shield ialah projek bebas. Ia tiada kaitan dengan aplikasi Scam Shield T-Mobile."
+ },
+ "linkExamples": [
+  [
+   "https://usps.com-parcel-help.top/track",
+   "USPS"
+  ],
+  [
+   "ezpass-toll-pay.xin/pay",
+   "E-ZPass"
+  ],
+  [
+   "https://bit.ly/3xYz",
+   "bit.ly"
+  ],
+  [
+   "https://www.usps.com",
+   "USPS (real)"
+  ]
+ ],
+ "ruleText": {
+  "parcel": {
+   "text": {
+    "en": [
+     "Says there is a problem with your package",
+     "USPS says its tracking texts do not contain a link, and it only sends them if you asked for tracking. Check at usps.com yourself."
+    ],
+    "ms": [
+     "Kata ada masalah dengan bungkusan anda",
+     "USPS berkata teks penjejakannya tiada pautan, dan hanya dihantar jika anda minta. Semak sendiri di usps.com."
+    ]
+   },
+   "sources": [
+    "https://www.uspis.gov/news/scam-article/smishing"
+   ]
+  },
+  "toll_fine": {
+   "text": {
+    "en": [
+     "Unpaid toll or DMV ticket",
+     "The FTC says texts about unpaid tolls or overdue traffic tickets are probably scams. Contact the toll agency or your state DMV on a website you know is real."
+    ],
+    "ms": [
+     "Tol belum dibayar atau saman DMV",
+     "FTC berkata teks tentang tol belum dibayar atau saman trafik tertunggak mungkin penipuan. Hubungi agensi tol atau DMV negeri anda melalui laman yang anda tahu sebenar."
+    ]
+   },
+   "sources": [
+    "https://www.consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam",
+    "https://consumer.ftc.gov/consumer-alerts/2025/07/text-about-overdue-traffic-ticket-probably-scam"
+   ]
+  },
+  "tax_refund": {
+   "text": {
+    "en": [
+     "IRS or tax refund message",
+     "The IRS only texts people who gave permission. Check your refund only at irs.gov."
+    ],
+    "ms": [
+     "Mesej IRS atau bayaran balik cukai",
+     "IRS hanya menghantar teks kepada orang yang memberi kebenaran. Semak bayaran balik hanya di irs.gov."
+    ]
+   },
+   "sources": [
+    "https://irs.gov/newsroom/ways-to-tell-if-the-irs-is-reaching-out-or-if-its-a-scammer"
+   ]
+  },
+  "recovery": {
+   "sources": [
+    "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+   ]
+  },
+  "urgency": {
+   "sources": [
+    "https://consumer.ftc.gov/consumer-alerts/2025/07/text-about-overdue-traffic-ticket-probably-scam"
+   ]
+  },
+  "threat": {
+   "sources": [
+    "https://consumer.ftc.gov/consumer-alerts/2025/07/text-about-overdue-traffic-ticket-probably-scam",
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   ]
+  },
+  "short_link": {
+   "sources": [
+    "https://consumer.ftc.gov/consumer-alerts/2025/07/text-about-overdue-traffic-ticket-probably-scam"
+   ]
+  },
+  "safe_account": {
+   "sources": [
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   ]
+  }
+ },
+ "samples": [
+  {
+   "id": "us_toll",
+   "expect": "high",
+   "label": {
+    "en": "E-ZPass toll",
+    "ms": "Tol E-ZPass"
+   },
+   "text": "E-ZPass Final Reminder: You have an outstanding toll balance of $6.99. Pay by tomorrow to avoid late fees and suspension of your registration: https://ezpass-toll-pay.xin/pay",
+   "basedOn": [
+    "https://www.consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam"
+   ]
+  },
+  {
+   "id": "us_usps",
+   "expect": "high",
+   "label": {
+    "en": "USPS package",
+    "ms": "Bungkusan USPS"
+   },
+   "text": "USPS: Your package is being held at the warehouse because of an incorrect address. Please update your address within 12 hours: https://usps.com-parcel-help.top/track",
+   "basedOn": [
+    "https://www.uspis.gov/news/scam-article/smishing"
+   ]
+  },
+  {
+   "id": "us_amazon",
+   "expect": "high",
+   "label": {
+    "en": "Fake Amazon charge",
+    "ms": "Caj Amazon palsu"
+   },
+   "text": "Amazon: Your order for iPhone 17 Pro of $1,299.00 has been placed and your card will be charged. If this was not you, call 805-555-0142 immediately to cancel.",
+   "basedOn": [
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   ]
+  },
+  {
+   "id": "us_giftcard",
+   "expect": "high",
+   "label": {
+    "en": "Boss wants gift cards",
+    "ms": "Bos mahu kad hadiah"
+   },
+   "text": "Hi, are you free? I am in a meeting and need a favor. Please buy 5 Apple gift cards of $100 each, scratch the back and send me photos of the codes. I will pay you back today.",
+   "basedOn": [
+    "https://irs.gov/newsroom/ways-to-tell-if-the-irs-is-reaching-out-or-if-its-a-scammer"
+   ]
+  }
+ ],
+ "safeExamples": [
+  "Chase Fraud: Did you use card ending 1234 for $84.10 at TARGET? Reply YES or NO.",
+  "USPS 9400100000000000000000 Delivered, Front Door/Porch 03/12/2026 2:14pm",
+  "Your prescription is ready for pickup at CVS Pharmacy.",
+  "Venmo: Alex paid you $25.00 for pizza",
+  "I got my IRS refund yesterday, finally!",
+  "The kids' school registration fee is due Friday, can you pay it online?",
+  "E-ZPass: Your statement is ready. Log in at e-zpassny.com to view it."
+ ],
+ "updates": [
+  {
+   "date": "2026-12-27",
+   "en": "United States added: unpaid toll and DMV texts, USPS packages, fake Amazon charges, gift cards, task jobs and stimulus checks, from the FTC, IRS and Postal Inspection Service.",
+   "ms": "Amerika Syarikat ditambah: teks tol dan DMV, bungkusan USPS, caj Amazon palsu, kad hadiah, kerja tugasan dan cek bantuan, daripada FTC, IRS dan Postal Inspection Service.",
+   "sources": [
+    "https://www.consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam",
+    "https://consumer.ftc.gov/consumer-alerts/2025/07/text-about-overdue-traffic-ticket-probably-scam",
+    "https://www.uspis.gov/news/scam-article/smishing",
+    "https://irs.gov/newsroom/ways-to-tell-if-the-irs-is-reaching-out-or-if-its-a-scammer"
+   ]
+  }
+ ],
+ "watchSources": [
+  {
+   "name": "FTC consumer alerts",
+   "url": "https://consumer.ftc.gov/consumer-alerts"
+  },
+  {
+   "name": "IRS tax scams",
+   "url": "https://www.irs.gov/taxscam"
+  }
+ ]
+}

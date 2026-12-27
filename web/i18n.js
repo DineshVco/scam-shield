@@ -125,6 +125,7 @@ export const FILE_TEXT = {
 export const UI = {
   en: {
     lang: 'BM',
+    countryLabel: 'Checking for',
     navCheck: 'Check',
     navHow: 'How it works',
     navLatest: 'Latest scams',
@@ -208,6 +209,7 @@ export const UI = {
   },
   ms: {
     lang: 'EN',
+    countryLabel: 'Semak untuk',
     navCheck: 'Semak',
     navHow: 'Cara ia berfungsi',
     navLatest: 'Penipuan terkini',
@@ -290,3 +292,73 @@ export const UI = {
     source: 'Kod sumber di GitHub',
   },
 };
+
+// ---------------------------------------------------------------- other countries
+// Malaysia keeps the text above exactly as it is. For every other country these lines replace
+// the ones that only make sense in Malaysia. K is the knowledge built by country.js.
+
+const WORLD_UI = {
+  en: (c, K) => ({
+    heroText: `Paste a message, a link or drop a file. Scam Shield shows the warning signs in plain words, using warnings from police, government and consumer agencies.${c ? ` Now checking for: ${c}.` : ''}`,
+    trust: [
+      UI.en.trust[0],
+      ['Real warnings', 'Every scam pattern links to the official warning it is based on.'],
+      ['Free', 'English and Bahasa Melayu. No sign-up, no ads.'],
+    ],
+    msgPlaceholder: 'Paste the text, WhatsApp or email message here',
+    linkPlaceholder: `Paste a link, for example ${K.linkExamples[0][0].replace(/^https:\/\//, '')}`,
+    steps: [UI.en.steps[0], UI.en.steps[1], K.help.step.en].filter(Boolean),
+    hotline: K.help.hotline.en,
+    fbPrivacy: UI.en.fbPrivacy.replace('IC and account numbers', 'ID and account numbers'),
+    how: [UI.en.how[0],
+      ['Match', 'The message is compared with patterns from real scams: fake police and bank calls, toll and fine notices, tax refunds, parcel fees, easy online jobs, investment groups, gift cards and more. Each match adds to a risk score.'],
+      ...UI.en.how.slice(2)],
+    latestIntro: 'These patterns come from police, government and consumer agency warnings. They are checked in English messages only for now.',
+  }),
+  ms: (c, K) => ({
+    heroText: `Tampal mesej, pautan atau letak fail. Scam Shield tunjukkan tanda amaran dalam bahasa mudah, berdasarkan amaran polis, kerajaan dan agensi pengguna.${c ? ` Sedang menyemak untuk: ${c}.` : ''}`,
+    trust: [
+      UI.ms.trust[0],
+      ['Amaran sebenar', 'Setiap corak penipuan dipautkan kepada amaran rasmi asalnya.'],
+      ['Percuma', 'English dan Bahasa Melayu. Tiada daftar, tiada iklan.'],
+    ],
+    msgPlaceholder: 'Tampal mesej teks, WhatsApp atau e-mel di sini',
+    linkPlaceholder: `Tampal pautan, contohnya ${K.linkExamples[0][0].replace(/^https:\/\//, '')}`,
+    steps: [UI.ms.steps[0], UI.ms.steps[1], K.help.step.ms].filter(Boolean),
+    hotline: K.help.hotline.ms,
+    fbPrivacy: UI.ms.fbPrivacy.replace('IC dan nombor akaun', 'ID dan nombor akaun'),
+    how: [UI.ms.how[0],
+      ['Padankan', 'Mesej dibandingkan dengan corak penipuan sebenar: panggilan polis dan bank palsu, notis tol dan saman, bayaran balik cukai, caj bungkusan, kerja online mudah, kumpulan pelaburan, kad hadiah dan lain-lain. Setiap padanan menambah skor risiko.'],
+      ...UI.ms.how.slice(2)],
+    latestIntro: 'Corak ini datang daripada amaran polis, kerajaan dan agensi pengguna. Buat masa ini ia hanya menyemak mesej dalam bahasa Inggeris.',
+  }),
+};
+
+const WORLD_LINK_TEXT = {
+  l_apk: {
+    en: ['Downloads an Android app (.apk)', 'Opening this installs an app from outside the Play Store. Apps like this can read your messages and take over your phone. Do not open it.'],
+    ms: ['Memuat turun aplikasi Android (.apk)', 'Membuka pautan ini memasang aplikasi dari luar Play Store. Aplikasi seperti ini boleh membaca mesej dan mengambil alih telefon anda. Jangan buka.'],
+  },
+  l_gov: {
+    en: ['Pretends to be a government site', 'The address uses "gov" but it does not have a real government ending, like .gov, .gov.uk, .gov.au or .gov.sg.'],
+    ms: ['Menyamar sebagai laman kerajaan', 'Alamat ini guna "gov" tetapi tiada hujung kerajaan sebenar, seperti .gov, .gov.uk, .gov.au atau .gov.sg.'],
+  },
+};
+
+const WORLD_FILE_TEXT = {
+  f_apk: {
+    en: ['This is an Android app (APK)', 'APK files sent in a chat are a common way to infect a phone. They are often disguised as invitations, receipts or parcel notices. Do not install it.'],
+    ms: ['Ini aplikasi Android (APK)', 'Fail APK yang dihantar dalam sembang ialah cara biasa untuk menjangkiti telefon. Ia sering menyamar sebagai jemputan, resit atau notis bungkusan. Jangan pasang.'],
+  },
+};
+
+// Used for the moment before a country file has loaded.
+const LOADING = { linkExamples: [['example.com/page']], help: { step: { en: '', ms: '' }, hotline: { en: '', ms: '' } } };
+
+// All page text for one language and country.
+export function pageText(lang, country, countryName, K) {
+  if (country === 'my') return UI[lang];
+  return { ...UI[lang], ...WORLD_UI[lang](countryName, K || LOADING) };
+}
+export const linkText = (id, lang, country) => ((country !== 'my' && WORLD_LINK_TEXT[id]) || LINK_TEXT[id])[lang];
+export const fileText = (id, lang, country) => ((country !== 'my' && WORLD_FILE_TEXT[id]) || FILE_TEXT[id])[lang];

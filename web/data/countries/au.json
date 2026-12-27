@@ -1,0 +1,318 @@
+{
+ "code": "au",
+ "updated": "2026-12-27",
+ "phone": {
+  "code": "61",
+  "length": 9,
+  "pattern": "(?:\\+61[- ]?|\\b0)[2-478](?:[- ]?\\d){8}\\b|\\b1[38]00[- ]?\\d{3}[- ]?\\d{3}\\b|\\b13[- ]?\\d{2}[- ]?\\d{2}\\b"
+ },
+ "words": {
+  "authority": [
+   "ato",
+   "australian taxation office",
+   "services australia",
+   "centrelink",
+   "mygov",
+   "border force",
+   "afp",
+   "federal police",
+   "asic",
+   "accc",
+   "austrac"
+  ],
+  "bankName": [
+   "commbank",
+   "commonwealth bank",
+   "cba",
+   "nab",
+   "anz",
+   "westpac",
+   "st\\.? ?george",
+   "bankwest",
+   "ing",
+   "bendigo bank",
+   "macquarie",
+   "suncorp",
+   "boq"
+  ],
+  "parcelWord": [
+   "australia post",
+   "auspost",
+   "aus ?post",
+   "startrack",
+   "toll group",
+   "couriers? ?please"
+  ],
+  "personalInfo": [
+   "tfn",
+   "tax file number",
+   "medicare (card|number|details)",
+   "mygov (login|details|account)"
+  ],
+  "tollWord": [
+   "linkt",
+   "e-?toll",
+   "eastlink",
+   "transurban",
+   "citylink",
+   "demerit points",
+   "infringement",
+   "revenue nsw",
+   "vicroads"
+  ],
+  "aidWord": [
+   "centrelink (payment|bonus|refund)",
+   "medicare (rebate|refund|benefit)",
+   "(one-off|supplementary) payment"
+  ],
+  "taxWord": [
+   "ato",
+   "mygov",
+   "medicare"
+  ],
+  "brandSender": [
+   "ato",
+   "mygov",
+   "medicare",
+   "centrelink",
+   "services australia",
+   "australia post",
+   "auspost",
+   "linkt",
+   "commbank",
+   "commonwealth bank",
+   "nab",
+   "anz",
+   "westpac",
+   "bankwest",
+   "macquarie",
+   "telstra",
+   "optus",
+   "vodafone",
+   "coles",
+   "woolworths",
+   "everyday rewards",
+   "flybuys",
+   "qantas"
+  ]
+ },
+ "domains": {
+  "official": [
+   "commbank.com.au",
+   "nab.com.au",
+   "anz.com.au",
+   "anz.com",
+   "westpac.com.au",
+   "stgeorge.com.au",
+   "ing.com.au",
+   "bendigobank.com.au",
+   "macquarie.com.au",
+   "boq.com.au",
+   "auspost.com.au",
+   "linkt.com.au",
+   "transurban.com",
+   "transurban.com.au",
+   "eastlink.com.au",
+   "telstra.com.au",
+   "coles.com.au",
+   "everyday.com.au",
+   "qantas.com",
+   "choice.com.au"
+  ],
+  "brandTokens": [
+   "mygov",
+   "auspost",
+   "commbank",
+   "westpac",
+   "linkt",
+   "telstra",
+   "medicare",
+   "centrelink",
+   "scamwatch",
+   "eastlink"
+  ],
+  "cautiousTokens": [
+   "ato",
+   "nab",
+   "anz",
+   "coles",
+   "qantas",
+   "boq",
+   "optus",
+   "woolworths",
+   "flybuys"
+  ],
+  "typoTargets": [
+   "auspost",
+   "commbank",
+   "westpac",
+   "telstra",
+   "centrelink"
+  ],
+  "officialPhones": [
+   "1800 595 160",
+   "000",
+   "131 444"
+  ]
+ },
+ "help": {
+  "label": "1800 595 160",
+  "href": "tel:1800595160",
+  "share": "Australia: call your bank, then IDCARE on 1800 595 160",
+  "hotline": {
+   "en": "Already sent money or shared a code? Call your bank first, using the number on your card. Then call IDCARE, a free support service.",
+   "ms": "Sudah hantar wang atau beri kod? Telefon bank anda dahulu guna nombor pada kad anda. Kemudian telefon IDCARE, khidmat sokongan percuma."
+  },
+  "step": {
+   "en": "Report the scam at scamwatch.gov.au.",
+   "ms": "Laporkan penipuan di scamwatch.gov.au."
+  },
+  "source": "https://www.scamwatch.gov.au/stop-check-protect/what-to-do-if-youve-been-scammed"
+ },
+ "linkExamples": [
+  [
+   "https://linkt-toll-notice.com/pay",
+   "Linkt"
+  ],
+  [
+   "mygov-refund.top/login",
+   "myGov"
+  ],
+  [
+   "https://bit.ly/3xYz",
+   "bit.ly"
+  ],
+  [
+   "https://auspost.com.au",
+   "AusPost (real)"
+  ]
+ ],
+ "ruleText": {
+  "tax_refund": {
+   "text": {
+    "en": [
+     "Tax, Medicare or myGov refund message",
+     "myGov says any text from myGov with a link is a scam. Go to my.gov.au yourself."
+    ],
+    "ms": [
+     "Mesej bayaran balik cukai, Medicare atau myGov",
+     "myGov berkata semua teks myGov yang ada pautan ialah penipuan. Pergi sendiri ke my.gov.au."
+    ]
+   },
+   "sources": [
+    "https://www.servicesaustralia.gov.au/mygov-text-message-link-scams"
+   ]
+  },
+  "toll_fine": {
+   "text": {
+    "en": [
+     "Unpaid toll or fine",
+     "Linkt says it does not ask for payment details through links in texts or emails. Log in to the official website or app yourself."
+    ],
+    "ms": [
+     "Tol atau saman belum dibayar",
+     "Linkt berkata ia tidak meminta maklumat bayaran melalui pautan dalam teks atau e-mel. Log masuk sendiri ke laman atau aplikasi rasmi."
+    ]
+   },
+   "sources": [
+    "https://www.linkt.com.au/help/security/is-it-really-from-us",
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams"
+   ]
+  },
+  "parcel": {
+   "text": {
+    "en": [
+     "Says there is a problem with your parcel",
+     "Australia Post says it will never text, call or email you to ask for card details or a payment. Check in the AusPost app."
+    ],
+    "ms": [
+     "Kata ada masalah dengan bungkusan anda",
+     "Australia Post berkata ia tidak akan menghantar teks, menelefon atau e-mel untuk minta maklumat kad atau bayaran. Semak dalam aplikasi AusPost."
+    ]
+   },
+   "sources": [
+    "https://auspost.com.au/ScamAlerts"
+   ]
+  },
+  "recovery": {
+   "sources": [
+    "https://www.accc.gov.au/media-release/criminals-targeting-victims-of-previous-scams-promising-financial-recovery"
+   ]
+  },
+  "safe_account": {
+   "sources": [
+    "https://acma.gov.au/articles/2025-03/scam-alert-banking-impersonation-scams"
+   ]
+  }
+ },
+ "samples": [
+  {
+   "id": "au_toll",
+   "expect": "high",
+   "label": {
+    "en": "Linkt toll notice",
+    "ms": "Notis tol Linkt"
+   },
+   "text": "Linkt: You have an overdue toll invoice of $8.35. Pay now to avoid extra fees: https://linkt-toll-notice.com/pay",
+   "basedOn": [
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams",
+    "https://www.linkt.com.au/help/security/is-it-really-from-us"
+   ]
+  },
+  {
+   "id": "au_mygov",
+   "expect": "high",
+   "label": {
+    "en": "myGov refund",
+    "ms": "Bayaran balik myGov"
+   },
+   "text": "myGov: You have a tax refund of $736.98 waiting. Verify your details to receive it: https://mygov-refund.top/login",
+   "basedOn": [
+    "https://www.servicesaustralia.gov.au/mygov-text-message-link-scams",
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams"
+   ]
+  },
+  {
+   "id": "au_points",
+   "expect": "high",
+   "label": {
+    "en": "Points expiring",
+    "ms": "Mata hampir luput"
+   },
+   "text": "Everyday Rewards: Your 9,820 points expire today. Redeem them now at https://everyday-points-au.shop",
+   "basedOn": [
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams"
+   ]
+  }
+ ],
+ "safeExamples": [
+  "myGov: You have a new message in your myGov Inbox. Sign in to myGov to read it.",
+  "AusPost: Your parcel is arriving today. Track it in the AusPost app.",
+  "Your NetCode is 481920. Do not give this code to anyone.",
+  "Linkt: Your account was topped up with $25.00. Log in at linkt.com.au to see your trips.",
+  "Hey mate, BBQ at ours Saturday arvo, bring some snags",
+  "Mum, I am using Tom's phone because mine is flat, be home at 5"
+ ],
+ "updates": [
+  {
+   "date": "2026-12-27",
+   "en": "Australia added: Linkt tolls, myGov and Medicare refunds, Australia Post parcels, expiring points and changed bank details, from ACMA, Scamwatch and myGov.",
+   "ms": "Australia ditambah: tol Linkt, bayaran balik myGov dan Medicare, bungkusan Australia Post, mata luput dan maklumat bank ditukar, daripada ACMA, Scamwatch dan myGov.",
+   "sources": [
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams",
+    "https://www.servicesaustralia.gov.au/mygov-text-message-link-scams",
+    "https://www.accc.gov.au/media-release/continued-action-critical-to-combat-fraud-as-annual-scam-losses-exceed-2-billion"
+   ]
+  }
+ ],
+ "watchSources": [
+  {
+   "name": "Scamwatch",
+   "url": "https://www.scamwatch.gov.au/"
+  },
+  {
+   "name": "ACMA phone and SMS scams",
+   "url": "https://www.acma.gov.au/phone-scams"
+  }
+ ]
+}

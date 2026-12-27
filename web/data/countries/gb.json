@@ -1,0 +1,359 @@
+{
+ "code": "gb",
+ "updated": "2026-12-27",
+ "phone": {
+  "code": "44",
+  "length": 10,
+  "pattern": "(?:\\+44[- ]?\\(?0?\\)?|\\b0)(?:\\d[- ]?){9}\\d\\b"
+ },
+ "words": {
+  "authority": [
+   "hmrc",
+   "hm revenue",
+   "dvla",
+   "dvsa",
+   "national crime agency",
+   "nca",
+   "action fraud",
+   "report fraud",
+   "fca",
+   "financial conduct authority",
+   "bailiffs?",
+   "home office",
+   "metropolitan police",
+   "trading standards"
+  ],
+  "bankName": [
+   "barclays",
+   "lloyds",
+   "halifax",
+   "natwest",
+   "rbs",
+   "santander",
+   "nationwide",
+   "tsb",
+   "monzo",
+   "starling",
+   "first direct",
+   "metro bank"
+  ],
+  "parcelWord": [
+   "royal mail",
+   "evri",
+   "hermes",
+   "dpd",
+   "yodel",
+   "post office",
+   "parcelforce"
+  ],
+  "personalInfo": [
+   "national insurance number",
+   "ni number"
+  ],
+  "tollWord": [
+   "pcn",
+   "dvsa",
+   "dvla",
+   "congestion charge",
+   "ulez",
+   "dart charge",
+   "vehicle tax",
+   "road tax",
+   "tv licen[cs]e"
+  ],
+  "aidWord": [
+   "winter fuel (payment|allowance|subsidy)",
+   "cost of living (payment|support)",
+   "warm home discount",
+   "council tax (rebate|refund|reduction)",
+   "universal credit",
+   "pension credit",
+   "energy bills? (support|rebate|discount)",
+   "winter (heating|heating assistance|subsidy)"
+  ],
+  "taxWord": [
+   "hmrc",
+   "self[- ]assessment",
+   "council tax",
+   "gov\\.?uk"
+  ],
+  "brandSender": [
+   "hmrc",
+   "dvla",
+   "dvsa",
+   "royal mail",
+   "evri",
+   "hermes",
+   "dpd",
+   "post office",
+   "nhs",
+   "barclays",
+   "lloyds",
+   "halifax",
+   "natwest",
+   "santander",
+   "nationwide",
+   "tsb",
+   "monzo",
+   "starling",
+   "revolut",
+   "ee",
+   "o2",
+   "vodafone",
+   "three",
+   "tv licensing",
+   "british gas",
+   "octopus",
+   "gov\\.?uk"
+  ],
+  "accountProblem": [
+   "(direct debit|vehicle tax|tv licen[cs]e) (\\w+ ){0,3}(failed|declined|expired|cancelled|unsuccessful|not been paid)"
+  ]
+ },
+ "domains": {
+  "official": [
+   "nhs.uk",
+   "police.uk",
+   "barclays.co.uk",
+   "lloydsbank.com",
+   "halifax.co.uk",
+   "natwest.com",
+   "rbs.co.uk",
+   "santander.co.uk",
+   "nationwide.co.uk",
+   "tsb.co.uk",
+   "monzo.com",
+   "starlingbank.com",
+   "virginmoney.com",
+   "co-operativebank.co.uk",
+   "firstdirect.com",
+   "metrobankonline.co.uk",
+   "chase.co.uk",
+   "royalmail.com",
+   "evri.com",
+   "dpd.co.uk",
+   "tvlicensing.co.uk",
+   "ee.co.uk",
+   "o2.co.uk",
+   "vodafone.co.uk",
+   "three.co.uk",
+   "justpark.com",
+   "which.co.uk"
+  ],
+  "brandTokens": [
+   "hmrc",
+   "dvla",
+   "dvsa",
+   "royalmail",
+   "evri",
+   "barclays",
+   "lloydsbank",
+   "natwest",
+   "monzo",
+   "starlingbank",
+   "tvlicensing",
+   "tvlicence",
+   "govuk",
+   "reportfraud",
+   "actionfraud"
+  ],
+  "cautiousTokens": [
+   "lloyds",
+   "halifax",
+   "santander",
+   "nationwide",
+   "nhs",
+   "dpd",
+   "tsb",
+   "ee",
+   "o2",
+   "three",
+   "vodafone",
+   "rbs"
+  ],
+  "typoTargets": [
+   "royalmail",
+   "barclays",
+   "natwest",
+   "santander",
+   "lloydsbank",
+   "nationwide"
+  ],
+  "officialPhones": [
+   "0300 123 2040",
+   "159",
+   "101",
+   "999",
+   "111"
+  ]
+ },
+ "help": {
+  "label": "159",
+  "href": "tel:159",
+  "share": "UK: call 159 for your bank, or Report Fraud on 0300 123 2040",
+  "hotline": {
+   "en": "Already sent money or shared a code? Call 159 to reach your bank safely. Then report it to Report Fraud on 0300 123 2040. In Scotland, call Police Scotland on 101.",
+   "ms": "Sudah hantar wang atau beri kod? Telefon 159 untuk hubungi bank anda dengan selamat. Kemudian lapor kepada Report Fraud di 0300 123 2040. Di Scotland, telefon Police Scotland di 101."
+  },
+  "step": {
+   "en": "Forward scam texts to 7726. It is free.",
+   "ms": "Majukan teks penipuan ke 7726. Ia percuma."
+  },
+  "source": "https://stopthinkfraud.campaign.gov.uk/reporting-fraud"
+ },
+ "linkExamples": [
+  [
+   "https://royalmail-redelivery-fee.com/pay",
+   "Royal Mail"
+  ],
+  [
+   "hmrc-tax-rebate.top/claim",
+   "HMRC"
+  ],
+  [
+   "https://bit.ly/3xYz",
+   "bit.ly"
+  ],
+  [
+   "https://www.gov.uk/vehicle-tax",
+   "GOV.UK (real)"
+  ]
+ ],
+ "ruleText": {
+  "parcel": {
+   "sources": [
+    "https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine",
+    "https://www.royalmail.com/help/scam-protection"
+   ]
+  },
+  "secrecy": {
+   "sources": [
+    "https://nationwide.co.uk/news-and-stories/safe-account-scams"
+   ]
+  },
+  "recovery": {
+   "sources": [
+    "https://www.which.co.uk/news/article/dont-get-scammed-twice-how-recovery-scammers-trick-vulnerable-victims-asH3c7c4sWUw"
+   ]
+  },
+  "new_number": {
+   "sources": [
+    "https://www.which.co.uk/news/article/warning-whatsapp-mum-and-dad-scam-continues-a7JPd3B3s4qX"
+   ]
+  },
+  "urgency": {
+   "sources": [
+    "https://nationwide.co.uk/news-and-stories/safe-account-scams"
+   ]
+  },
+  "short_link": {
+   "sources": [
+    "https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message"
+   ]
+  },
+  "tax_refund": {
+   "text": {
+    "en": [
+     "Tax refund or rebate message",
+     "HMRC says never click a link in a text that offers a tax refund. Check only by signing in at gov.uk. Forward fake HMRC texts to 60599."
+    ],
+    "ms": [
+     "Mesej bayaran balik atau rebat cukai",
+     "HMRC berkata jangan tekan pautan dalam teks yang menawarkan bayaran balik cukai. Semak hanya dengan log masuk di gov.uk. Majukan teks HMRC palsu ke 60599."
+    ]
+   },
+   "sources": [
+    "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples"
+   ]
+  },
+  "toll_fine": {
+   "text": {
+    "en": [
+     "Parking fine, vehicle tax or licence payment",
+     "DVSA does not deal with parking fines, so a \"DVSA\" parking text is fake. Check a real fine with the council or on gov.uk, not through the link."
+    ],
+    "ms": [
+     "Saman tempat letak kereta, cukai kenderaan atau lesen",
+     "DVSA tidak mengurus saman tempat letak kereta, jadi teks \"DVSA\" itu palsu. Semak saman sebenar dengan majlis tempatan atau di gov.uk, bukan melalui pautan."
+    ]
+   },
+   "sources": [
+    "https://www.gov.uk/government/news/dvsa-issues-warning-about-parking-fine-scam-text-messages",
+    "https://www.tvlicensing.co.uk/faqs/FAQ288"
+   ]
+  }
+ },
+ "samples": [
+  {
+   "id": "gb_parcel",
+   "expect": "high",
+   "label": {
+    "en": "Missed delivery fee",
+    "ms": "Bayaran penghantaran"
+   },
+   "text": "Royal Mail: Your package could not be delivered because of an unpaid shipping fee of £1.99. Reschedule here: https://royalmail-redelivery-fee.com",
+   "basedOn": [
+    "https://www.royalmail.com/help/scam-protection"
+   ]
+  },
+  {
+   "id": "gb_parking",
+   "expect": "high",
+   "label": {
+    "en": "DVSA parking fine",
+    "ms": "Saman DVSA"
+   },
+   "text": "DVSA: You have an outstanding parking penalty charge. Your car may be banned from driving if you do not pay today. Pay here: https://dvsa-penalty-pay.com/uk",
+   "basedOn": [
+    "https://www.gov.uk/government/news/dvsa-issues-warning-about-parking-fine-scam-text-messages"
+   ]
+  },
+  {
+   "id": "gb_hmrc",
+   "expect": "high",
+   "label": {
+    "en": "HMRC tax rebate",
+    "ms": "Rebat cukai HMRC"
+   },
+   "text": "HMRC: You are eligible for a tax rebate of £276.40. Claim your refund before it expires: https://hmrc-tax-rebate.top/claim",
+   "basedOn": [
+    "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples"
+   ]
+  }
+ ],
+ "safeExamples": [
+  "Royal Mail: Your parcel will be delivered today between 11:20 and 13:20. Track it at royalmail.com/track",
+  "NHS: Your appointment is on 14 May at 09:40. To cancel, call 0300 311 2233.",
+  "GOV.UK: Your vehicle tax is due on 1 June. Tax your vehicle at gov.uk/vehicle-tax",
+  "HMRC will never text you a link to claim a refund.",
+  "Your Monzo card ending 4421 was used for £12.80 at Tesco.",
+  "Fancy the pub at 7? I'll get the first round",
+  "Mum, can you transfer me £20 for the train? See you tonight"
+ ],
+ "updates": [
+  {
+   "date": "2026-12-27",
+   "en": "United Kingdom added: HMRC rebates, DVSA parking fines, delivery fees, \"Hi Mum\" and safe account calls, from GOV.UK, Ofcom and bank warnings.",
+   "ms": "United Kingdom ditambah: rebat HMRC, saman DVSA, bayaran penghantaran, \"Hi Mum\" dan panggilan akaun selamat, daripada amaran GOV.UK, Ofcom dan bank.",
+   "sources": [
+    "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples",
+    "https://www.gov.uk/government/news/dvsa-issues-warning-about-parking-fine-scam-text-messages",
+    "https://www.ofcom.org.uk/phones-and-broadband/scam-calls-and-messages/what-to-do-about-a-scam-call-text-or-message"
+   ]
+  }
+ ],
+ "watchSources": [
+  {
+   "name": "Report Fraud",
+   "url": "https://www.reportfraud.police.uk/"
+  },
+  {
+   "name": "GOV.UK HMRC scam examples",
+   "url": "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples"
+  },
+  {
+   "name": "Which? scam alerts",
+   "url": "https://www.which.co.uk/"
+  }
+ ]
+}

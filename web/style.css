@@ -89,6 +89,10 @@ h1 {
 @media (max-width: 59.99rem) { .trust { grid-template-columns: 1fr; } .hero-copy .trust { display: none; } }
 
 /* ---------- Checker card ---------- */
+.country-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.5rem 0.6rem; font-size: var(--s--1); }
+.country-row label { color: var(--quiet); font-weight: 700; }
+.country-row select { flex: 0 1 auto; min-width: 0; font: inherit; font-weight: 700; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0.4rem 0.5rem; min-height: 2.5rem; }
+.country-note { margin: 0 0.5rem 0.6rem; padding-left: 0.7rem; border-left: 4px solid var(--marker); font-size: var(--s--1); color: var(--ink-2); }
 .checker { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 0.5rem; }
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; background: var(--fog); border-radius: 7px; padding: 0.25rem; }
 .tabs button {
@@ -167,6 +171,8 @@ textarea::placeholder, input::placeholder { color: var(--quiet); }
 .hotline { margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--ink); color: #fff; border-radius: 8px; padding: 1rem 1.1rem; }
 .hotline p { margin: 0; font-size: var(--s--1); line-height: 1.4; }
 .hotline a { font-size: var(--s-3); font-weight: 800; text-decoration: none; color: var(--marker); letter-spacing: 0.02em; line-height: 1; }
+.hotline a.long { font-size: var(--s-0); letter-spacing: 0; line-height: 1.2; text-align: right; overflow-wrap: anywhere; }
+.hotline a[hidden] { display: none; }
 
 .h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.75rem; font-weight: 800; }
 .h3 { font-size: var(--s-1); font-weight: 800; margin: 0 0 0.75rem; letter-spacing: -0.01em; }

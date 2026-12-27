@@ -5,13 +5,18 @@
 //   node scripts/check.mjs "message text"
 //   node scripts/check.mjs --link "https://example.com"
 //   node scripts/check.mjs --file path/to/file
+//   node scripts/check.mjs --country sg "message text"      (sg, gb, au, us or int; works with --link too)
 import fs from 'node:fs';
 import { createEngine } from '../web/engine.js';
 import { analyzeLink } from '../web/link.js';
 import { analyzeFileBytes } from '../web/file.js';
+import { loadCountry } from './load.mjs';
 
-const K = JSON.parse(fs.readFileSync(new URL('../web/data/knowledge.json', import.meta.url), 'utf8'));
-const [flag, ...rest] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const at = args.indexOf('--country');
+const [, code] = at >= 0 ? args.splice(at, 2) : [];
+const K = loadCountry(code);
+const [flag, ...rest] = args;
 
 let r;
 if (flag === '--link') r = analyzeLink(rest.join(' '), K);

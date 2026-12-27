@@ -1,0 +1,350 @@
+{
+ "code": "sg",
+ "updated": "2026-12-27",
+ "phone": {
+  "code": "65",
+  "length": 8,
+  "pattern": "(?:\\+65[- ]?)?\\b[3689]\\d{3}[- ]?\\d{4}\\b|\\b1800[- ]?\\d{3}[- ]?\\d{4}\\b"
+ },
+ "words": {
+  "authority": [
+   "spf",
+   "mas",
+   "monetary authority of singapore",
+   "minlaw",
+   "ministry of law",
+   "ministry of manpower",
+   "mom officer",
+   "ica",
+   "iras",
+   "cpf board",
+   "lta",
+   "hsa",
+   "singapore customs"
+  ],
+  "bankName": [
+   "dbs",
+   "posb",
+   "ocbc",
+   "uob",
+   "standard chartered",
+   "citibank",
+   "maybank",
+   "trust bank",
+   "gxs",
+   "maribank",
+   "paylah"
+  ],
+  "parcelWord": [
+   "singpost",
+   "speedpost",
+   "ninja ?van",
+   "j&t",
+   "qxpress"
+  ],
+  "personalInfo": [
+   "nric",
+   "fin number",
+   "singpass",
+   "digital token"
+  ],
+  "secretCode": [
+   "singpass (password|pin|code)"
+  ],
+  "tollWord": [
+   "lta",
+   "erp",
+   "traffic police",
+   "hdb parking",
+   "parking offence",
+   "parking\\.sg"
+  ],
+  "aidWord": [
+   "cdc vouchers?",
+   "gst vouchers?",
+   "assurance package",
+   "sg60 vouchers?",
+   "workfare",
+   "cpf (withdrawal|payout|bonus)"
+  ],
+  "taxWord": [
+   "iras",
+   "gst"
+  ],
+  "brandSender": [
+   "dbs",
+   "posb",
+   "ocbc",
+   "uob",
+   "standard chartered",
+   "citibank",
+   "singpass",
+   "cpf",
+   "iras",
+   "lta",
+   "ica",
+   "mom",
+   "singpost",
+   "speedpost",
+   "ninja ?van",
+   "singtel",
+   "starhub",
+   "m1",
+   "shopee",
+   "lazada",
+   "carousell",
+   "fairprice",
+   "ntuc",
+   "sp group",
+   "simplygo"
+  ],
+  "marketPlace": [
+   "shopee",
+   "lazada"
+  ]
+ },
+ "domains": {
+  "official": [
+   "dbs.com.sg",
+   "dbs.com",
+   "posb.com.sg",
+   "ocbc.com",
+   "uob.com.sg",
+   "sc.com",
+   "citibank.com.sg",
+   "maybank2u.com.sg",
+   "singpost.com",
+   "singtel.com",
+   "m1.com.sg",
+   "spgroup.com.sg",
+   "shopee.sg",
+   "carousell.sg",
+   "healthhub.sg",
+   "parking.sg",
+   "elitigation.sg",
+   "activehealth.sg",
+   "sentosa.com.sg",
+   "visitsingapore.com"
+  ],
+  "brandTokens": [
+   "dbs",
+   "posb",
+   "ocbc",
+   "uob",
+   "singpass",
+   "iras",
+   "singpost",
+   "singtel",
+   "spgroup",
+   "shopee",
+   "carousell",
+   "maybank",
+   "citibank",
+   "scamshield"
+  ],
+  "cautiousTokens": [
+   "cpf",
+   "lta",
+   "ica",
+   "mom",
+   "m1",
+   "mas"
+  ],
+  "typoTargets": [
+   "singpost",
+   "singpass",
+   "singtel",
+   "carousell"
+  ],
+  "officialPhones": [
+   "1799",
+   "999",
+   "6869 1799"
+  ]
+ },
+ "help": {
+  "label": "1799",
+  "href": "tel:1799",
+  "share": "ScamShield Helpline (Singapore): 1799",
+  "hotline": {
+   "en": "Already sent money or shared a code? Call your bank now, or call 1799, the government's ScamShield Helpline. Open 24 hours. For police help now, call 999.",
+   "ms": "Sudah hantar wang atau beri kod? Telefon bank anda sekarang, atau telefon 1799, talian ScamShield kerajaan. Dibuka 24 jam. Untuk bantuan polis segera, telefon 999."
+  },
+  "step": {
+   "en": "Not sure? Call 1799 (24 hours) or check at scamshield.gov.sg.",
+   "ms": "Tidak pasti? Telefon 1799 (24 jam) atau semak di scamshield.gov.sg."
+  },
+  "source": "https://www.scamshield.gov.sg/check-for-scams/scamshield-helpline/"
+ },
+ "notice": {
+  "en": "Scam Shield is an independent project. It is not the Singapore Government's ScamShield app. That one is at scamshield.gov.sg.",
+  "ms": "Scam Shield ialah projek bebas. Ia bukan aplikasi ScamShield Kerajaan Singapura. Yang itu ada di scamshield.gov.sg."
+ },
+ "patterns": {
+  "sgInsurance": "\\b(insurance|unionpay|ntuc|prudential|policy|premium)\\b"
+ },
+ "combos": [
+  {
+   "id": "sg_insurance_call",
+   "needs": [
+    "fake_alert_call"
+   ],
+   "patterns": [
+    "sgInsurance"
+   ],
+   "bonus": 25,
+   "text": {
+    "en": "\"You signed up for insurance, call to cancel\": the first step of the fake official scam, say police.",
+    "ms": "\"Anda mendaftar insurans, telefon untuk batalkan\": langkah pertama penipuan pegawai palsu, kata polis."
+   }
+  }
+ ],
+ "linkExamples": [
+  [
+   "https://dbs-secure-login.com/verify",
+   "DBS"
+  ],
+  [
+   "singpost-redelivery.top/pay",
+   "SingPost"
+  ],
+  [
+   "https://bit.ly/3xYz",
+   "bit.ly"
+  ],
+  [
+   "https://www.dbs.com.sg",
+   "DBS (real)"
+  ]
+ ],
+ "ruleText": {
+  "authority": {
+   "text": {
+    "en": [
+     "Mentions the police, MAS, a ministry or a court",
+     "Callers pretend to be from a bank or phone company, then pass you to a fake police, MAS or Ministry of Law officer. Real officials never ask you to transfer money or give bank login details on a call."
+    ],
+    "ms": [
+     "Menyebut polis, MAS, kementerian atau mahkamah",
+     "Pemanggil menyamar dari bank atau syarikat telefon, kemudian sambungkan anda kepada pegawai polis, MAS atau Kementerian Undang-undang palsu. Pegawai sebenar tidak akan minta anda pindahkan wang atau beri maklumat log masuk bank."
+    ]
+   },
+   "sources": [
+    "https://www.police.gov.sg/Media-Hub/Police-Life/2026/02/Scams-and-Cybercrime-Fell-by-Almost-a-Quarter-in-2025",
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  },
+  "brand_link": {
+   "text": {
+    "en": [
+     "A bank, shop or agency name with a link that is not theirs",
+     "Banks in Singapore removed clickable links from SMS and email to customers. A message like this with another link is very likely fake."
+    ],
+    "ms": [
+     "Nama bank, kedai atau agensi dengan pautan yang bukan milik mereka",
+     "Bank di Singapura telah buang pautan boleh klik daripada SMS dan e-mel kepada pelanggan. Mesej seperti ini dengan pautan lain besar kemungkinan palsu."
+    ]
+   },
+   "sources": [
+    "https://www.mas.gov.sg/news/media-releases/2022/mas-and-abs-announce-measures-to-bolster-the-security-of-digital-banking"
+   ]
+  },
+  "parcel": {
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  },
+  "recovery": {
+   "sources": [
+    "https://www.police.gov.sg/media-hub/news/2024/20240229_police_advisory_on_fund_recovery_services_scams"
+   ]
+  },
+  "secrecy": {
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  },
+  "safe_account": {
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  },
+  "job": {
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  },
+  "account_problem": {
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  }
+ },
+ "samples": [
+  {
+   "id": "sg_official",
+   "expect": "high",
+   "label": {
+    "en": "Fake MAS officer",
+    "ms": "Pegawai MAS palsu"
+   },
+   "text": "This is Officer Lim from the Monetary Authority of Singapore. Your bank account is linked to a money laundering case. Transfer your savings to a safety account for investigation purposes and do not tell anyone.",
+   "basedOn": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  },
+  {
+   "id": "sg_parcel",
+   "expect": "high",
+   "label": {
+    "en": "SingPost delivery",
+    "ms": "Penghantaran SingPost"
+   },
+   "text": "SingPost: Your parcel could not be delivered due to an invalid delivery address. Update your address and pay the re-delivery fee here: https://singpost-redelivery.top/sg",
+   "basedOn": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  },
+  {
+   "id": "sg_presale",
+   "expect": "high",
+   "label": {
+    "en": "Trading card pre-order",
+    "ms": "Pra-tempah kad"
+   },
+   "text": "Pokemon card booster box pre-order, S$150 each. Deposit first to reserve, PayNow only. Last chance today, stock arriving in March.",
+   "basedOn": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ]
+  }
+ ],
+ "safeExamples": [
+  "DBS: You have sent S$45.00 to TAN AH KOW via PayNow on 12 Mar. If unauthorised, call the number on the back of your card.",
+  "Your Singpass OTP is 552190. Do not share it with anyone, including government officials.",
+  "Your CDC Vouchers are ready. Claim them at go.gov.sg/cdcv with Singpass.",
+  "Lunch at Lau Pa Sat? I PayNow you later",
+  "Reminder: HDB season parking payment is due on 28 Feb. Pay at www.hdb.gov.sg.",
+  "I called 1799 yesterday to check a weird message, they were very helpful."
+ ],
+ "updates": [
+  {
+   "date": "2026-12-27",
+   "en": "Singapore added: fake officials, courier phishing, trading card pre-orders, task jobs and investment groups, from police reports for the first half of 2026.",
+   "ms": "Singapura ditambah: pegawai palsu, pancingan data kurier, pra-tempah kad, kerja tugasan dan kumpulan pelaburan, daripada laporan polis separuh pertama 2026.",
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf",
+    "https://www.police.gov.sg/Media-Hub/Police-Life/2026/02/Scams-and-Cybercrime-Fell-by-Almost-a-Quarter-in-2025"
+   ]
+  }
+ ],
+ "watchSources": [
+  {
+   "name": "Singapore Police Force scam advisories",
+   "url": "https://police.gov.sg/Advisories/Scams"
+  },
+  {
+   "name": "ScamShield",
+   "url": "https://www.scamshield.gov.sg/"
+  }
+ ]
+}

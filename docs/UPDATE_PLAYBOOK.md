@@ -76,3 +76,21 @@ Create a branch `update/YYYY-MM-DD`, commit `Knowledge update YYYY-MM-DD: <short
 
 - `bench/dev.json` is the practice set. Add every real scam you find (and harmless look-alikes) here. Tests require 100% on it, so nothing can get worse.
 - `bench/holdout.json` is the sealed set. **Never tune rules while looking at its misses.** Run `node scripts/benchmark.mjs` (without `--show`) and report the number in the pull request. Once a month, move it into dev.json and write a new sealed set from fresh real messages.
+
+## Other countries
+
+The steps above are for Malaysia and change only `web/data/knowledge.json`. The other countries use different files:
+
+- `web/data/world.json`: tricks that are the same everywhere (English). The mark `{+}` in a pattern is where a country adds its own words.
+- `web/data/countries/<code>.json`: that country's words, official websites, hotline, examples and local advice (`ruleText`).
+- `bench/world.json`: practice messages per country. Tests require 100%.
+- `bench/world-holdout.json`: sealed messages. Never tune while looking at its misses.
+
+Check a message with `node scripts/check.mjs --country sg "text"`.
+
+To add a country:
+
+1. Write `web/data/countries/<code>.json`. Copy a small one, like `sg.json`. Add an official website only after you have seen it on the organisation's own page. A wrong one tells people a fake site is safe.
+2. Take the hotline from the official page and keep that link in `help.source`.
+3. Add one line to `COUNTRIES` in `web/country.js` (code, name, time zones).
+4. Add at least 5 scam and 5 normal messages to `bench/world.json`, then run `npm test`.

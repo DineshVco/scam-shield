@@ -1,0 +1,2132 @@
+{
+ "version": 1,
+ "updated": "2026-12-27",
+ "patterns": {
+  "secretCode": "\\b(otps?|one[- ]?time (pass(word|code)|pin|code)|passcode|pin (number|code)|your (\\w+ )?pin|(bank|banking|account|card|login|your) password|verification code|security code|authentication code|log-?in code|(\\d|six|four)[- ]digit (code|pin|number)|code (we|i) (just |accidentally )?sent|code (that )?(you|u) (just )?(received|got|get){+})\\b",
+  "askVerb": "\\b(give|send|forward|text|read|message|email|dm) (me|us|it|them|back|out|over|the|that|your)\\b|\\btell me\\b|\\b(reply|respond) with\\b|\\bshare (the|that|your|it|this)\\b|\\bprovide (the|that|your|us|me|this)\\b|\\bread out\\b|\\bneed (the|that|your) (\\w+ ){0,2}(otp|code|pin|passcode|password)\\b",
+  "dontShare": "\\b(do not|don'?t|never|not to|won'?t|will not)\\s+(\\w+\\s+){0,4}(share|give|disclose|reveal|tell|forward|send|pass|provide|ask)\\b",
+  "neverAsk": "\\b(never|won'?t|will not|doesn'?t|does not|would never)\\s+(\\w+\\s+){0,3}(ask|request|tell you|call you|text you)\\b",
+  "authority": "\\b(police|sheriff|detective|inspector|investigating officer|fraud (department|team|investigation|squad)|law enforcement|magistrate|court|customs|immigration|interpol|tax office{+})\\b",
+  "threat": "\\b(warrant|arrest(ed)?|legal action|lawsuit|prosecut(e|ed|ion)|money laundering|criminal (case|charges?|activity|investigation)|court action|taken to court|account (will be|has been|is|is being|was) (temporarily |permanently )?(frozen|blocked|suspended|closed|locked|restricted|limited|deactivated|on hold)|will be (permanently |temporarily )?(suspended|terminated|disconnected|deactivated|cut off|closed|deleted|revoked|blocked)|(has|have) been (temporarily )?(suspended|frozen|locked|restricted|limited|blocked)|blacklist(ed)?|under investigation|suspen(d|sion) (of )?your|deport(ed|ation)|used (in|for) (a |an )?(crime|fraud|illegal \\w+)|(suspend|lose|revoke) your (\\w+ ){0,2}(licen[cs]e|registration|driving))\\b",
+  "softThreat": "\\b(late fees?|penalt(y|ies)|additional (charges?|fees?|fines?)|further (action|charges?|fees?)|excessive (\\w+ )?fees?|credit score|debt collect(or|ors|ion|ions)|surcharge|banned from driving|registration|licen[cs]e|driving privileges|enforcement)\\b",
+  "urgency": "\\b(immediately|immediate (action|payment|attention)|urgent(ly)?|right now|right away|asap|as soon as possible|within (the next )?\\d+ ?(hours?|hrs?|minutes?|mins?|days?|working days|business days)|today only|by (today|tonight|tomorrow|midnight|end of (the )?day)|last chance|final (notice|reminder|warning|demand|attempt)|before (the|this) (program|offer|deadline)|call (us )?(today|now)|before it'?s too late|expir(es?|ing) (today|tonight|soon|tomorrow)|act (now|fast|quickly)|(to )?avoid (a |an |any |further |late |additional |extra |excessive |being )*(fees?|fines?|fined|penalt(y|ies)|charges?|charged|suspension|legal|disruption|interruption|cancellation|return))\\b",
+  "moneyVerb": "\\b(transfer|pay|payment|deposit|wire|send (money|cash|funds|over)|fees?|charges?|top ?up|zelle|venmo|cash ?app|paynow|payid|bank transfer)\\b",
+  "safeAccount": "\\bsafe(ty)? accounts?\\b|\\b(move|transfer|withdraw|send|secure) (all |of |your |the |remaining ){0,4}(money|funds|savings|cash|balance)\\b[^.!?]{0,40}\\b(safe|protect(ed)?|secure(d)?|holding|government|federal|temporary)\\b",
+  "bankName": "\\b(bank|account|acct|sort code|bsb|routing|iban|payid|paynow|wise|revolut|hsbc{+})\\b",
+  "accountNumber": "\\b\\d{10,16}\\b|\\b\\d{4}[- ]\\d{4}[- ]\\d{2,8}\\b|\\b(sort code|bsb)[: ]*\\d{2,3}[- ]?\\d{2,3}([- ]?\\d{2})?\\b|\\b(account|acct|acc)( number| no\\.?| #)?[: ]*\\d[\\d-]{5,16}\\b",
+  "parcelWord": "\\b(parcels?|packages?|delivery|deliveries|shipment|shipping|courier|postal|mail ?piece|dhl|fedex{+})\\b",
+  "parcelProblem": "\\b(on hold|being held|is held|held at|failed|undeliverable|undelivered|(could|can) ?n[o']?t be delivered|(unable to|could not|couldn'?t) (be )?deliver(ed)?|(delivery |attempted to |tried to )(deliver|attempt)|incomplete (\\w+ )?address|(incorrect|invalid|wrong|missing|unclear|insufficient) (\\w+ ){0,2}(address|code|number|information|details)|redeliver(y|ed)?|re-delivery|reschedule|missed (your |a )?(delivery|parcel|package)|customs (fees?|duty|charges?|clearance)|(shipping|delivery|postage|handling) (fee|charge|cost)|(update|confirm|verify|correct) (your |the )?(delivery |shipping )?(address|details|information)|returned to (the )?sender|warehouse|detained|unsuccessful|unpaid (postage|shipping))\\b",
+  "prizeLead": "\\b(congratulations|congrats|(you|you'?ve|you have|you'?re) (just |now |been |a |the |our )*(won|selected|chosen|winner|lucky)|giving away|winner|lucky (customer|winner|draw)|selected to receive)\\b",
+  "prizeThing": "\\b(prizes?|lucky draw|lottery|sweepstakes?|rewards?|vouchers?|gift ?cards?|cash|iphone|free gift|claim|giveaway|raffle|survey)\\b",
+  "returnWord": "\\b(returns?|profits?|earnings|dividends?|roi|yields?|income)\\b",
+  "returnPromise": "\\b\\d{2,4} ?%|\\b(guaranteed|no risk|risk[- ]free|zero risk|passive income|double your|triple your|daily (profits?|returns?))\\b",
+  "investThing": "\\b(invest(ing|ment|ments|or|ors)?|crypto\\w*|bitcoin|btc|usdt|forex|stocks?|shares|trading|trader|portfolio|ipo)\\b",
+  "guaranteed": "\\bguaranteed (returns?|profits?|income|daily|\\w+ returns?)\\b",
+  "inviteGroup": "\\b(join|added? you|invite|invited|scan|click)\\b[^.!?]{0,50}\\b(whatsapp|telegram|line|vip|private|exclusive|learning) (\\w+ ){0,3}(group|channel|chat|community)\\b",
+  "tradeTips": "\\b((stock|trading|crypto|market|investment) (tips?|signals?|picks?|mentors?|analysts?|strateg(y|ies))|free (stock|trading) \\w+|stock recommendations?)\\b",
+  "fastProfit": "\\b(returns?|profit|earn|make|turn|get)\\b[^.!?]{0,40}\\b(within|in) (just )?\\d+ ?(hours?|hrs?|minutes?|mins?)\\b",
+  "moneyAmount": "(?:s\\$|a\\$|us\\$|au\\$|\\$|£|€|usd ?|sgd ?|aud ?|gbp ?|rm ?) ?\\d[\\d,]{2,}",
+  "jobLead": "\\b(work from home|working from home|wfh|remote (\\w+ )?(jobs?|work|positions?|roles?|opportunity)|(part|full)[- ]?time (\\w+ )?(jobs?|work|role|position|online)|online (part[- ]?time )?(jobs?|work)|job (offer|opportunity|vacancy|opening|position)|hiring|recruiter|recruit(ing|ment)|side (hustle|income|job)|extra income|flexible (hours|schedule|work|working)|your (resume|cv)|work (remotely|online))\\b",
+  "jobBait": "(?:s\\$|a\\$|us\\$|au\\$|\\$|£|€|usd ?|sgd ?|aud ?|gbp ?|rm ?) ?[\\d,]{2,}(\\.\\d+)?( ?(-|–|to) ?(?:s\\$|a\\$|us\\$|au\\$|\\$|£|€|usd ?|sgd ?|aud ?|gbp ?|rm ?)? ?[\\d,]+)? ?((a|per|\\/|each|every) ?(day|week)|daily|weekly)\\b|\\b(paid daily|daily pay|daily (salary|wage|income|commission)|no experience|(simple|easy|online) tasks?|optimi[sz](e|ing|ation)|boost(ing)? (\\w+ )?(products?|apps?|hotels?|ratings?|sales)|(like|rate|review|rating|liking|reviewing) (\\w+ )?(videos?|hotels?|products?|apps?|posts?|movies?|restaurants?|merchants?)|(only |just |takes |need )+\\d+ ?(-|to)? ?\\d* ?(minutes|mins|hours?) (a|per|each) day|commission)\\b",
+  "unsolicited": "\\b(recommended by|found your (number|profile|resume|cv|details|contact)|your (resume|cv|profile|background|number) (has been|was|is|and)|recruit(ment|ing) (agency|agencies|agents)|noticed your|i'?m \\w+ from (hr|indeed|linkedin|ziprecruiter|jobstreet|randstad)|are you (interested in|looking for|open to) (a |an )?(\\w+ ){0,3}(jobs?|work|role|position|opportunity))\\b",
+  "feePay": "\\b((registration|training|uniform|onboarding|starter[- ]kit|equipment|background check|visa processing) (fee|cost|deposit|payment)|pay for (your |the )?(training|equipment|background check|starter kit|uniform))\\b",
+  "tradePlatform": "\\b(ai|a\\.i\\.|crypto|bitcoin|trading|investment|automated)([- ]\\w+)?( trading)? (platform|bot|software|app|robot|system|program)\\b",
+  "dailyMoney": "\\b(earn(s|ing|ed)?|make|makes|making|profits? of|receive|up to)\\b[^.!?]{0,25}(?:s\\$|a\\$|us\\$|au\\$|\\$|£|€|usd ?|sgd ?|aud ?|gbp ?|rm ?) ?[\\d,]{2,}[^.!?]{0,12}\\b(a|per|every|each) (day|week)\\b|\\b(earn|make)[^.!?]{0,25}(?:s\\$|a\\$|us\\$|au\\$|\\$|£|€|usd ?|sgd ?|aud ?|gbp ?|rm ?) ?[\\d,]{2,} (daily|weekly)\\b",
+  "startWith": "\\b(only|just|deposit|invest|start(ing)? (with|from)|minimum( of)?|from|with)( only| just)? (?:s\\$|a\\$|us\\$|au\\$|\\$|£|€|usd ?|sgd ?|aud ?|gbp ?|rm ?) ?\\d",
+  "techProblem": "\\b(infected|virus(es)?|malware|spyware|trojan|hacked|illegal activity|security (alert|breach|warning)|compromised)\\b",
+  "pressKey": "\\bpress (1|one|2|two|9|0)\\b",
+  "emergency": "\\b(stuck (at|in)|stranded|in (the )?hospital|had an accident|car accident|arrested|bail|my (bank )?card (is |was |got )?(not working|blocked|stolen|declined)|emergency|visa fee|medical bills?|surgery)\\b",
+  "sendMoney": "\\b(send|transfer|lend|loan|wire|borrow|need|give)\\b[^.!?]{0,30}((?:s\\$|a\\$|us\\$|au\\$|\\$|£|€|usd ?|sgd ?|aud ?|gbp ?|rm ?) ?\\d|\\bmoney\\b|\\bcash\\b)",
+  "topupWord": "\\b(top ?up|recharge|deposit (funds|money|your|more|\\$|£|usdt)|add (more )?funds|negative balance|clear (the|your) (negative )?balance|unlock|pay (first|to continue))\\b",
+  "taskWord": "\\b(tasks?|missions?|commissions?|optimi[sz]ation|vip level|combination orders?)\\b",
+  "familyWho": "\\b(guess who|your (oldest|eldest|youngest|favou?rite) (child|son|daughter|one)|mum|mom|mummy|mommy|mam|dad|daddy|grandma|grandad|grandpa|nan|nana|granny|son|daughter|auntie|aunty|uncle|sis|bro)\\b",
+  "newNumber": "\\b(new (phone |mobile |temporary )?number|temporary number|changed (my )?number|lost my (phone|mobile)|(phone|mobile|screen)('s| is| got| has| was)? (been )?(broken|broke|smashed|cracked|damaged|dead|stolen)|(broke|smashed|cracked|dropped|damaged) my (phone|mobile|screen)|using a friend'?s (phone|number)|(save|delete) (this|my old) number|(text|message|whatsapp) me (here |back )?on (whatsapp|this))\\b",
+  "moneyAsk": "\\b(favou?r|lend|transfer|lend me|loan me|send me|pay (a |this |my |an |for )|borrow|bill|invoice|rent|payment|urgent favou?r|pay you back|pay it back)\\b",
+  "movePlatform": "\\b(t\\.me|wa\\.me|add (me|us) on|(contact|message|text|chat|reach|continue|talk|speak|move|add)( \\w+){0,4} (on|via|over|to|through|using) (whatsapp|telegram|signal|line|wechat)|(whatsapp|telegram) (me|us|number|\\+?\\d))\\b",
+  "personalInfo": "\\b(bank(ing)? details|(credit |debit )?card (number|details|information)|cvv|expiry date|(login|log-in|account) (details|credentials)|username and password|(photo|copy|picture|scan|front and back) of (your |both sides of your )?(id|ic|licen[cs]e|driver'?s licen[cs]e|passport|card|identity card)|passport (number|details)|driver'?s? licen[cs]e number|date of birth|personal (details|information){+})\\b",
+  "giveVerb": "\\b(send|give|provide|confirm|verify|update|enter|submit|reply with|share|supply|fill)\\b",
+  "secrecy": "\\b((don'?t|do not|must not|never) (tell|inform|discuss( this)? with|mention (this|it) to|speak to) (anyone|anybody|your|the|any)|keep (this|it) (a )?(secret|confidential|between us|private|quiet)|strictly confidential|(stay|remain) on the (line|phone|call)|(don'?t|do not) hang up|gag order|official secrets)\\b",
+  "apkWord": "(?<![\\w-])[\\w-]{1,80}\\.apk\\b|\\b(file|app|card) apk\\b|\\bapk (file|below|attached)\\b",
+  "remoteApp": "\\b(anydesk|any desk|teamviewer|team viewer|ultraviewer|quicksupport|screenconnect|remote (access|desktop|support) (app|software|tool)|remote access|share your screen|screen ?shar(e|ing))\\b",
+  "installVerb": "\\b(download|install|open|run|allow|give|grant|connect|start|use)\\b",
+  "apkInstall": "\\b(download|install) (the |this |our |my |an )?(\\w+ )?app\\b",
+  "giftCard": "\\b((gift|itunes|steam|google play|apple|amazon|vanilla|razer gold|target|walmart|ebay|prepaid|pre-paid) (gift )?(cards?|vouchers?)|vouchers)\\b",
+  "giftCardAsk": "\\b(scratch|(photos?|pictures?|pics?|images?) of (the |both |each )?(back|cards?|codes?|front)|(send|give|text|read|email) (me |us )?(the |all )?(card )?(codes?|numbers|pins?)|codes? on the back|pay(ment)?\\b[^.!?]{0,40}\\b(with|by|using|in|via) (\\w+ ){0,2}((gift|prepaid|pre-paid) cards?|vouchers)|(buy|purchase|pick up|get) (me |some |a few |\\d+ |\\w+ )?(\\w+ )?(gift ?cards?|cards|vouchers))\\b",
+  "tollWord": "\\b(tolls?|toll (road|account|invoice)|parking (charge|fine|penalty|ticket|violation|notice)|penalty charge|traffic (ticket|violation|offen[cs]e|fine)|speeding (fine|ticket)|driving fine{+})\\b",
+  "owedWord": "\\b(unsuccessful|declined|could not be (processed|collected)|outstanding|unpaid|overdue|past due|owe|owing|owed|not (yet )?(been )?paid|remains? unpaid|(remaining|open|toll) balance|balance (of|due)|amount due|final notice|violation|insufficient funds|failed payment|payment (has )?failed)\\b",
+  "settleWord": "\\b(settle|pay (your|the|now|this|it|here|online|by|before)|payment (is )?(due|required|now)|make (a |the )?payment|complete (your |the )?payment)\\b",
+  "aidWord": "\\b((government|cash|cost of living|energy|fuel|relief|stimulus|heating|tariff|unclaimed|healthcare|health|medical|housing) (\\w+ )?(grants?|aid|payments?|support|rebates?|bonus|checks?|cheques?|subsid(y|ies)|vouchers?|allowance|relief|discount|benefits?|funds)|(relief|support|bonus|assistance) payment|(student )?(loan|debt) (forgiveness|relief|cancellation)|debt write-?off{+})\\b",
+  "claimVerb": "\\b(apply|claim|eligib(le|ility)|entitled|qualif(y|ied)|register|click|tap|submit|fill (in|out)|receive (it|your)|check (if|your|whether))\\b",
+  "platformName": "\\b(whatsapp|facebook|instagram|telegram|tiktok|google|gmail|apple id|icloud|netflix|paypal|amazon|microsoft|spotify|email|linkedin)\\b",
+  "banWord": "\\b((will be|has been|have been|is|was|been) (\\w+ )?(banned|blocked|suspended|disabled|deactivated|locked|restricted|limited|closed|deleted|terminated|on hold)|violat(e|ed|ion|ing)|terms of service|community standards|storage (is )?full)\\b",
+  "accountProblem": "\\b((unusual|suspicious|unauthori[sz]ed|unrecogni[sz]ed|unknown|new) (\\w+ ){0,2}(activity|transfers?|log-?in|sign-?in|transactions?|payments?|access|attempts?|purchases?|charges?|device|payee)|(payment|billing|card) (\\w+ ){0,3}(declined|failed|expired|unsuccessful|issue|problem)|(unable|could not|couldn'?t|failed) to (process|authori[sz]e|verify|validate) (your )?(payment|account|identity|details|billing)|update your (payment|billing|account|card|details|personal|information)|(verify|confirm|validate) your (account|identity|details|information|payment)|(subscription|membership) (has |will |is )?(been )?(expired?|cancel\\w*|suspended|paused|on hold){+}|(requires?|needs?) (urgent |immediate )?(verification|your attention|updating))\\b",
+  "pointsWord": "\\b(rewards?|points|loyalty)\\b",
+  "expireWord": "\\b(expir(e|es|ing|ed|y)|will be lost|about to lapse)\\b",
+  "recoverWord": "\\b(recover(ing|y)? (of )?(your |all |the )?(lost |stolen |scammed )?(money|funds|crypto|bitcoin|investment|assets)|(get|getting) your (lost |stolen )?(money|funds|crypto) back|(fund|asset|crypto) recovery|refund (of )?(your )?lost|compensation for (your )?scam|your scam case|money (you )?lost (to|in) (a |the )?(scam|fraud))\\b",
+  "recoverAgent": "\\b(lawyer|solicitor|attorney|agents?|officer|hackers?|upfront|processing fee|release fee|admin fee|recovery (expert|specialist|agent|team|service)|guaranteed|small fee|we can help)\\b",
+  "taxWord": "\\b(tax|taxes{+})\\b",
+  "refundWord": "\\b(refunds?|rebates?|repayment|overpa(id|yment)|owed to you|tax return payment)\\b",
+  "brandSender": "\\b(amazon|paypal|netflix|apple|icloud|microsoft|dhl|fedex|ebay|spotify|hsbc|american express|amex|mastercard|norton|mcafee|geek squad|coinbase|binance{+})\\b",
+  "techBrand": "\\b(amazon|paypal|apple|microsoft|windows|geek squad|norton|mcafee|best buy|coinbase|netflix|ebay{+})\\b",
+  "callVerb": "\\b(call|contact|phone|ring|dial|press (1|one|2))\\b",
+  "giftParcel": "\\b(box of (gold|money|cash|jewel\\w*)|send you a (package|parcel|gift|box)|(gold|cash|diamonds|inheritance) (in |to )?(a |the |my )?(box|trunk|package|consignment)|consignment|us army|united nations|oil rig|next of kin|inheritance)\\b",
+  "feeWord": "\\b(clearance|customs|insurance|(processing|admin(istration)?|release|activation|handling|shipping|delivery|legal|transfer|small|upfront) (fees?|charges?|payment)|fees?|duty|courier charge)\\b",
+  "loanBait": "\\b(loan (has been |is |was )?(approved|offer)|pre-?approved|instant loan|quick loan|personal loan|no credit check|bad credit|guaranteed approval|approved for (a |up to )?(s\\$|a\\$|us\\$|au\\$|\\$|£|€|usd ?|sgd ?|aud ?|gbp ?|rm ?)?[\\d,]*( loan)?)\\b",
+  "loanFee": "\\b(upfront|processing|admin(istration)?|insurance|advance|legal|security|first) (fee|deposit|payment|premium)\\b",
+  "noFee": "\\b(no|zero|without( any)?|free of|waived?) (\\w+ )?(\\w+ )?(fees?|deposit|charges?)\\b",
+  "dailyReturn": "\\b\\d{1,4} ?% (\\w+ )?(per day|daily|a day|every day|per week|weekly|a week|every week|per month|monthly|a month|in \\d+ (days?|hours?|weeks?))\\b",
+  "chargeWord": "\\b((has been|was|been|being|be) (charged|debited|billed)|(transaction|payment|purchase|order|charge|transfer|renewal) (of|for|to) [^.!?]{0,40}\\d|attempted (purchase|transaction|payment)|new payee|signed up for|subscribed to|auto-?renew(al|ed)?)\\b",
+  "notYou": "\\b(if (this|it) (was|is|were) ?n[o']?t (you|authori[sz]ed)|(was|is) (this|it) not you|not you\\?|(if )?you did ?n[o']?t (make|authori[sz]e|request|place|recogni[sz]e)|do(n'?t| not) recogni[sz]e|(want|wish|like) to cancel|(to )?(cancel|dispute|stop) (this|the|it|your)?)\\b",
+  "wrongTransfer": "\\b(accidentally|mistakenly|by mistake|by accident|wrong (person|number|account)|in error) (sent|transfer(red)?|paid)\\b|\\b(sent|transferred|paid)\\b[^.!?]{0,60}\\b(by mistake|by accident|accidentally|in error|wrong (person|number|account))\\b",
+  "sendBack": "\\b(send|transfer|return|pay|zelle|refund|venmo)\\b[^.!?]{0,30}\\bback\\b|\\breturn (it|the money|the funds)\\b|\\brefund (me|it)\\b",
+  "cashOut": "\\b(withdraw(al|als|ing)?|take out (cash|money|your)|cash|gold( bars?| bullion)?|valuables|jewell?ery)\\b",
+  "handOver": "\\b(hand (it |them |the \\w+ |over |your \\w+ |cash |all )*(over )?to|(courier|officer|agent|someone|driver|colleague)( \\w+){0,3} (will |to |is )?(collect|pick (it |them )?up|meet you|come (to|and))|give (it|them|the cash) to (our|the|an) (officer|agent|courier)|deliver (it|them|the cash) to)\\b",
+  "probeWord": "\\b(for (the (purposes? )?(of )?)?(our |an |ongoing |police |official )*(investigations?|verification|evidence|bail|safekeeping)|assist (in|with) (our|an|the) investigation|verify (your )?(funds|money|savings)|bail)\\b",
+  "payChange": "\\b((new|updated|changed?|different|revised) (\\w+ )?(bank(ing)?|account|payment) (details|account|information|instructions)|(bank(ing)?|account|payment) details (have |has )?(been )?(changed|updated)|changed (our )?(bank|banks|account))\\b",
+  "invoiceWord": "\\b(invoices?|settlement|remit(tance)?|supplier|vendor|conveyanc\\w+|completion funds|payroll|direct deposit|future payments|outstanding payments?)\\b",
+  "marketPlace": "\\b(carousell|facebook marketplace|fb marketplace|gumtree|depop|vinted|pre-?orders?|trading cards?|pokemon|pok[eé]mon|concert tickets?|tickets? for|rental|selling{+})\\b",
+  "payFirst": "\\b(full payment (first|upfront|in advance)|pay(ment)? (first|upfront|up front|in advance)|deposit (first|upfront|to (reserve|hold|secure))|(bank transfer|paynow|zelle|payid|cash ?app|crypto) only|friends and family)\\b",
+  "clickAction": "\\b(log ?in|sign ?in|verify|update|claim|redeem|check (your|now|here)|click|tap|pay|activate|reactivate|confirm|register|unlock|apply|settle|enter|complete|restore|cancel|secure|review|visit|reschedule|renew|track|manage|via|at|here)\\b",
+  "urgentCall": "\\b(immediately|urgent(ly)?|now|today|to (stop|cancel|block|secure|restore)|security team|fraud (team|department)|support|hotline|helpline)\\b",
+  "loveWord": "\\b(love you|my love|darling|sweetheart|honey|babe|baby|my dear|soulmate)\\b",
+  "remoteReason": "\\b(virus|hacked|infected|refund|problem|unusual|suspicious|fraud|support|technician|bank|error|compromised|security)\\b"
+ },
+ "rules": [
+  {
+   "id": "secret_code",
+   "weight": 45,
+   "critical": true,
+   "when": {
+    "all": [
+     "secretCode",
+     "askVerb"
+    ],
+    "none": [
+     "dontShare"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks for your one-time code, PIN or password",
+     "No bank, police officer or company will ask you for your code, PIN or password. Anyone who asks is trying to get into your account."
+    ],
+    "ms": [
+     "Minta kod sekali guna, PIN atau kata laluan anda",
+     "Tiada bank, polis atau syarikat akan minta kod, PIN atau kata laluan anda. Sesiapa yang minta sedang cuba masuk ke akaun anda."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/impersonation-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "apk_file",
+   "weight": 45,
+   "critical": true,
+   "when": {
+    "any": [
+     "apkWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Sends an .apk app file",
+     "An .apk file installs an app from outside the official app store. It can read your messages and take over your phone. Do not open it."
+    ],
+    "ms": [
+     "Menghantar fail aplikasi .apk",
+     "Fail .apk memasang aplikasi dari luar kedai aplikasi rasmi. Ia boleh membaca mesej dan mengambil alih telefon anda. Jangan buka."
+    ]
+   },
+   "sources": [
+    "https://securelist.com/tria-stealer-collects-sms-data/115295/"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "safe_account",
+   "weight": 45,
+   "critical": true,
+   "when": {
+    "all": [
+     "safeAccount"
+    ],
+    "none": [
+     "neverAsk"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks you to move money to keep it \"safe\"",
+     "There is no such thing as a \"safe account\". A real bank or police officer never asks you to move your money. Hang up and call your bank yourself."
+    ],
+    "ms": [
+     "Suruh anda pindahkan wang supaya \"selamat\"",
+     "Tiada benda yang dipanggil \"akaun selamat\". Bank atau polis sebenar tidak akan suruh anda pindahkan wang. Letak telefon dan hubungi bank anda sendiri."
+    ]
+   },
+   "sources": [
+    "https://nationwide.co.uk/news-and-stories/safe-account-scams",
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "remote_access",
+   "weight": 40,
+   "when": {
+    "all": [
+     "remoteApp",
+     "installVerb"
+    ],
+    "none": [
+     "neverAsk"
+    ]
+   },
+   "text": {
+    "en": [
+     "Wants to control your phone or computer",
+     "Apps like AnyDesk and TeamViewer let the other person see and use your device, including your bank. Never install one because a caller or message told you to."
+    ],
+    "ms": [
+     "Mahu mengawal telefon atau komputer anda",
+     "Aplikasi seperti AnyDesk dan TeamViewer membolehkan orang lain melihat dan menggunakan peranti anda, termasuk bank anda. Jangan pasang kerana disuruh pemanggil atau mesej."
+    ]
+   },
+   "sources": [
+    "https://www.accc.gov.au/media-release/continued-action-critical-to-combat-fraud-as-annual-scam-losses-exceed-2-billion",
+    "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "gift_card",
+   "weight": 45,
+   "critical": true,
+   "when": {
+    "all": [
+     "giftCard",
+     "giftCardAsk"
+    ],
+    "none": [
+     "neverAsk"
+    ]
+   },
+   "text": {
+    "en": [
+     "Wants gift cards or their codes",
+     "Nobody real asks to be paid with gift cards. Once you send the codes, the money is gone."
+    ],
+    "ms": [
+     "Mahu kad hadiah atau kodnya",
+     "Tiada pihak sebenar minta dibayar dengan kad hadiah. Sebaik sahaja kod dihantar, wang itu hilang."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams",
+    "https://irs.gov/newsroom/ways-to-tell-if-the-irs-is-reaching-out-or-if-its-a-scammer"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "fake_link",
+   "weight": 40,
+   "when": {
+    "link": "fake_brand"
+   },
+   "text": {
+    "en": [
+     "Link pretends to be a company or government site",
+     "The link uses a well-known name but it is NOT the official website. Fake sites steal your login and card details."
+    ],
+    "ms": [
+     "Pautan menyamar sebagai laman syarikat atau kerajaan",
+     "Pautan ini guna nama terkenal tetapi BUKAN laman rasmi. Laman palsu mencuri maklumat log masuk dan kad anda."
+    ]
+   },
+   "sources": [
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "authority",
+   "weight": 10,
+   "when": {
+    "all": [
+     "authority"
+    ]
+   },
+   "text": {
+    "en": [
+     "Mentions the police, a court or a government office",
+     "Scammers often pretend to be officials to scare you. Find the real number yourself and check."
+    ],
+    "ms": [
+     "Menyebut polis, mahkamah atau pejabat kerajaan",
+     "Penipu sering menyamar sebagai pegawai untuk menakutkan anda. Cari nombor sebenar sendiri dan semak."
+    ]
+   },
+   "sources": [
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "threat",
+   "weight": 20,
+   "when": {
+    "all": [
+     "threat"
+    ]
+   },
+   "text": {
+    "en": [
+     "Threatens arrest, legal action or a closed account",
+     "Threats are used to make you panic so you stop thinking. Stop, and check with the real company or agency yourself."
+    ],
+    "ms": [
+     "Mengugut tangkapan, tindakan undang-undang atau akaun ditutup",
+     "Ugutan digunakan supaya anda panik dan berhenti berfikir. Berhenti, dan semak sendiri dengan syarikat atau agensi sebenar."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "urgency",
+   "weight": 12,
+   "when": {
+    "all": [
+     "urgency"
+    ]
+   },
+   "text": {
+    "en": [
+     "Rushes you (\"now\", \"within 24 hours\")",
+     "Pressure to act fast is a warning sign. A real problem can wait 10 minutes while you check."
+    ],
+    "ms": [
+     "Menggesa anda (\"sekarang\", \"dalam 24 jam\")",
+     "Tekanan untuk bertindak cepat adalah tanda amaran. Masalah sebenar boleh tunggu 10 minit sementara anda semak."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "money_to_account",
+   "weight": 20,
+   "when": {
+    "all": [
+     "moneyVerb",
+     "accountNumber",
+     "bankName"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks you to send money to a bank account",
+     "Before you pay an account you do not know, call the person or company on a number you already have."
+    ],
+    "ms": [
+     "Minta anda hantar wang ke akaun bank",
+     "Sebelum membayar akaun yang anda tidak kenal, telefon orang atau syarikat itu guna nombor yang anda sudah ada."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "parcel",
+   "weight": 22,
+   "when": {
+    "all": [
+     "parcelWord",
+     "parcelProblem"
+    ]
+   },
+   "text": {
+    "en": [
+     "Says there is a problem with your parcel",
+     "Fake courier messages ask for a small fee or your address to steal your card details. Check tracking only in the official app or website of the courier."
+    ],
+    "ms": [
+     "Kata ada masalah dengan bungkusan anda",
+     "Mesej kurier palsu minta bayaran kecil atau alamat untuk mencuri maklumat kad anda. Semak penjejakan hanya dalam aplikasi atau laman rasmi kurier."
+    ]
+   },
+   "sources": [
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams",
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "prize",
+   "weight": 24,
+   "when": {
+    "all": [
+     "prizeLead",
+     "prizeThing"
+    ]
+   },
+   "text": {
+    "en": [
+     "Says you won or were chosen",
+     "If you did not enter, you did not win. \"Prizes\" that need a fee or your details are scams."
+    ],
+    "ms": [
+     "Kata anda menang atau terpilih",
+     "Jika anda tidak menyertai, anda tidak menang. \"Hadiah\" yang perlukan bayaran atau maklumat anda ialah penipuan."
+    ]
+   },
+   "sources": [
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "investment",
+   "weight": 28,
+   "when": {
+    "all": [
+     "returnWord",
+     "returnPromise"
+    ],
+    "any": [
+     "investThing",
+     "guaranteed"
+    ]
+   },
+   "text": {
+    "en": [
+     "Promises high or guaranteed returns",
+     "No real investment can guarantee big profits. Investment scams cause the biggest losses. Check that the company is licensed before you send anything."
+    ],
+    "ms": [
+     "Menjanjikan pulangan tinggi atau dijamin",
+     "Tiada pelaburan sebenar boleh menjamin untung besar. Penipuan pelaburan menyebabkan kerugian paling besar. Semak lesen syarikat sebelum hantar apa-apa."
+    ]
+   },
+   "sources": [
+    "https://www.accc.gov.au/media-release/continued-action-critical-to-combat-fraud-as-annual-scam-losses-exceed-2-billion",
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "invest_group",
+   "weight": 35,
+   "when": {
+    "all": [
+     "inviteGroup"
+    ],
+    "any": [
+     "tradeTips",
+     "investThing"
+    ]
+   },
+   "text": {
+    "en": [
+     "Invites you to an investment chat group",
+     "Police say scammers add people to WhatsApp or Telegram groups with fake \"mentors\" and fake members who praise them. The trading app they send you is fake too."
+    ],
+    "ms": [
+     "Menjemput anda ke kumpulan sembang pelaburan",
+     "Polis berkata penipu memasukkan orang ke kumpulan WhatsApp atau Telegram dengan \"mentor\" palsu dan ahli palsu yang memuji mereka. Aplikasi dagangan yang diberi juga palsu."
+    ]
+   },
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "fast_profit",
+   "weight": 40,
+   "when": {
+    "all": [
+     "fastProfit",
+     "moneyAmount"
+    ],
+    "any": [
+     "investThing",
+     "returnWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Promises big money in a few hours",
+     "Real investments cannot turn a small amount into thousands in hours."
+    ],
+    "ms": [
+     "Menjanjikan wang besar dalam beberapa jam",
+     "Pelaburan sebenar tidak boleh menukar jumlah kecil menjadi ribuan dalam beberapa jam."
+    ]
+   },
+   "sources": [
+    "https://www.accc.gov.au/media-release/continued-action-critical-to-combat-fraud-as-annual-scam-losses-exceed-2-billion"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "daily_return",
+   "weight": 40,
+   "when": {
+    "all": [
+     "dailyReturn"
+    ],
+    "any": [
+     "investThing",
+     "returnWord",
+     "guaranteed"
+    ]
+   },
+   "text": {
+    "en": [
+     "Promises a fixed % every day, week or month",
+     "No honest investment pays a fixed percentage every day or week. This is a sign of a fake scheme."
+    ],
+    "ms": [
+     "Menjanjikan % tetap setiap hari, minggu atau bulan",
+     "Tiada pelaburan jujur membayar peratusan tetap setiap hari atau minggu. Ini tanda skim palsu."
+    ]
+   },
+   "sources": [
+    "https://www.accc.gov.au/media-release/continued-action-critical-to-combat-fraud-as-annual-scam-losses-exceed-2-billion"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "trading_platform",
+   "weight": 38,
+   "when": {
+    "all": [
+     "tradePlatform",
+     "dailyMoney"
+    ]
+   },
+   "text": {
+    "en": [
+     "A trading platform that \"earns\" you money every day",
+     "Fake trading platforms show profits that are not real, often with a famous person's face or \"AI\". When you try to take money out, they ask for more."
+    ],
+    "ms": [
+     "Platform dagangan yang \"menjana\" wang setiap hari",
+     "Platform dagangan palsu menunjukkan untung yang tidak benar, selalunya dengan wajah orang terkenal atau \"AI\". Apabila anda mahu keluarkan wang, mereka minta lagi."
+    ]
+   },
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf",
+    "https://www.accc.gov.au/media-release/continued-action-critical-to-combat-fraud-as-annual-scam-losses-exceed-2-billion"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "job",
+   "weight": 32,
+   "when": {
+    "all": [
+     "jobLead",
+     "jobBait"
+    ]
+   },
+   "text": {
+    "en": [
+     "Easy online job with high pay",
+     "\"Like\", \"rate\" or \"task\" jobs start by paying you small amounts, then ask you to deposit your own money. Real employers do not recruit by surprise text."
+    ],
+    "ms": [
+     "Kerja online mudah dengan gaji tinggi",
+     "Kerja \"like\", \"rate\" atau \"tugasan\" bermula dengan bayaran kecil, kemudian minta anda deposit wang sendiri. Majikan sebenar tidak mengambil pekerja melalui mesej mengejut."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams",
+    "https://www.consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "task_topup",
+   "weight": 45,
+   "critical": true,
+   "when": {
+    "all": [
+     "topupWord",
+     "taskWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Pay or top up to \"unlock\" tasks or commission",
+     "This is how task scams take your money: small payouts first, then \"deposit to unlock more\". Never pay to get paid."
+    ],
+    "ms": [
+     "Bayar atau tambah nilai untuk \"buka\" tugasan atau komisen",
+     "Beginilah penipuan tugasan mengambil wang anda: bayaran kecil dahulu, kemudian \"deposit untuk buka lagi\". Jangan bayar untuk dibayar."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams",
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "job_fee",
+   "weight": 35,
+   "when": {
+    "all": [
+     "jobLead",
+     "feePay"
+    ],
+    "none": [
+     "noFee"
+    ]
+   },
+   "text": {
+    "en": [
+     "A job that asks you to pay first",
+     "Honest employers do not ask you to pay for training, equipment or registration before you start."
+    ],
+    "ms": [
+     "Kerja yang minta anda bayar dahulu",
+     "Majikan jujur tidak minta anda bayar latihan, peralatan atau pendaftaran sebelum mula."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "new_number",
+   "weight": 28,
+   "when": {
+    "all": [
+     "familyWho",
+     "newNumber"
+    ]
+   },
+   "text": {
+    "en": [
+     "\"Family member\" with a new number",
+     "Call your family member on their OLD number before you send anything. Or ask a question only they can answer."
+    ],
+    "ms": [
+     "\"Ahli keluarga\" dengan nombor baharu",
+     "Telefon ahli keluarga anda di nombor LAMA sebelum hantar apa-apa. Atau tanya soalan yang hanya mereka tahu."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "personal_info",
+   "weight": 20,
+   "when": {
+    "all": [
+     "personalInfo",
+     "giveVerb"
+    ],
+    "none": [
+     "dontShare",
+     "neverAsk"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks for your ID, card or bank details",
+     "Your ID and card details can be used to take your money or open accounts in your name."
+    ],
+    "ms": [
+     "Minta ID, kad atau maklumat bank anda",
+     "ID dan maklumat kad anda boleh digunakan untuk mengambil wang atau membuka akaun atas nama anda."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams",
+    "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "secrecy",
+   "weight": 20,
+   "when": {
+    "all": [
+     "secrecy"
+    ]
+   },
+   "text": {
+    "en": [
+     "Tells you to keep it secret or stay on the line",
+     "Scammers do this so nobody can stop you. Always tell someone you trust, and hang up if you feel pushed."
+    ],
+    "ms": [
+     "Suruh anda rahsiakan atau jangan letak telefon",
+     "Penipu buat begini supaya tiada orang dapat menghalang anda. Sentiasa beritahu orang yang dipercayai, dan letak telefon jika rasa didesak."
+    ]
+   },
+   "sources": [
+    "https://nationwide.co.uk/news-and-stories/safe-account-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "move_platform",
+   "weight": 8,
+   "when": {
+    "all": [
+     "movePlatform"
+    ]
+   },
+   "text": {
+    "en": [
+     "Moves the chat to WhatsApp, Telegram or another app",
+     "Moving you to another app is a way to avoid safety checks."
+    ],
+    "ms": [
+     "Alih perbualan ke WhatsApp, Telegram atau aplikasi lain",
+     "Mengalihkan anda ke aplikasi lain ialah cara mengelak semakan keselamatan."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "short_link",
+   "weight": 15,
+   "when": {
+    "link": "shortener"
+   },
+   "text": {
+    "en": [
+     "Uses a short link that hides the real website",
+     "Short links (like bit.ly) hide where they go. Do not tap them in messages from people you do not know."
+    ],
+    "ms": [
+     "Guna pautan pendek yang sembunyikan laman sebenar",
+     "Pautan pendek (seperti bit.ly) menyembunyikan destinasi. Jangan tekan dalam mesej daripada orang yang tidak dikenali."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "odd_link",
+   "weight": 12,
+   "when": {
+    "link": "odd"
+   },
+   "text": {
+    "en": [
+     "Link to an unusual website address",
+     "The website ending (like .xyz or .top) or a number-only address is often used by throwaway scam sites."
+    ],
+    "ms": [
+     "Pautan ke alamat laman yang luar biasa",
+     "Hujung laman (seperti .xyz atau .top) atau alamat nombor sahaja sering digunakan oleh laman penipuan sementara."
+    ]
+   },
+   "sources": [
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "app_install",
+   "weight": 12,
+   "when": {
+    "all": [
+     "apkInstall"
+    ],
+    "link": "unofficial"
+   },
+   "text": {
+    "en": [
+     "Asks you to download an app from a link",
+     "Only install apps from the official Play Store or App Store, never from a link in a message."
+    ],
+    "ms": [
+     "Minta anda muat turun aplikasi dari pautan",
+     "Hanya pasang aplikasi dari Play Store atau App Store rasmi, bukan dari pautan dalam mesej."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "toll_fine",
+   "weight": 22,
+   "when": {
+    "all": [
+     "tollWord"
+    ],
+    "any": [
+     "owedWord",
+     "settleWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Unpaid toll, parking or traffic fine",
+     "Fake toll and fine messages are among the most common text scams. Do not use the link. Check on the official website or app that you find yourself."
+    ],
+    "ms": [
+     "Tol, tempat letak kereta atau saman belum dibayar",
+     "Mesej tol dan saman palsu antara penipuan teks paling biasa. Jangan guna pautan itu. Semak di laman atau aplikasi rasmi yang anda cari sendiri."
+    ]
+   },
+   "sources": [
+    "https://www.consumer.ftc.gov/consumer-alerts/2025/01/got-text-about-unpaid-tolls-its-probably-scam",
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "gov_aid",
+   "weight": 22,
+   "when": {
+    "all": [
+     "aidWord",
+     "claimVerb"
+    ]
+   },
+   "text": {
+    "en": [
+     "Government money you must \"claim\"",
+     "Fake grant and rebate messages lead to pages that steal your bank details. Go to the official government website yourself."
+    ],
+    "ms": [
+     "Wang kerajaan yang perlu anda \"tuntut\"",
+     "Mesej bantuan dan rebat palsu membawa ke laman yang mencuri maklumat bank anda. Pergi sendiri ke laman rasmi kerajaan."
+    ]
+   },
+   "sources": [
+    "https://www.acma.gov.au/articles/2024-02/government-cost-living-impersonation-scam"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "account_ban",
+   "weight": 20,
+   "when": {
+    "all": [
+     "platformName",
+     "banWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Says your online account is blocked or will be banned",
+     "These messages lead to fake login pages that steal your account. Open the app yourself to check."
+    ],
+    "ms": [
+     "Kata akaun online anda disekat atau akan disekat",
+     "Mesej ini membawa ke laman log masuk palsu yang mencuri akaun anda. Buka aplikasi sendiri untuk semak."
+    ]
+   },
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "account_problem",
+   "weight": 18,
+   "when": {
+    "all": [
+     "accountProblem"
+    ]
+   },
+   "text": {
+    "en": [
+     "Says there is a problem with your account or payment",
+     "A fake security alert is a favourite trick. Open the official app or call the number on your card, not the one in the message."
+    ],
+    "ms": [
+     "Kata ada masalah dengan akaun atau bayaran anda",
+     "Amaran keselamatan palsu ialah helah kegemaran. Buka aplikasi rasmi atau telefon nombor pada kad anda, bukan nombor dalam mesej."
+    ]
+   },
+   "sources": [
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025",
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "reward_points",
+   "weight": 20,
+   "when": {
+    "all": [
+     "pointsWord",
+     "expireWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Reward points about to expire",
+     "Fake \"your points expire today\" messages copy shops and phone companies. Check points only inside the official app."
+    ],
+    "ms": [
+     "Mata ganjaran hampir luput",
+     "Mesej palsu \"mata anda luput hari ini\" meniru kedai dan syarikat telefon. Semak mata hanya dalam aplikasi rasmi."
+    ]
+   },
+   "sources": [
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "recovery",
+   "weight": 40,
+   "when": {
+    "all": [
+     "recoverWord"
+    ],
+    "any": [
+     "recoverAgent"
+    ]
+   },
+   "text": {
+    "en": [
+     "Offers to get back money you lost to a scam",
+     "This is often a second scam. Government agencies and honest organisations never ask for money to help you get a refund."
+    ],
+    "ms": [
+     "Tawar untuk dapatkan semula wang yang hilang kerana penipuan",
+     "Ini selalunya penipuan kedua. Agensi kerajaan dan organisasi jujur tidak pernah minta wang untuk membantu anda dapatkan bayaran balik."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "tax_refund",
+   "weight": 14,
+   "when": {
+    "all": [
+     "taxWord",
+     "refundWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "Tax refund message",
+     "Fake refund messages ask for your card or bank details. Check only by logging in to the official tax website yourself."
+    ],
+    "ms": [
+     "Mesej bayaran balik cukai",
+     "Mesej bayaran balik palsu minta maklumat kad atau bank anda. Semak hanya dengan log masuk sendiri ke laman cukai rasmi."
+    ]
+   },
+   "sources": [
+    "https://irs.gov/newsroom/ways-to-tell-if-the-irs-is-reaching-out-or-if-its-a-scammer"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "brand_link",
+   "weight": 25,
+   "when": {
+    "all": [
+     "brandSender",
+     "clickAction"
+    ],
+    "link": "unofficial"
+   },
+   "text": {
+    "en": [
+     "A well-known name with a link that is not theirs",
+     "The message uses a company or agency name, but the link does not go to a website we know is theirs. Open their app or type their address yourself."
+    ],
+    "ms": [
+     "Nama terkenal dengan pautan yang bukan milik mereka",
+     "Mesej guna nama syarikat atau agensi, tetapi pautan tidak pergi ke laman yang kami tahu milik mereka. Buka aplikasi mereka atau taip alamat sendiri."
+    ]
+   },
+   "sources": [
+    "https://www.acma.gov.au/articles/2024-09/scam-alert-5-most-common-sms-impersonation-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "authority_call",
+   "weight": 20,
+   "when": {
+    "all": [
+     "authority",
+     "callVerb"
+    ],
+    "phone": "unofficial_phone"
+   },
+   "text": {
+    "en": [
+     "\"Officer\" asks you to call a number",
+     "Scammers can fake the caller number and pose as officials. Never call a number from the message. Find the official number yourself."
+    ],
+    "ms": [
+     "\"Pegawai\" suruh anda telefon satu nombor",
+     "Penipu boleh memalsukan nombor pemanggil dan menyamar sebagai pegawai. Jangan telefon nombor dalam mesej. Cari nombor rasmi sendiri."
+    ]
+   },
+   "sources": [
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "gift_fee",
+   "weight": 40,
+   "critical": true,
+   "when": {
+    "all": [
+     "giftParcel",
+     "feeWord"
+    ]
+   },
+   "text": {
+    "en": [
+     "A gift, gold or inheritance that needs a fee",
+     "Romance and parcel scams promise gifts or money from overseas, then ask for \"customs\" or \"clearance\" fees. The package does not exist."
+    ],
+    "ms": [
+     "Hadiah, emas atau pusaka yang perlukan bayaran",
+     "Penipuan cinta dan bungkusan menjanjikan hadiah atau wang dari luar negara, kemudian minta bayaran \"kastam\" atau \"pelepasan\". Bungkusan itu tidak wujud."
+    ]
+   },
+   "sources": [
+    "https://www.accc.gov.au/media-release/continued-action-critical-to-combat-fraud-as-annual-scam-losses-exceed-2-billion"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "loan_fee",
+   "weight": 40,
+   "when": {
+    "all": [
+     "loanBait",
+     "loanFee"
+    ],
+    "none": [
+     "noFee"
+    ]
+   },
+   "text": {
+    "en": [
+     "Easy loan that needs a fee first",
+     "Be very careful with a lender that wants money before it gives you a loan. Check that the lender is licensed."
+    ],
+    "ms": [
+     "Pinjaman mudah yang perlukan bayaran dahulu",
+     "Berhati-hati dengan pemberi pinjaman yang mahu wang sebelum memberi pinjaman. Semak lesen pemberi pinjaman."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "fake_alert_call",
+   "weight": 32,
+   "when": {
+    "all": [
+     "chargeWord",
+     "notYou",
+     "callVerb"
+    ],
+    "phone": "unofficial_phone"
+   },
+   "text": {
+    "en": [
+     "Payment alert with a number to call",
+     "Scammers send fake payment alerts so you call them in a panic. Only call the number on the back of your card or in the official app."
+    ],
+    "ms": [
+     "Amaran bayaran dengan nombor untuk ditelefon",
+     "Penipu menghantar amaran bayaran palsu supaya anda telefon dalam keadaan panik. Hanya telefon nombor di belakang kad atau dalam aplikasi rasmi."
+    ]
+   },
+   "sources": [
+    "https://ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "wrong_transfer",
+   "weight": 40,
+   "when": {
+    "all": [
+     "wrongTransfer",
+     "sendBack"
+    ]
+   },
+   "text": {
+    "en": [
+     "\"I sent you money by mistake, please send it back\"",
+     "The money may be stolen, and sending it on can get you in trouble. Do not transfer anything. Ask your bank to handle it."
+    ],
+    "ms": [
+     "\"Saya tersilap hantar wang kepada anda, tolong pulangkan\"",
+     "Wang itu mungkin curi, dan menghantarnya boleh menyusahkan anda. Jangan pindahkan apa-apa. Minta bank anda uruskan."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "cash_handover",
+   "weight": 40,
+   "when": {
+    "all": [
+     "cashOut",
+     "handOver"
+    ],
+    "any": [
+     "authority",
+     "probeWord"
+    ],
+    "none": [
+     "neverAsk"
+    ]
+   },
+   "text": {
+    "en": [
+     "Asks you to hand over cash or gold",
+     "Scammers posing as officials ask for cash, gold or valuables \"for investigation\" and send someone to collect it. Real police never do this."
+    ],
+    "ms": [
+     "Minta anda serahkan wang tunai atau emas",
+     "Penipu yang menyamar sebagai pegawai minta wang tunai, emas atau barang berharga \"untuk siasatan\" dan hantar orang untuk mengambilnya. Polis sebenar tidak buat begini."
+    ]
+   },
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "tech_support",
+   "weight": 32,
+   "when": {
+    "all": [
+     "techProblem",
+     "callVerb"
+    ],
+    "phone": "unofficial_phone",
+    "none": [
+     "neverAsk"
+    ]
+   },
+   "text": {
+    "en": [
+     "Virus or hacking alert with a number to call",
+     "Real security warnings from your phone or computer never ask you to call a number. The person who answers wants your money or control of your device."
+    ],
+    "ms": [
+     "Amaran virus atau penggodam dengan nombor untuk ditelefon",
+     "Amaran keselamatan sebenar daripada telefon atau komputer tidak akan suruh anda telefon satu nombor. Orang yang menjawab mahukan wang atau kawalan peranti anda."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "emergency_money",
+   "weight": 35,
+   "when": {
+    "all": [
+     "emergency",
+     "sendMoney"
+    ]
+   },
+   "text": {
+    "en": [
+     "An emergency that needs your money now",
+     "Scammers pretend to be a relative or someone who loves you, with a sudden emergency. Call the person on a number you already know, or ask someone close to them."
+    ],
+    "ms": [
+     "Kecemasan yang perlukan wang anda sekarang",
+     "Penipu menyamar sebagai saudara atau orang yang menyayangi anda, dengan kecemasan mengejut. Telefon orang itu di nombor yang anda sudah tahu, atau tanya orang yang rapat dengannya."
+    ]
+   },
+   "sources": [
+    "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "pay_change",
+   "weight": 35,
+   "when": {
+    "all": [
+     "payChange",
+     "invoiceWord"
+    ],
+    "none": [
+     "neverAsk"
+    ]
+   },
+   "text": {
+    "en": [
+     "New bank details for a payment",
+     "Scammers copy a company, a supplier or your boss and send \"new\" bank details. Call them on a number you already have before you pay."
+    ],
+    "ms": [
+     "Maklumat bank baharu untuk bayaran",
+     "Penipu meniru syarikat, pembekal atau bos anda dan menghantar maklumat bank \"baharu\". Telefon mereka guna nombor yang anda sudah ada sebelum membayar."
+    ]
+   },
+   "sources": [
+    "https://www.accc.gov.au/media-release/continued-action-critical-to-combat-fraud-as-annual-scam-losses-exceed-2-billion",
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ],
+   "added": "2026-12-27"
+  },
+  {
+   "id": "pay_first",
+   "weight": 28,
+   "when": {
+    "all": [
+     "marketPlace",
+     "payFirst"
+    ]
+   },
+   "text": {
+    "en": [
+     "Seller wants a deposit or payment first",
+     "Online shopping scams ask for a deposit or full payment, then nothing arrives. Pay inside the shopping platform, which holds the money until you get the item."
+    ],
+    "ms": [
+     "Penjual mahu deposit atau bayaran dahulu",
+     "Penipuan beli-belah online minta deposit atau bayaran penuh, kemudian tiada apa yang sampai. Bayar dalam platform yang memegang wang sehingga anda terima barang."
+    ]
+   },
+   "sources": [
+    "https://www.police.gov.sg/-/media/SPF/Media-Room/Statistics/Mid-Year-Scam-and-Cybercrime-Brief-2026/Mid-Year-Scam-and-Cybercrime-Brief-2026.pdf"
+   ],
+   "added": "2026-12-27"
+  }
+ ],
+ "combos": [
+  {
+   "id": "official_threat",
+   "needs": [
+    "authority",
+    "threat"
+   ],
+   "bonus": 30,
+   "text": {
+    "en": "Fake official + threat: a very common scam.",
+    "ms": "Pegawai palsu + ugutan: penipuan yang sangat biasa."
+   }
+  },
+  {
+   "id": "official_money",
+   "needs": [
+    "authority"
+   ],
+   "patterns": [
+    "moneyVerb",
+    "probeWord"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "\"Official\" who wants money moved or paid.",
+    "ms": "\"Pegawai\" yang mahu wang dipindah atau dibayar."
+   }
+  },
+  {
+   "id": "official_secret",
+   "needs": [
+    "authority",
+    "secrecy"
+   ],
+   "bonus": 25,
+   "text": {
+    "en": "\"Official\" who tells you to keep it secret: real officials do not do this.",
+    "ms": "\"Pegawai\" yang suruh rahsiakan: pegawai sebenar tidak buat begini."
+   }
+  },
+  {
+   "id": "threat_ask",
+   "needs": [
+    "threat",
+    "personal_info"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "Threat + asking for your details.",
+    "ms": "Ugutan + minta maklumat anda."
+   }
+  },
+  {
+   "id": "threat_call",
+   "needs": [
+    "threat"
+   ],
+   "patterns": [
+    "callVerb",
+    "urgency"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "Threat + \"press 1\" or a number to call.",
+    "ms": "Ugutan + \"tekan 1\" atau nombor untuk ditelefon."
+   }
+  },
+  {
+   "id": "threat_press",
+   "needs": [
+    "threat"
+   ],
+   "patterns": [
+    "pressKey"
+   ],
+   "bonus": 38,
+   "text": {
+    "en": "Threat + \"press 1\": a recorded scam call.",
+    "ms": "Ugutan + \"tekan 1\": panggilan penipuan yang dirakam."
+   }
+  },
+  {
+   "id": "threat_giftcard",
+   "needs": [
+    "threat",
+    "gift_card"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "A fine paid with gift cards: never real.",
+    "ms": "Saman dibayar dengan kad hadiah: tidak pernah benar."
+   }
+  },
+  {
+   "id": "problem_call",
+   "needs": [
+    "account_problem"
+   ],
+   "link": "unofficial_phone",
+   "patterns": [
+    "callVerb",
+    "urgentCall"
+   ],
+   "bonus": 38,
+   "text": {
+    "en": "Account alert + a phone number that is not on our official list.",
+    "ms": "Amaran akaun + nombor telefon yang tiada dalam senarai rasmi kami."
+   }
+  },
+  {
+   "id": "aid_call",
+   "needs": [
+    "gov_aid",
+    "urgency"
+   ],
+   "link": "unofficial_phone",
+   "bonus": 22,
+   "text": {
+    "en": "Government money + pressure + a number to call.",
+    "ms": "Wang kerajaan + tekanan + nombor untuk ditelefon."
+   }
+  },
+  {
+   "id": "aid_details",
+   "needs": [
+    "gov_aid",
+    "personal_info"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "Government money that asks for your bank or ID details.",
+    "ms": "Wang kerajaan yang minta maklumat bank atau ID anda."
+   }
+  },
+  {
+   "id": "trading_deposit",
+   "needs": [
+    "trading_platform"
+   ],
+   "patterns": [
+    "startWith"
+   ],
+   "bonus": 22,
+   "text": {
+    "en": "Big daily profit from a small deposit.",
+    "ms": "Untung harian besar daripada deposit kecil."
+   }
+  },
+  {
+   "id": "tech_brand",
+   "needs": [
+    "tech_support"
+   ],
+   "patterns": [
+    "techBrand"
+   ],
+   "bonus": 28,
+   "text": {
+    "en": "Big technology name + virus alert + a number to call.",
+    "ms": "Nama teknologi besar + amaran virus + nombor untuk ditelefon."
+   }
+  },
+  {
+   "id": "emergency_secret",
+   "needs": [
+    "emergency_money",
+    "secrecy"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "Emergency + \"don't tell anyone\".",
+    "ms": "Kecemasan + \"jangan beritahu sesiapa\"."
+   }
+  },
+  {
+   "id": "emergency_love",
+   "needs": [
+    "emergency_money"
+   ],
+   "patterns": [
+    "loveWord"
+   ],
+   "bonus": 22,
+   "text": {
+    "en": "Love messages + a money emergency: the romance scam.",
+    "ms": "Mesej cinta + kecemasan wang: penipuan cinta."
+   }
+  },
+  {
+   "id": "family_chat",
+   "needs": [
+    "new_number",
+    "move_platform"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "\"New number\" + move to another app: the start of the family scam.",
+    "ms": "\"Nombor baharu\" + pindah ke aplikasi lain: permulaan penipuan keluarga."
+   }
+  },
+  {
+   "id": "threat_link",
+   "needs": [
+    "threat"
+   ],
+   "link": "unofficial",
+   "bonus": 25,
+   "text": {
+    "en": "A threat + a link to \"fix\" it.",
+    "ms": "Ugutan + pautan untuk \"selesaikan\"."
+   }
+  },
+  {
+   "id": "fake_site_action",
+   "needs": [
+    "fake_link"
+   ],
+   "patterns": [
+    "clickAction"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "Fake website + asks you to act on it.",
+    "ms": "Laman palsu + suruh anda bertindak."
+   }
+  },
+  {
+   "id": "parcel_link",
+   "needs": [
+    "parcel"
+   ],
+   "link": "unofficial",
+   "bonus": 22,
+   "text": {
+    "en": "Parcel problem + a link that is not the courier: a common phishing trick.",
+    "ms": "Masalah bungkusan + pautan bukan milik kurier: helah pancingan data biasa."
+   }
+  },
+  {
+   "id": "toll_link",
+   "needs": [
+    "toll_fine"
+   ],
+   "link": "unofficial",
+   "bonus": 33,
+   "text": {
+    "en": "Toll or fine + a payment link: matches official warnings.",
+    "ms": "Tol atau saman + pautan bayaran: sepadan dengan amaran rasmi."
+   }
+  },
+  {
+   "id": "toll_pressure",
+   "needs": [
+    "toll_fine"
+   ],
+   "patterns": [
+    "softThreat"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "Toll or fine + pressure.",
+    "ms": "Tol atau saman + tekanan."
+   }
+  },
+  {
+   "id": "aid_link",
+   "needs": [
+    "gov_aid"
+   ],
+   "link": "unofficial",
+   "bonus": 33,
+   "text": {
+    "en": "Government money + a link that is not a government site.",
+    "ms": "Wang kerajaan + pautan bukan laman kerajaan."
+   }
+  },
+  {
+   "id": "refund_link",
+   "needs": [
+    "tax_refund"
+   ],
+   "link": "unofficial",
+   "bonus": 43,
+   "text": {
+    "en": "Tax refund + a link that is not the tax office.",
+    "ms": "Bayaran balik cukai + pautan bukan pejabat cukai."
+   }
+  },
+  {
+   "id": "ban_link",
+   "needs": [
+    "account_ban"
+   ],
+   "link": "unofficial",
+   "bonus": 25,
+   "text": {
+    "en": "Blocked account + a link: steals your login.",
+    "ms": "Akaun disekat + pautan: mencuri log masuk anda."
+   }
+  },
+  {
+   "id": "problem_link",
+   "needs": [
+    "account_problem"
+   ],
+   "link": "unofficial",
+   "bonus": 20,
+   "text": {
+    "en": "Account problem + a link: a common phishing trick.",
+    "ms": "Masalah akaun + pautan: helah pancingan data biasa."
+   }
+  },
+  {
+   "id": "points_link",
+   "needs": [
+    "reward_points"
+   ],
+   "link": "unofficial",
+   "bonus": 33,
+   "text": {
+    "en": "Points expiring + a link: fake shop or phone company.",
+    "ms": "Mata luput + pautan: kedai atau syarikat telefon palsu."
+   }
+  },
+  {
+   "id": "prize_link",
+   "needs": [
+    "prize"
+   ],
+   "link": "unofficial",
+   "bonus": 30,
+   "text": {
+    "en": "Prize + a link to claim it.",
+    "ms": "Hadiah + pautan untuk menuntutnya."
+   }
+  },
+  {
+   "id": "prize_fee",
+   "needs": [
+    "prize"
+   ],
+   "patterns": [
+    "feeWord"
+   ],
+   "bonus": 32,
+   "text": {
+    "en": "You \"won\" but must pay or give details first.",
+    "ms": "Anda \"menang\" tetapi perlu bayar atau beri maklumat dahulu."
+   }
+  },
+  {
+   "id": "family_money",
+   "needs": [
+    "new_number"
+   ],
+   "patterns": [
+    "moneyAsk"
+   ],
+   "bonus": 35,
+   "text": {
+    "en": "\"New number\" + asking for money: the classic family scam.",
+    "ms": "\"Nombor baharu\" + minta wang: penipuan keluarga klasik."
+   }
+  },
+  {
+   "id": "job_chat",
+   "needs": [
+    "job",
+    "move_platform"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "Easy job + \"chat on another app\": the usual task scam.",
+    "ms": "Kerja mudah + \"sembang di aplikasi lain\": penipuan tugasan biasa."
+   }
+  },
+  {
+   "id": "job_surprise",
+   "needs": [
+    "job"
+   ],
+   "patterns": [
+    "unsolicited"
+   ],
+   "bonus": 24,
+   "text": {
+    "en": "A job offer you never asked for, with high pay.",
+    "ms": "Tawaran kerja yang anda tidak minta, dengan gaji tinggi."
+   }
+  },
+  {
+   "id": "invest_group_returns",
+   "needs": [
+    "investment",
+    "invest_group"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "High returns + an investment chat group.",
+    "ms": "Pulangan tinggi + kumpulan sembang pelaburan."
+   }
+  },
+  {
+   "id": "invest_tips",
+   "needs": [
+    "invest_group"
+   ],
+   "patterns": [
+    "tradeTips"
+   ],
+   "bonus": 22,
+   "text": {
+    "en": "\"Free tips\" in a chat group: how most investment scams start.",
+    "ms": "\"Tip percuma\" dalam kumpulan sembang: permulaan kebanyakan penipuan pelaburan."
+   }
+  },
+  {
+   "id": "invest_chat",
+   "needs": [
+    "investment",
+    "move_platform"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "High returns + \"message us on WhatsApp or Telegram\".",
+    "ms": "Pulangan tinggi + \"hubungi kami di WhatsApp atau Telegram\"."
+   }
+  },
+  {
+   "id": "tech_call",
+   "needs": [
+    "fake_alert_call"
+   ],
+   "patterns": [
+    "techBrand"
+   ],
+   "bonus": 28,
+   "text": {
+    "en": "Big brand + \"call us to cancel\": the fake support scam.",
+    "ms": "Jenama besar + \"telefon untuk batalkan\": penipuan sokongan palsu."
+   }
+  },
+  {
+   "id": "alert_problem_call",
+   "needs": [
+    "fake_alert_call",
+    "account_problem"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "Account alert + a phone number that is not on our official list.",
+    "ms": "Amaran akaun + nombor telefon yang tiada dalam senarai rasmi kami."
+   }
+  },
+  {
+   "id": "remote_problem",
+   "needs": [
+    "remote_access"
+   ],
+   "patterns": [
+    "remoteReason"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "Someone contacts you about a problem, then wants control of your device.",
+    "ms": "Seseorang hubungi anda tentang masalah, kemudian mahu kawal peranti anda."
+   }
+  },
+  {
+   "id": "recovery_fee",
+   "needs": [
+    "recovery"
+   ],
+   "patterns": [
+    "feeWord"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "\"We recover your money\" + a fee: a second scam.",
+    "ms": "\"Kami dapatkan semula wang anda\" + bayaran: penipuan kedua."
+   }
+  },
+  {
+   "id": "handover_official",
+   "needs": [
+    "cash_handover"
+   ],
+   "patterns": [
+    "probeWord"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "Cash or gold for an \"investigation\": real police never collect it.",
+    "ms": "Wang tunai atau emas untuk \"siasatan\": polis sebenar tidak mengambilnya."
+   }
+  },
+  {
+   "id": "pay_change_urgent",
+   "needs": [
+    "pay_change"
+   ],
+   "patterns": [
+    "urgency"
+   ],
+   "bonus": 20,
+   "text": {
+    "en": "New bank details + pressure to pay.",
+    "ms": "Maklumat bank baharu + tekanan untuk bayar."
+   }
+  },
+  {
+   "id": "pay_change_account",
+   "needs": [
+    "pay_change",
+    "money_to_account"
+   ],
+   "bonus": 10,
+   "text": {
+    "en": "New bank details + an account to pay into.",
+    "ms": "Maklumat bank baharu + akaun untuk dibayar."
+   }
+  },
+  {
+   "id": "pay_first_rush",
+   "needs": [
+    "pay_first"
+   ],
+   "patterns": [
+    "urgency"
+   ],
+   "bonus": 15,
+   "text": {
+    "en": "Pay first + pressure to decide.",
+    "ms": "Bayar dahulu + tekanan untuk buat keputusan."
+   }
+  }
+ ],
+ "domains": {
+  "strictTypos": true,
+  "official": [
+   "amazon.com",
+   "amazon.co.uk",
+   "amazon.com.au",
+   "amazon.sg",
+   "amazon.ca",
+   "amazon.de",
+   "amazon.fr",
+   "amazon.in",
+   "amazon.co.jp",
+   "amzn.to",
+   "a.co",
+   "amzn.eu",
+   "amzn.asia",
+   "aboutamazon.com",
+   "paypal.com",
+   "paypal.me",
+   "netflix.com",
+   "microsoft.com",
+   "live.com",
+   "office.com",
+   "outlook.com",
+   "microsoftonline.com",
+   "apple.com",
+   "icloud.com",
+   "google.com",
+   "youtube.com",
+   "facebook.com",
+   "fb.com",
+   "fb.me",
+   "meta.com",
+   "instagram.com",
+   "whatsapp.com",
+   "wa.me",
+   "telegram.org",
+   "t.me",
+   "tiktok.com",
+   "linkedin.com",
+   "lnkd.in",
+   "spotify.com",
+   "dhl.com",
+   "dhl.de",
+   "dhl.co.uk",
+   "fedex.com",
+   "ups.com",
+   "ebay.com",
+   "ebay.co.uk",
+   "ebay.com.au",
+   "ebay.com.sg",
+   "ebay.com.my",
+   "coinbase.com",
+   "binance.com",
+   "hsbc.com",
+   "hsbc.co.uk",
+   "hsbc.com.sg",
+   "hsbc.com.au",
+   "hsbc.com.hk",
+   "hsbc.com.my",
+   "americanexpress.com",
+   "mastercard.com",
+   "visa.com",
+   "github.com",
+   "gov",
+   "gov.uk",
+   "gov.sg",
+   "gov.au",
+   "gov.my",
+   "govt.nz",
+   "gc.ca",
+   "canada.ca",
+   "gov.in",
+   "gov.ie",
+   "europa.eu",
+   "gov.hk",
+   "gov.ph",
+   "go.id",
+   "gov.za"
+  ],
+  "govSuffixes": [
+   "gov",
+   "gov.uk",
+   "gov.sg",
+   "gov.au",
+   "gov.my",
+   "govt.nz",
+   "gc.ca",
+   "gov.in",
+   "gov.ie",
+   "gov.hk",
+   "gov.ph",
+   "go.id",
+   "gov.za"
+  ],
+  "brandTokens": [
+   "amazon",
+   "paypal",
+   "netflix",
+   "microsoft",
+   "icloud",
+   "whatsapp",
+   "facebook",
+   "instagram",
+   "fedex",
+   "spotify",
+   "coinbase",
+   "binance"
+  ],
+  "cautiousTokens": [
+   "apple",
+   "dhl",
+   "ups",
+   "ebay",
+   "hsbc",
+   "google",
+   "linkedin",
+   "amex",
+   "visa"
+  ],
+  "typoTargets": [
+   "whatsapp",
+   "facebook",
+   "instagram",
+   "microsoft",
+   "netflix",
+   "paypal",
+   "icloud",
+   "amazon"
+  ],
+  "shorteners": [
+   "bit.ly",
+   "tinyurl.com",
+   "cutt.ly",
+   "s.id",
+   "t.ly",
+   "rb.gy",
+   "shorturl.at",
+   "is.gd",
+   "ow.ly",
+   "tiny.cc",
+   "shorturl.asia",
+   "urlz.fr",
+   "goo.su",
+   "qrco.de",
+   "linktr.ee",
+   "rebrand.ly",
+   "buff.ly",
+   "goo.gl",
+   "v.gd",
+   "shorturl.com",
+   "tiny.one"
+  ],
+  "riskyTlds": [
+   "xyz",
+   "top",
+   "click",
+   "icu",
+   "vip",
+   "cyou",
+   "buzz",
+   "rest",
+   "monster",
+   "sbs",
+   "cfd",
+   "live",
+   "online",
+   "site",
+   "shop",
+   "lol",
+   "mom",
+   "bond",
+   "win",
+   "cc",
+   "xin",
+   "help",
+   "life",
+   "today",
+   "world",
+   "ink",
+   "pro",
+   "store",
+   "link",
+   "support"
+  ],
+  "linkTlds": [
+   "com(?:\\.[a-z]{2})?",
+   "net(?:\\.[a-z]{2})?",
+   "org(?:\\.[a-z]{2})?",
+   "co(?:\\.[a-z]{2})?",
+   "gov(?:\\.[a-z]{2})?",
+   "edu(?:\\.[a-z]{2})?",
+   "ac\\.uk",
+   "police\\.uk",
+   "nhs\\.uk",
+   "uk",
+   "us",
+   "sg",
+   "au",
+   "nz",
+   "ca",
+   "ie",
+   "eu",
+   "de",
+   "fr",
+   "es",
+   "it",
+   "nl",
+   "hk",
+   "ph",
+   "id",
+   "my",
+   "jp",
+   "info",
+   "xyz",
+   "top",
+   "click",
+   "icu",
+   "vip",
+   "cyou",
+   "buzz",
+   "rest",
+   "monster",
+   "sbs",
+   "cfd",
+   "live",
+   "online",
+   "site",
+   "ly",
+   "gd",
+   "cc",
+   "at",
+   "asia",
+   "su",
+   "link",
+   "app",
+   "shop",
+   "store",
+   "io",
+   "lol",
+   "mom",
+   "bond",
+   "win",
+   "xin",
+   "help",
+   "life",
+   "today",
+   "world",
+   "ink",
+   "pro",
+   "support",
+   "biz",
+   "dev",
+   "ai",
+   "tv",
+   "ru",
+   "cn",
+   "tk",
+   "ml",
+   "ga",
+   "cf",
+   "gq",
+   "ws",
+   "pw",
+   "one",
+   "me",
+   "gl",
+   "gy",
+   "eu",
+   "bank",
+   "energy",
+   "tech",
+   "cloud",
+   "services",
+   "finance",
+   "money",
+   "cash",
+   "delivery",
+   "email",
+   "digital",
+   "center",
+   "news"
+  ],
+  "officialPhones": []
+ },
+ "samples": [
+  {
+   "id": "w_family",
+   "expect": "high",
+   "label": {
+    "en": "\"Mum, new number\"",
+    "ms": "\"Mak, nombor baharu\""
+   },
+   "text": "Hi Mum, I dropped my phone and this is my temporary number. Can you message me on WhatsApp? I need to pay a bill today and my banking app is locked. I will pay you back tomorrow.",
+   "basedOn": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ]
+  },
+  {
+   "id": "w_job",
+   "expect": "high",
+   "label": {
+    "en": "Easy online job",
+    "ms": "Kerja online mudah"
+   },
+   "text": "Hello, I'm Emma from HR. Your profile was recommended by several online recruitment agencies. We offer a remote job helping merchants boost their products. You can earn $200 to $500 per day, no experience needed. Please contact us on WhatsApp.",
+   "basedOn": [
+    "https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-and-avoid-task-scams",
+    "https://www.consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam"
+   ]
+  },
+  {
+   "id": "w_safe",
+   "expect": "high",
+   "label": {
+    "en": "\"Safe account\" call",
+    "ms": "Panggilan \"akaun selamat\""
+   },
+   "text": "This is the fraud team at your bank. Someone is trying to empty your account right now. Transfer all your savings to the safe account we have opened for you. Do not tell anyone, even bank staff.",
+   "basedOn": [
+    "https://nationwide.co.uk/news-and-stories/safe-account-scams"
+   ]
+  },
+  {
+   "id": "w_normal",
+   "expect": "low",
+   "label": {
+    "en": "Normal message",
+    "ms": "Mesej biasa"
+   },
+   "text": "Hey, are we still on for lunch tomorrow at 1pm? I can pick you up from the station.",
+   "basedOn": []
+  }
+ ],
+ "safeExamples": [
+  "Your verification code is 482913. Do not share this code with anyone. We will never ask you for it.",
+  "Your login code is 771204. It expires in 10 minutes. If you did not request this, ignore this message.",
+  "Hi, your parcel will be delivered today between 1pm and 3pm. No signature needed.",
+  "Mum can you pick me up at 6? My phone is nearly dead",
+  "Dinner was $84 so you owe me $28, no rush",
+  "I read about a scam where they pretend to be the police and ask for gift cards. Please be careful Grandma.",
+  "We will never ask you to move your money to a safe account. If someone does, hang up.",
+  "Reminder: your dentist appointment is on Tuesday at 10:30am. Reply C to confirm.",
+  "Congratulations on the new job! So happy for you, let's celebrate this weekend",
+  "Can you send me the photo from last night? The one of the cake",
+  "The meeting moved to 3pm. I shared the slides in the team channel.",
+  "Our company pays returns within 14 days. Bring your receipt to the store.",
+  "Your subscription renews on 4 March. You can manage it any time in the app settings.",
+  "My card is not working at the shop, can you come here? I am at the till",
+  "Grandma is in hospital but she is fine. Call me when you can.",
+  "Your computer update is done. If you need help, open the support page in Settings.",
+  "I need money for lunch, can you lend me 10? I'll pay you back at school",
+  "Our trading team moved to the new software platform this week. Training is on Monday.",
+  "You can earn up to 5% cashback on groceries this weekend.",
+  "The bank app says my card was declined, I think I forgot to top it up",
+  "I invested a little in shares last year, the return was 4% I think. Not much."
+ ]
+}

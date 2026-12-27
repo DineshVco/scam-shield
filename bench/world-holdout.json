@@ -1,0 +1,426 @@
+{
+ "sg": {
+  "scam": [
+   {
+    "text": "SingPost: Your parcel could not be delivered due to an invalid address. Please update your delivery address within 24 hours or the parcel will be returned to sender: https://singpost.redelivery-sg.top/track Reply Y or 1 to acknowledge this message, then reopen it to activate the link.",
+    "source": "https://www.police.gov.sg/media-hub/news/2026/08/20260805_police_advisory_on_phishing_scams_impersonating_courier_companies_via_apple_imessage",
+    "basis": "partial"
+   },
+   {
+    "text": "[OneMotoring] LTA: You have an unpaid bill on your vehicle record. Please settle the outstanding amount today to avoid further charges: https://onemotoring-lta.cfd/sg",
+    "source": "https://www.police.gov.sg/media-hub/news/2025/04/20250414_police_advisory_on_resurgence_of_phishing_scams_involving_the_impersonation_of_onemotoring",
+    "basis": "rebuilt"
+   },
+   {
+    "text": "Hello, welcome to the group. Part-time job, work from home on your phone. Just like Shopee products and subscribe to YouTube channels, commission paid by PayNow the same day. For the higher commission tasks you need to top up funds to upgrade your account. Add our receptionist on Telegram @mei_tasks88 to start.",
+    "source": "https://www.police.gov.sg/media-hub/news/2025/08/20250829_police_advisory_on_job_scams_involving_messaging_platforms",
+    "basis": "partial"
+   },
+   {
+    "text": "DBS: A transaction is pending on your card, SGD 1,288.00 at Shopee. If this was not made by you, call our hotline at +65 3159 0427 immediately to cancel.",
+    "source": "https://www.police.gov.sg/media-hub/news/2026/09/20260902_police_advisory_on_phishing_scams_impersonating_dbs_and_shopee_via_imessage",
+    "basis": "partial"
+   },
+   {
+    "text": "Dear Customer, your digital token has expired and an activation or update would be required. Please activate your digital token here to continue using digibank: https://posb-digitoken.info/activate. DBS/POSB Bank",
+    "source": "https://www.police.gov.sg/media-hub/news/2026/03/20260327_advisory_on_phishing_scams_involving_emails_that_impersonate_dbs_posb",
+    "basis": "partial"
+   },
+   {
+    "text": "Hello, long time never talk! Can you guess who I am? You forgot me already ah? I changed my number, save this one and delete the old one ok. Eh, I need a small favour, my bank app got problem today. Can you help me PayNow $1,500 to my contractor first? I return you tomorrow.",
+    "source": "https://www.police.gov.sg/media-hub/news/2025/05/20250526_police_advisory_resurgence_of_fake_friend_scam",
+    "basis": "rebuilt"
+   },
+   {
+    "text": "Good afternoon, I am calling from Shopee customer service. You signed up for an insurance policy on Shopee and the monthly fee will be charged to you from today. If you do not want it I will transfer you to UnionPay to cancel. Unless the policy is cancelled the fee will be auto deducted from your linked bank account. You need to verify your bank account details and transfer the money to this account for safe-keeping, and it will be refunded once the policy is cancelled.",
+    "source": "https://www.police.gov.sg/media-hub/news/2025/02/20250228_joint_advisory_on_scammers_impersonating_shopee_unionpay_staff_and_officers",
+    "basis": "rebuilt"
+   },
+   {
+    "text": "This is Officer Daniel Koh from the Monetary Authority of Singapore. Your bank accounts are linked to a money laundering case. I have sent you the court order on WhatsApp. To assist the investigation you must transfer your money to the specified account. Do not tell anyone about this.",
+    "source": "https://www.police.gov.sg/media-hub/news/2025/02/20250228_joint_advisory_on_scammers_impersonating_shopee_unionpay_staff_and_officers",
+    "basis": "rebuilt"
+   },
+   {
+    "text": "Singapore Police Force - Traffic Police: You have an unsettled court summons for a traffic offence. Failure to settle will result in a warrant of arrest or impoundment of your vehicle. Acknowledge this notice by replying Q, Y or 1 and pay at https://police-gov-sg.vip/summons",
+    "source": "https://www.police.gov.sg/media-hub/news/2026/08/20260808_police_advisory_on_phishing_scams_impersonating_the_singapore_police_force",
+    "basis": "partial"
+   },
+   {
+    "text": "LTA: You have unpaid vehicle tolls from your recent trip. Please pay now to avoid a penalty: https://lta-tolls.sbs/pay",
+    "source": "https://www.police.gov.sg/media-hub/news/2026/02/20260210_police_advisory_on_phishing_scams_targeting_singaporean_travellers_to_malaysia",
+    "basis": "partial"
+   },
+   {
+    "text": "DBS Fixed Deposits offering 4.38% p.a. for 6 months. Limited period only, min. placement $20,000. Call 3159 0618 to speak to our relationship manager and secure your rate.",
+    "source": "https://www.dbs.com.sg/personal/scam-defence/recent-scams-fraud.page",
+    "basis": "partial"
+   },
+   {
+    "text": "Congratulations, you are shortlisted for the DBS remote trading analyst position, salary $9,800 a month. To confirm your offer, please deposit $3,000 into the live trading account given by your mentor. The deposit will be returned with your first pay.",
+    "source": "https://www.dbs.com.sg/personal/scam-defence/recent-scams-fraud.page",
+    "basis": "rebuilt"
+   }
+  ],
+  "legit": [
+   {
+    "text": "DBS: 482913 is your OTP to log in to digibank. Do not share this code with anyone, including bank staff. If you did not request this, call 1800 339 6963.",
+    "source": "typical"
+   },
+   {
+    "text": "Your card ending 4471 was charged SGD 86.40 at FAIRPRICE FINEST on 14 Dec 18:22. If unauthorised, block your card in the OCBC app or call us at the number on the back of your card.",
+    "source": "typical"
+   },
+   {
+    "text": "Central Provident Fund Board: Your Workfare payment has been credited to your CPF account. Log in to the CPF website with your Singpass to view the details. This is an automated message sent by the Singapore Government.",
+    "source": "https://www.cpf.gov.sg/service/article/how-can-i-tell-if-the-workfare-sms-i-received-is-real"
+   },
+   {
+    "text": "SingPost: Your item RR482913075SG will be delivered today between 2pm and 6pm. Track it in the SingPost app. No payment is required.",
+    "source": "typical"
+   },
+   {
+    "text": "Reminder: You have an appointment at Bedok Polyclinic on 8 Jan 2027, 10:20am. Please bring your NRIC. To change or cancel, use the HealthHub app.",
+    "source": "typical"
+   },
+   {
+    "text": "Inland Revenue Authority of Singapore: Your Notice of Assessment for YA 2026 is ready. Please log in to mytax.iras.gov.sg to view it. This is an automated message sent by the Singapore Government.",
+    "source": "typical"
+   },
+   {
+    "text": "Ma, I paid the SP bill already, $142. You just PayNow me your half when free, no rush. Dinner at home tonight?",
+    "source": "typical"
+   },
+   {
+    "text": "Eh did you see the news? Another auntie lost 80k to a fake MAS officer. They told her to move her money to a safe account. Remind your dad to call 1799 if anyone calls him like that.",
+    "source": "typical"
+   },
+   {
+    "text": "Hi Mr Lim, this is Kelly from Tampines Town Council. The lift at Blk 412 will be under maintenance on 5 Jan from 9am to 5pm. Sorry for the inconvenience.",
+    "source": "typical"
+   },
+   {
+    "text": "Thank you for shopping with Shopee! Order 2512148KQ7 has been delivered. Tap Order Received in the app within 3 days if everything is fine, or request a return in the app.",
+    "source": "typical"
+   }
+  ]
+ },
+ "gb": {
+  "scam": [
+   {
+    "text": "According to DWP records: You have not yet submitted your application for Winter Heating Allowance 2025-2026. To ensure you receive your £300 payment, please complete your application before 30 Jul 2025. Failure to submit an application by the deadline will render you ineligible for the stipend. Please take action now and complete your application via the link below: https://govuk.winter-heat.com/uk Please reply Y, then exit the text message and open it again to activate the link, or copy the link to your safari browser and open it.",
+    "source": "https://www.nelincs.gov.uk/residents-warned-after-suspected-winter-fuel-allowance-scam-text",
+    "basis": "verbatim"
+   },
+   {
+    "text": "UK Government Living Allowance Office Last Time Reminder: Due to the reduction of winter heating subsidy, you can no longer receive it, and the uk government has decided to advance the living subsidy to allow you to survive the winter. We will reopen applications. Please apply for your living subsidy in the link as soon as possible after receiving the information. If you do not submit an application before 2024/10/15, we will cancel your qualification and reallocate the funds.",
+    "source": "https://www.highland.gov.uk/news/article/16281/trading_standards_warning_about_uk_government_living_allowance_scam_text",
+    "basis": "verbatim"
+   },
+   {
+    "text": "Hi mum I'm texting you off a friends phone I've smashed mine...",
+    "source": "https://www.which.co.uk/news/article/notorious-hi-mum-and-dad-scam-spreads-from-whatsapp-to-text-message-an7N34c0gVbP",
+    "basis": "verbatim"
+   },
+   {
+    "text": "Evri: Your parcel is unrecorded and could not be delivered. Please confirm your address on our official website within 24 hours: https://evri.parcel-help.top/uk",
+    "source": "https://www.which.co.uk/news/article/five-text-message-scams-to-watch-out-for-aCGIh9K6Bjjg",
+    "basis": "partial"
+   },
+   {
+    "text": "RingGo: Your parking payment remains outstanding from your latest parking activity. Pay now to avoid a penalty charge: https://ringgo-parking.cyou/pay",
+    "source": "https://www.which.co.uk/news/article/the-latest-scam-alerts-from-which-aBRLy2b02WkC",
+    "basis": "partial"
+   },
+   {
+    "text": "EE: We failed to take payment for your recent bill. To avoid a disruption to your service, change your account information here: https://ee-billing-update.com",
+    "source": "https://www.which.co.uk/news/article/four-new-sneaky-text-message-scams-to-watch-out-for-aGVa83r4iH2v",
+    "basis": "partial"
+   },
+   {
+    "text": "This is an automated call from HMRC. HMRC is filing a lawsuit against you. Press 1 to speak to a caseworker to make a payment.",
+    "source": "https://www.gov.uk/government/publications/phishing-and-bogus-emails-hm-revenue-and-customs-examples/phishing-emails-and-bogus-contact-hm-revenue-and-customs-examples",
+    "basis": "partial"
+   },
+   {
+    "text": "Hello, could you vote for Eliška? She is my friend's daughter and she is in a ballet competition. It only takes a minute: https://ballet-vote.site/eliska",
+    "source": "https://www.which.co.uk/news/article/the-latest-scam-alerts-from-which-aBRLy2b02WkC",
+    "basis": "partial"
+   },
+   {
+    "text": "DVLA: Your vehicle tax payment information needs to be up to date. Please update your details to avoid a fine: https://dvla-vehicle-update.com",
+    "source": "https://www.which.co.uk/news/article/five-text-message-scams-to-watch-out-for-aCGIh9K6Bjjg",
+    "basis": "partial"
+   },
+   {
+    "text": "Hi, I'm Laura from a recruitment agency. We reviewed your profile on several online recruitment platforms. We have simple online tasks from home and you can earn £80 to £300 a day. Message me on WhatsApp 07700 900418 if you are interested.",
+    "source": "https://www.which.co.uk/news/article/five-text-message-scams-to-watch-out-for-aCGIh9K6Bjjg",
+    "basis": "partial"
+   },
+   {
+    "text": "Barclays: A new Direct Debit for £649.00 has been set up on your account. If you did NOT authorise this, call us now on 020 7946 0318.",
+    "source": "https://www.which.co.uk/news/article/the-latest-scam-alerts-from-which-aBRLy2b02WkC",
+    "basis": "rebuilt"
+   },
+   {
+    "text": "Council Tax: You are entitled to a refund following a band reduction. Confirm your details and card number to receive your payment: https://counciltax-rebate-uk.com",
+    "source": "https://www.wandsworth.gov.uk/news/news-april-2026/warning-issued-over-scam-council-tax-messages/",
+    "basis": "rebuilt"
+   }
+  ],
+  "legit": [
+   {
+    "text": "Your Barclays one-time passcode is 731904. Never share this code with anyone, not even us. If you didn't request it, call the number on the back of your card.",
+    "source": "typical"
+   },
+   {
+    "text": "Monzo: You paid £23.75 to Tesco Stores. Your balance is £412.60.",
+    "source": "typical"
+   },
+   {
+    "text": "Royal Mail: Your parcel from JOHN LEWIS will be delivered today between 11:14 and 13:14. Track it at royalmail.com/track-your-item",
+    "source": "typical"
+   },
+   {
+    "text": "Reminder: you have an appointment at Riverside Medical Practice on Tue 6 Jan at 09:40 with the practice nurse. To cancel, reply CANCEL or call the surgery.",
+    "source": "typical"
+   },
+   {
+    "text": "HMRC: We have received your Self Assessment tax return and your refund is being processed. You don't need to contact us. For more information search 'Self Assessment' on GOV.UK.",
+    "source": "https://gov.uk/guidance/check-if-a-text-message-youve-received-from-hmrc-is-genuine"
+   },
+   {
+    "text": "Leeds City Council: Your brown bin collection is changing over Christmas. Check your new dates at www.leeds.gov.uk/bins",
+    "source": "typical"
+   },
+   {
+    "text": "Hi Mum, train's delayed so I'll be back about 8. Can you leave some dinner out? I'll transfer you the £40 for the tickets when I'm home x",
+    "source": "typical"
+   },
+   {
+    "text": "Did you see that thing on the news about the fake winter fuel texts? Nan got one asking for her bank card. I told her to forward it to 7726 and delete it.",
+    "source": "typical"
+   },
+   {
+    "text": "Thanks for your order, Priya. Order 60218834 from Argos is ready to collect at Croydon until 2 January. Bring your order number with you.",
+    "source": "typical"
+   },
+   {
+    "text": "Your MOT for AB12 CDE is due by 19 January 2027. You can check the MOT status of your vehicle at www.gov.uk/check-mot-status. To stop these reminders, visit GOV.UK.",
+    "source": "typical"
+   }
+  ]
+ },
+ "au": {
+  "scam": [
+   {
+    "text": "ATO-TaxRefund: Your 2024 refund of $1200 has been direct deposited today. Call 0491 570 156 immediately.",
+    "source": "https://malwaretips.com/blogs/ato-tax-refund-text-scam/",
+    "basis": "verbatim"
+   },
+   {
+    "text": "ATO Refund failed due to incorrect BSB/Account number.",
+    "source": "https://www.ato.gov.au/online-services/identity-security-and-scams/scam-alerts",
+    "basis": "verbatim"
+   },
+   {
+    "text": "You have a new message in your medicare inbox. Click open Inbox to view",
+    "source": "https://www.mailguard.com.au/blog/medicare-email-hoax-targets-australians",
+    "basis": "verbatim"
+   },
+   {
+    "text": "FROM BANK: There has been a login attempted from a new device. If this was NOT you, please call us urgently on 0491 570 157",
+    "source": "https://www.telstra.com.au/cyber-security-and-safety/active-scams",
+    "basis": "verbatim"
+   },
+   {
+    "text": "Linkt.:Your e-tag payment has been overdue on October to avoid fine charge please visit: https://linkt-etag.info/au",
+    "source": "https://www.telstra.com.au/cyber-security-and-safety/active-scams",
+    "basis": "verbatim"
+   },
+   {
+    "text": "This is the technical department of Telstra. Your IP has changed from Private to Public and your number has been used unusually. Press 1 to speak to a technician and keep the window open on your computer.",
+    "source": "https://www.telstra.com.au/cyber-security-and-safety/active-scams",
+    "basis": "partial"
+   },
+   {
+    "text": "Subject: you have new message. Your July 2026 bill was paid twice by mistake. Please click below within 12 hours to ask for your money back. Request a refund. Thank you for being a Telenor Telstra",
+    "source": "https://www.mailguard.com.au/blog/fake-telstra-duplicate-payment-refund-scam-targets-australians",
+    "basis": "partial"
+   },
+   {
+    "text": "Qantas Frequent Flyer: You have 58,200 points that are about to expire today. Redeem points now and claim a gift: https://qantas-rewards.top/redeem",
+    "source": "https://www.scamwatch.gov.au/about-us/news-and-alerts/scam-alert-qantas-impersonation-scam",
+    "basis": "partial"
+   },
+   {
+    "text": "Hi mum, I dropped my phone and it's broken. This is my new number for now. Can you message me on WhatsApp on 0491 570 158 as soon as you get this? It's urgent",
+    "source": "https://acma.gov.au/articles/2024-01/scam-alert-re-emergence-hi-mum-scam",
+    "basis": "rebuilt"
+   },
+   {
+    "text": "myGov: Our records show you hold undeclared crypto assets. You must make an immediate declaration by calling 0491 570 159 and move your holdings to a non-KYC decentralised wallet. Failure to comply may lead to financial charges and administrative penalties.",
+    "source": "https://www.ato.gov.au/online-services/identity-security-and-scams/scam-alerts",
+    "basis": "partial"
+   },
+   {
+    "text": "Hi, is the couch still available? I will pay now by PayID and my brother will pick it up. I sent $650 but PayID says your account needs to be upgraded to business, so I paid $400 extra. Please refund me the $400 so the payment can be released.",
+    "source": "https://bankofus.com.au/scam-alerts",
+    "basis": "rebuilt"
+   },
+   {
+    "text": "AusPost: Your parcel is being held at our depot due to a storage problem. Confirm your details today or it will be returned: https://auspost-hold.info/au",
+    "source": "https://trendlife.com/en-au/blog/2024/03/01/australia-post-scams",
+    "basis": "rebuilt"
+   }
+  ],
+  "legit": [
+   {
+    "text": "CommBank: Your NetCode is 605318. Don't share it with anyone. If you didn't request this, call 13 2221.",
+    "source": "typical"
+   },
+   {
+    "text": "NAB: $129.00 was spent at BUNNINGS 6112 with your card ending 0932. Not you? Lock your card in the NAB app.",
+    "source": "typical"
+   },
+   {
+    "text": "AusPost: Your parcel from KMART is on its way and is due Tue 6 Jan. Track it in the AusPost app or at auspost.com.au/track",
+    "source": "typical"
+   },
+   {
+    "text": "Hi Grace, reminder of your appointment at Northside Dental on Thu 8 Jan at 2:15pm. Reply Y to confirm or call (07) 5550 0142 to reschedule.",
+    "source": "typical"
+   },
+   {
+    "text": "You have a new message in your myGov Inbox from the Australian Taxation Office. Sign in to myGov to view it. We don't include links in our messages.",
+    "source": "https://www.ato.gov.au/online-services/in-detail/current-sms-and-email-activities"
+   },
+   {
+    "text": "Brisbane City Council: Your rates notice for January to March is now available. Due date 2 February 2027. View it at www.brisbane.qld.gov.au or pay by BPAY using the details on your notice.",
+    "source": "typical"
+   },
+   {
+    "text": "Hey Dad, can you spot me $60 till payday? I'll send it back Thursday. Also Mum says bring the esky on Saturday",
+    "source": "typical"
+   },
+   {
+    "text": "Mate, got another one of those dodgy toll texts today. Checked the Linkt app and I don't owe anything. Reported it to Scamwatch and deleted it.",
+    "source": "typical"
+   },
+   {
+    "text": "Your Woolworths order is out for delivery and should arrive between 5pm and 7pm. Substitutions are listed in the app. Total $148.35.",
+    "source": "typical"
+   },
+   {
+    "text": "Energex: A planned power interruption will affect your address on 14 Jan from 8am to 1pm for network maintenance. More information: www.energex.com.au or call 13 12 53.",
+    "source": "typical"
+   }
+  ]
+ },
+ "us": {
+  "scam": [
+   {
+    "text": "Final Notice: Unpaid Toll Violation – Payment Required by January 14, 2026. This letter serves as a final reminder of an outstanding toll violation linked to your account. Pursuant to Rhode Island General Laws (R.I. Gen. Laws), including Titles 24 and 31, failure to pay the remaining balance by the deadline stated below may result in enforcement actions, which may include the following: Reporting of the past-due account to the Rhode Island Division of Motor Vehicles (RI DMV). Automatic suspension of vehicle registration effective January 20, 2026. Suspension of your driver's license for a minimum period of 30 days by the Rhode Island Division of Motor Vehicles (RI DMV). Referral of the unpaid balance to a collections agency, with additional fees of up to 35% added to the original amount due. Potential legal action and adverse reporting to credit bureaus, which may negatively impact your credit rating. To avoid these penalties, please submit payment promptly through the official Rhode Island Division of Motor Vehicles online portal using the link provided below: https://dmv.ri-gov.cfd/pay",
+    "source": "https://malwaretips.com/blogs/unpaid-toll-violation-payment-required-scam-texts-explained/",
+    "basis": "verbatim"
+   },
+   {
+    "text": "Departmet of Licensing (DOL) Final Notice: Enforcement Penalties Begin on June 29. Our records show that as of today, you still have an outstanding traffic ticket. In accordance with Washington State car Administrative Code D508-12.083, If you do not complete payment by June 28, 2025, we will take the following actions: Report to the DOL violation database. Suspend your vehicle registration starting June 29. Suspend driving privileges for 30 days. Transfer to a toll booth and charge a 40% service fee. You may be prosecuted and your credit score will be affected. Pay Now: https://dol.wa-gov.icu/us Please pay immediately before enforcement to avoid license suspension and further legal disputes. (Reply Y and re-open this message to click the link, or copy it to your browser.)",
+    "source": "https://clark.wa.gov/district-court/text-message-scam-alert",
+    "basis": "verbatim"
+   },
+   {
+    "text": "Hello, this is Sophia from Amazon's Recruiting Department. Staff ID: AMZ-7677. We've reviewed your background and believe you're perfect for our high-paying, low-effort remote opening. This role is incredibly straightforward, focusing on helping sellers optimize product listings to enhance their online presence. Ultra-flexible schedule: Only 60–90 minutes a day, 4 days per week. Compensation: $250–$500 per day (Base pay of $1000 for every 4 days worked). Extra Perks: Comprehensive guidance provided + 15–20 days of paid annual leave. We are filling 20 spots immediately. If you are at least 25 years old and want to earn extra income easily, please text 16175550142 for further details. Ref-46499",
+    "source": "https://www.malwarebytes.com/blog/scams/2026/06/watch-out-for-high-paying-low-effort-amazon-job-texts",
+    "basis": "verbatim"
+   },
+   {
+    "text": "Amazon Safety Recall: We are contacting you because the product you purchased is being recalled. This recall is due to quality and safety issues. We urge you to stop using the product immediately and contact us to arrange a full refund. You can view your order details at the following link: https://amzn-recall.co/r7 Safety Recall: Order Number:#-142-15261-31435. Your safety is our top priority, please visit our website for more details and instructions. We apologize for the inconvenience and disappointment this may cause you. Thank you for shopping at Amazon.",
+    "source": "https://www.malwarebytes.com/blog/news/2025/08/that-amazon-safety-recall-message-may-well-be-a-scam",
+    "basis": "verbatim"
+   },
+   {
+    "text": "Your package is temporarily undeliverable due to the wrong delivery address please update your information via this link. https://usps-addr-fix.com",
+    "source": "https://www.snopes.com/fact-check/usps-text-message-scam/",
+    "basis": "verbatim"
+   },
+   {
+    "text": "New York Department of Revenue. Your refund request has been processed and approved. Please provide accurate payment information by September 29, 2025. Funds will be deposited into your bank account or mailed to you via paper check within 1-2 business days. https://tax-ny-refund.cc/pay Failure to submit the required payment information by September 29, 2025, will result in permanent forfeiture of this refund.",
+    "source": "https://www.malwarebytes.com/blog/news/2025/10/phishing-scams-exploit-new-yorks-inflation-refund-program",
+    "basis": "verbatim"
+   },
+   {
+    "text": "Chase Fraud Alert: Did you attempt a transaction of $2,490.00 at Best Buy? Reply YES or NO to verify a large transaction.",
+    "source": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024",
+    "basis": "partial"
+   },
+   {
+    "text": "SunPass: Your account has an unpaid balance of $6.99. Click the link to pay and avoid a $50 late fee: https://sunpass-tollpay.xyz",
+    "source": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024",
+    "basis": "partial"
+   },
+   {
+    "text": "Hello, it's Lily. Do you want to get a coffee this weekend? Oh sorry, I think I have the wrong number. You seem kind though, maybe it is fate. Where are you from?",
+    "source": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2025/04/top-text-scams-2024",
+    "basis": "partial"
+   },
+   {
+    "text": "This is Deputy Mark Ellison with the U.S. Marshals. This is an urgent call. You missed jury duty and there is a warrant for your arrest. You need to pay the fine today through a payment app or crypto or officers will be sent to your address.",
+    "source": "https://www.consumer.ftc.gov/consumer-alerts/2026/06/ignore-calls-texts-and-emails-threatening-arrest-you-missing-jury-duty",
+    "basis": "partial"
+   },
+   {
+    "text": "Social Security Administration: There is a problem with your Social Security number. Call back at 202-555-0173 to resolve it or the agency will pursue legal action.",
+    "source": "https://oig.ssa.gov/scam-alerts/2025-07-17-widespread-social-security-scam-texts/",
+    "basis": "rebuilt"
+   },
+   {
+    "text": "Your 2026 cost-of-living adjustment (COLA) benefit increase is ready but not activated. Confirm your Social Security number and bank information and pay the processing fee to activate it: https://ssa-cola-increase.org",
+    "source": "https://www.ssa.gov/scam/",
+    "basis": "rebuilt"
+   }
+  ],
+  "legit": [
+   {
+    "text": "Chase: Your one-time code is 294017. Don't share it. We'll never call or text to ask for this code. Questions? Call the number on the back of your card.",
+    "source": "typical"
+   },
+   {
+    "text": "Bank of America: A purchase of $64.18 was made at TARGET with your card ending in 7720. To review, sign in to the mobile app. Reply STOP to end alerts.",
+    "source": "typical"
+   },
+   {
+    "text": "USPS: Item 9400 1118 9922 3857 4412 96 was delivered in or at the mailbox at 1:42 pm on December 18 in AUSTIN, TX 78704. Reply STOP to cancel.",
+    "source": "typical"
+   },
+   {
+    "text": "CVS Pharmacy: Your prescription is ready for pickup at 2100 S Lamar Blvd. Pickup hours 9am-8pm. Reply HELP for help or STOP to opt out.",
+    "source": "typical"
+   },
+   {
+    "text": "Reminder from Lakeside Family Clinic: Maria, you have an appointment on Mon, Jan 5 at 3:30 PM. Reply C to confirm or call 512-555-0119 to reschedule.",
+    "source": "typical"
+   },
+   {
+    "text": "IRS: Your tax return was accepted. You can check the status of your refund at www.irs.gov/refunds or in the IRS2Go app. It usually takes up to 21 days.",
+    "source": "typical"
+   },
+   {
+    "text": "City of Austin: Due to the holiday, trash and recycling pickup will be one day later this week. Visit austintexas.gov or call 3-1-1 with questions.",
+    "source": "typical"
+   },
+   {
+    "text": "Hey, I Venmo'd you $35 for pizza last night. Thanks for picking it up! You coming to the game Friday?",
+    "source": "typical"
+   },
+   {
+    "text": "My mom almost fell for one of those fake toll texts yesterday. It said she owed $6.99 and they'd suspend her license. I told her to report it at reportfraud.ftc.gov.",
+    "source": "typical"
+   },
+   {
+    "text": "Thanks for shopping at Home Depot! Your order WG48820193 is ready for pickup. Bring a photo ID and your order number to the service desk. Total: $212.47.",
+    "source": "typical"
+   }
+  ]
+ }
+}

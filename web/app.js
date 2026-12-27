@@ -5,7 +5,8 @@ import { createEngine } from './engine.js';
 import { analyzeLink } from './link.js';
 import { analyzeFile } from './file.js';
 import { findMarks } from './marks.js';
-import { UI, LINK_TEXT, FILE_TEXT } from './i18n.js';
+import { pageText, linkText, fileText } from './i18n.js';
+import { COUNTRIES, HOME, buildKnowledge, isCountry, pickCountry } from './country.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -22,6 +23,10 @@ const SOURCE_NAMES = {
   'theborneopost.com': 'Borneo Post', 'thesun.my': 'The Sun', 'securelist.com': 'Kaspersky Securelist',
   'police.gov.sg': 'Singapore Police Force', 'malaysia.gov.my': 'MyGOV Malaysia', 'h5-web.tngdigital.com.my': "Touch 'n Go eWallet",
   'soyacincau.com': 'SoyaCincau', 'nst.com.my': 'New Straits Times',
+  'mas.gov.sg': 'Monetary Authority of Singapore', 'scamshield.gov.sg': 'ScamShield (Singapore Government)',
+  'gov.uk': 'GOV.UK', 'ofcom.org.uk': 'Ofcom', 'which.co.uk': 'Which?', 'nationwide.co.uk': 'Nationwide', 'evri.com': 'Evri', 'royalmail.com': 'Royal Mail', 'tvlicensing.co.uk': 'TV Licensing',
+  'scamwatch.gov.au': 'Scamwatch (Australia)', 'accc.gov.au': 'ACCC (Australia)', 'acma.gov.au': 'ACMA (Australia)', 'servicesaustralia.gov.au': 'Services Australia', 'linkt.com.au': 'Linkt', 'auspost.com.au': 'Australia Post',
+  'ftc.gov': 'FTC (US)', 'consumer.ftc.gov': 'FTC (US)', 'irs.gov': 'IRS (US)', 'uspis.gov': 'US Postal Inspection Service',
 };
 
 const LANG_KEY = 'scamshield.lang';
@@ -33,7 +38,17 @@ function loadLang() {
   return (navigator.language || '').toLowerCase().startsWith('ms') ? 'ms' : 'en';
 }
 
+const COUNTRY_KEY = 'scamshield.country';
+function loadCountry() {
+  let saved = null;
+  let zone = null;
+  try { saved = localStorage.getItem(COUNTRY_KEY); } catch { /* storage blocked */ }
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { /* old browser */ }
+  return pickCountry({ saved, zone, languages: navigator.languages || [navigator.language || ''] });
+}
+
 let lang = loadLang();
+let country = loadCountry();
 let mode = 'message';
 let K = null;
 let engine = null;
@@ -59,8 +74,31 @@ const fmtSize = (n) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixe
 
 // ---------------------------------------------------------------- static parts
 
+// Page text for the chosen language and country.
+const words = () => pageText(lang, country, country === 'int' ? '' : COUNTRIES.find((c) => c.code === country).name[lang], K);
+
+function renderCountry() {
+  const t = words();
+  $('countryLabel').textContent = t.countryLabel;
+  $('country').replaceChildren(...COUNTRIES.map((c) => el('option', { value: c.code }, c.name[lang])));
+  $('country').value = country;
+  const note = K && K.notice && K.notice[lang];
+  $('countryNote').hidden = !note;
+  $('countryNote').textContent = note || '';
+  const help = (K && K.help) || (country === HOME ? { label: '997', href: 'tel:997' } : { href: null });
+  $('hotlineLink').hidden = !help.href;
+  if (help.href) {
+    $('hotlineLink').textContent = help.label;
+    $('hotlineLink').href = help.href;
+    $('hotlineLink').className = help.label.length > 6 ? 'long' : '';
+    if (help.href.startsWith('tel:')) $('hotlineLink').setAttribute('aria-label', `Call ${help.label}`);
+    else $('hotlineLink').removeAttribute('aria-label');
+  }
+}
+
 function renderStatic() {
-  const t = UI[lang];
+  const t = words();
+  renderCountry();
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach((n) => {
     const v = t[n.dataset.i18n];
@@ -80,7 +118,7 @@ function renderStatic() {
 }
 
 function renderExamples() {
-  const t = UI[lang];
+  const t = words();
   const box = $('exampleButtons');
   box.replaceChildren();
   if (mode === 'message' && K) {
@@ -90,7 +128,7 @@ function renderExamples() {
       box.append(b);
     }
   } else if (mode === 'link') {
-    for (const [url, label] of LINK_EXAMPLES) {
+    for (const [url, label] of country === HOME ? LINK_EXAMPLES : (K && K.linkExamples) || []) {
       const b = el('button', { type: 'button' }, label);
       b.addEventListener('click', () => { $('url').value = url; runCheck(); });
       box.append(b);
@@ -101,7 +139,7 @@ function renderExamples() {
 }
 
 function renderKnowledge() {
-  const t = UI[lang];
+  const t = words();
   const sources = new Set();
   for (const r of K.rules) for (const s of r.sources || []) sources.add(hostOf(s));
   for (const s of K.samples) for (const u of s.basedOn || []) sources.add(hostOf(u));
@@ -136,7 +174,7 @@ function setMode(next, focus = true) {
     $(`tab-${m}`).tabIndex = on ? 0 : -1;
     $(`panel-${m}`).hidden = !on;
   }
-  $('check').textContent = UI[lang].check[mode];
+  $('check').textContent = words().check[mode];
   $('hint').textContent = '';
   renderExamples();
   if (focus) ({ message: $('msg'), link: $('url'), file: $('drop') })[mode].focus?.();
@@ -159,7 +197,7 @@ function reasonItem(num, title, why, { critical, positive, sources } = {}) {
     el('strong', {}, title),
     why ? el('p', {}, why) : null);
   if (sources && sources.length) {
-    li.append(el('p', { class: 'src' }, `${UI[lang].learnMore}: `, el('a', { href: sources[0], target: '_blank', rel: 'noopener noreferrer' }, sourceName(sources[0]))));
+    li.append(el('p', { class: 'src' }, `${words().learnMore}: `, el('a', { href: sources[0], target: '_blank', rel: 'noopener noreferrer' }, sourceName(sources[0]))));
   }
   return li;
 }
@@ -177,7 +215,7 @@ function renderBubble(text, marks) {
 }
 
 function showResult({ level, score, title, help, note, marked, reasons, showTodo }) {
-  const t = UI[lang];
+  const t = words();
   $('result').className = `result level-${level}`;
   $('verdictTitle').textContent = title;
   $('verdictHelp').textContent = help;
@@ -200,7 +238,7 @@ function showResult({ level, score, title, help, note, marked, reasons, showTodo
 }
 
 function renderMessage(text, r) {
-  const t = UI[lang];
+  const t = words();
   const items = [];
   if (r.combos.length) items.push(el('li', { class: 'combo' }, el('p', {}, r.combos[0].text[lang])));
   r.findings.forEach((f, i) => items.push(reasonItem(i + 1, f.rule.text[lang][0], f.rule.text[lang][1], { critical: f.critical, sources: f.rule.sources })));
@@ -214,9 +252,9 @@ function renderMessage(text, r) {
 }
 
 function renderLink(input, r) {
-  const t = UI[lang];
+  const t = words();
   const items = r.findings.map((f, i) => {
-    const [title, why] = LINK_TEXT[f.id][lang];
+    const [title, why] = linkText(f.id, lang, country);
     return reasonItem(i + 1, f.matched.length ? `${title}: ${f.matched[0]}` : title, why, { critical: f.critical });
   });
   if (r.facts.official && !r.findings.some((f) => f.critical)) {
@@ -235,9 +273,9 @@ function renderLink(input, r) {
 }
 
 function renderFile(r) {
-  const t = UI[lang];
+  const t = words();
   const items = r.findings.map((f, i) => {
-    const [title, why] = FILE_TEXT[f.id][lang];
+    const [title, why] = fileText(f.id, lang, country);
     return reasonItem(i + 1, f.detail ? `${title} (${f.detail})` : title, why, { critical: f.critical });
   });
   showResult({
@@ -262,7 +300,7 @@ function reveal() {
 }
 
 async function runCheck() {
-  const t = UI[lang];
+  const t = words();
   $('hint').textContent = '';
   if (!engine && mode !== 'file') {
     $('hint').textContent = loadFailed ? t.loadFailed : t.loading;
@@ -294,16 +332,16 @@ async function runCheck() {
 }
 
 function shareText() {
-  const t = UI[lang];
+  const t = words();
   const r = last.r;
   const titles = { message: t.level, link: t.linkLevel, file: t.fileLevel }[last.mode];
   const lines = [t.shareIntro];
   if (last.mode !== 'message') lines.push(last.input);
   lines.push(`⚠️ ${titles[r.level]} (${r.score}/100)`);
   const names = r.findings.slice(0, 4).map((f) =>
-    last.mode === 'message' ? f.rule.text[lang][0] : (last.mode === 'link' ? LINK_TEXT : FILE_TEXT)[f.id][lang][0]);
+    last.mode === 'message' ? f.rule.text[lang][0] : (last.mode === 'link' ? linkText : fileText)(f.id, lang, country)[0]);
   for (const n of names) lines.push(`• ${n}`);
-  lines.push('', t.steps[0], `NSRC: 997`, '', location.href.split('#')[0]);
+  lines.push('', t.steps[0], country === HOME ? 'NSRC: 997' : (K && K.help ? K.help.share : ''), '', location.href.split('#')[0]);
   return lines.join('\n');
 }
 
@@ -321,7 +359,7 @@ function reportDraft() {
   if (!last) return '';
   if (last.mode === 'file') {
     const ids = last.r.findings.map((f) => f.id).join(', ') || '-';
-    return `${last.input} ${UI[lang].fbFileNote}\nreal type: ${last.r.realName}\nfound: ${ids}`;
+    return `${last.input} ${words().fbFileNote}\nreal type: ${last.r.realName}\nfound: ${ids}`;
   }
   return last.input;
 }
@@ -334,6 +372,7 @@ document.querySelectorAll('[data-verdict]').forEach((btn) => {
     f.elements.mode.value = last ? last.mode : '';
     f.elements.our_result.value = last ? `${last.r.level} ${last.r.score} ${last.r.findings.map((x) => x.id).join(',')}` : '';
     f.elements.language.value = lang;
+    f.elements.country.value = country;
     $('reportText').value = reportDraft();
     $('reportStatus').textContent = '';
     f.hidden = false;
@@ -354,10 +393,10 @@ $('reportForm').addEventListener('submit', async (e) => {
     if (!res.ok) throw new Error(res.status);
     f.hidden = true;
     f.reset();
-    $('reportStatus').textContent = UI[lang].fbThanks;
+    $('reportStatus').textContent = words().fbThanks;
     $('reportStatus').className = 'report-status ok';
   } catch {
-    $('reportStatus').textContent = UI[lang].fbFailed;
+    $('reportStatus').textContent = words().fbFailed;
     $('reportStatus').className = 'report-status err';
   } finally {
     btn.disabled = false;
@@ -396,18 +435,39 @@ $('copy').addEventListener('click', async () => {
   if (!last) return;
   try {
     await navigator.clipboard.writeText(shareText());
-    $('copy').textContent = UI[lang].copied;
+    $('copy').textContent = words().copied;
   } catch { /* clipboard blocked */ }
-  setTimeout(() => { $('copy').textContent = UI[lang].copy; }, 2500);
+  setTimeout(() => { $('copy').textContent = words().copy; }, 2500);
 });
+
+const getJson = (url) => fetch(url, { cache: 'no-cache' }).then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); });
+
+// Malaysia: its own file. Other countries: the shared world file plus one small country file.
+function fetchKnowledge(code) {
+  if (code === HOME) return getJson('data/knowledge.json');
+  return Promise.all([getJson('data/world.json'), getJson(`data/countries/${code}.json`)]).then(([world, pack]) => buildKnowledge(world, pack));
+}
 
 function loadKnowledge() {
   loadFailed = false;
-  return fetch('data/knowledge.json', { cache: 'no-cache' })
-    .then((res) => { if (!res.ok) throw new Error(res.status); return res.json(); })
-    .then((data) => { K = data; engine = createEngine(K); renderStatic(); $('hint').textContent = ''; })
-    .catch(() => { loadFailed = true; $('hint').textContent = UI[lang].loadFailed; });
+  const wanted = country;
+  return fetchKnowledge(wanted)
+    .then((data) => {
+      if (wanted !== country) return; // the visitor picked another country while this was loading
+      K = data; engine = createEngine(K); renderStatic(); $('hint').textContent = '';
+    })
+    .catch(() => { if (wanted === country) { loadFailed = true; $('hint').textContent = words().loadFailed; } });
 }
+
+$('country').addEventListener('change', async (e) => {
+  if (!isCountry(e.target.value)) return;
+  country = e.target.value;
+  try { localStorage.setItem(COUNTRY_KEY, country); } catch { /* ignore */ }
+  K = null; engine = null; last = null;
+  $('result').hidden = true;
+  renderStatic();
+  await loadKnowledge();
+});
 
 renderStatic();
 loadKnowledge();
