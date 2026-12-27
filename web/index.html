@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+<!-- Sus or Safe (formerly Scam Shield). Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
      Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice. -->
 <html lang="en">
 <head>
@@ -7,15 +7,15 @@
   <meta name="author" content="Dinesh Kumar (Nash)">
   <meta name="build" content="ss1-dk-406d47191e">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scam Shield: check a message, link or file before you trust it</title>
-  <meta name="description" content="Free and private scam checker for Malaysia. Check WhatsApp/SMS messages, links and files for scam signs. BM and English. Updated daily from police, government and news reports.">
+  <title>Sus or Safe scam checker: check a message, link or file before you trust it</title>
+  <meta name="description" content="Free and private scam checker for Malaysia, Singapore, the UK, Australia, the US and more. Check messages, links and files for scam signs. English and BM. Based on police, government and news warnings.">
   <meta name="theme-color" content="#eef2f6">
-  <meta property="og:title" content="Scam Shield: is this a scam?">
+  <meta property="og:title" content="Sus or Safe: is this a scam?">
   <meta property="og:description" content="Check a suspicious message, link or file. Free, private, BM + English.">
-  <meta property="og:image" content="https://scamshield-my.netlify.app/og.png">
+  <meta property="og:image" content="https://susorsafe.netlify.app/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://scamshield-my.netlify.app/">
+  <meta property="og:url" content="https://susorsafe.netlify.app/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%23102542'/><rect x='9' y='14' width='14' height='5' fill='%23ffd84d'/></svg>">
   <link rel="preload" href="fonts/ahn-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
     <div class="wrap bar-inner">
       <a class="brand" href="./">
         <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z"/><rect x="9" y="14" width="14" height="5"/></svg>
-        <span>Scam Shield</span>
+        <span class="brand-text"><span>Sus or Safe</span><small data-i18n="tagline">Free scam checker</small></span>
       </a>
       <nav class="nav" aria-label="Main">
         <a href="#start" data-i18n="navCheck"></a>
@@ -50,6 +50,10 @@
         </div>
 
         <div class="checker">
+          <div class="country-row">
+            <label for="country" id="countryLabel">Checking for</label>
+            <select id="country"></select>
+          </div>
           <div class="tabs" role="tablist" aria-label="What do you want to check?">
             <button role="tab" id="tab-message" aria-controls="panel-message" aria-selected="true" data-mode="message"></button>
             <button role="tab" id="tab-link" aria-controls="panel-link" aria-selected="false" data-mode="link" tabindex="-1"></button>
@@ -101,7 +105,7 @@
           <p class="score-note"><span data-i18n="score"></span>: <span id="scoreNum"></span>/100</p>
           <div id="hotlineBox" class="hotline">
             <p data-i18n="hotline"></p>
-            <a href="tel:997" aria-label="Call 997">997</a>
+            <a id="hotlineLink" href="tel:997" aria-label="Call 997">997</a>
           </div>
         </div>
 
@@ -135,6 +139,7 @@
               <input type="hidden" name="mode">
               <input type="hidden" name="our_result">
               <input type="hidden" name="language">
+              <input type="hidden" name="country">
               <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
               <label for="reportText" class="h3" data-i18n="fbTextLabel"></label>
               <p class="panel-note" data-i18n="fbPrivacy"></p>

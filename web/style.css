@@ -1,7 +1,7 @@
-/* Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+/* Sus or Safe (formerly Scam Shield). Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
    Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice. */
 
-/* Scam Shield
+/* Sus or Safe
    Type: Atkinson Hyperlegible Next (Braille Institute), made for low-vision readers.
    Palette: cool fog + deep navy ink, with one accent: a yellow highlighter.
    The signature: your own message comes back marked up, like someone went over it with a highlighter. */
@@ -57,6 +57,8 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .bar { border-bottom: 1px solid var(--rule); background: var(--fog); }
 .bar-inner { display: flex; align-items: center; gap: 1.5rem; height: 4rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 800; text-decoration: none; letter-spacing: -0.01em; font-size: var(--s-1); }
+.brand-text { display: grid; line-height: 1.1; }
+.brand-text small { font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; color: var(--quiet); }
 .logo { width: 1.75rem; height: 1.75rem; }
 .logo path { fill: var(--ink); }
 .logo rect { fill: var(--marker); }
@@ -89,6 +91,9 @@ h1 {
 @media (max-width: 59.99rem) { .trust { grid-template-columns: 1fr; } .hero-copy .trust { display: none; } }
 
 /* ---------- Checker card ---------- */
+.country-row { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.5rem 0.6rem; font-size: var(--s--1); }
+.country-row label { color: var(--quiet); font-weight: 700; }
+.country-row select { flex: 0 1 auto; min-width: 0; font: inherit; font-weight: 700; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0.4rem 0.5rem; min-height: 2.5rem; }
 .checker { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 0.5rem; }
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; background: var(--fog); border-radius: 7px; padding: 0.25rem; }
 .tabs button {
@@ -167,6 +172,8 @@ textarea::placeholder, input::placeholder { color: var(--quiet); }
 .hotline { margin-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--ink); color: #fff; border-radius: 8px; padding: 1rem 1.1rem; }
 .hotline p { margin: 0; font-size: var(--s--1); line-height: 1.4; }
 .hotline a { font-size: var(--s-3); font-weight: 800; text-decoration: none; color: var(--marker); letter-spacing: 0.02em; line-height: 1; }
+.hotline a.long { font-size: var(--s-0); letter-spacing: 0; line-height: 1.2; text-align: right; overflow-wrap: anywhere; }
+.hotline a[hidden] { display: none; }
 
 .h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 0.75rem; font-weight: 800; }
 .h3 { font-size: var(--s-1); font-weight: 800; margin: 0 0 0.75rem; letter-spacing: -0.01em; }

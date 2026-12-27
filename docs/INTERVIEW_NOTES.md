@@ -1,10 +1,10 @@
-# Interview notes: Scam Shield (week 1)
+# Interview notes: Sus or Safe (called Scam Shield until December 2026)
 
 Read this before an interview. It covers what you need to explain the project in 2 minutes and answer follow-up questions.
 
 ## 30-second pitch
 
-> "Scams are a huge problem in Malaysia, and older people are hit the hardest. I built Scam Shield, a website where you paste a suspicious WhatsApp or SMS message and it tells you, in BM or English, if it looks like a scam and *why*. It runs fully in the browser, so the message never leaves the phone. I tested it with my own family and improved it based on what they said."
+> "Scams are a huge problem in Malaysia, and older people are hit the hardest. I built Sus or Safe, a website where you paste a suspicious WhatsApp or SMS message and it tells you, in BM or English, if it looks like a scam and *why*. It runs fully in the browser, so the message never leaves the phone. I tested it with my own family and improved it based on what they said."
 
 (Only say the last sentence once you've actually done it. See "Your homework" below.)
 

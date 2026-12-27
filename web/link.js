@@ -1,4 +1,4 @@
-// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Sus or Safe (formerly Scam Shield). Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
 // Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice.
 
 // Link (URL) analysis. Runs offline: it only looks at the address itself and never opens the link.
@@ -10,6 +10,17 @@ export const LINK_MEDIUM_AT = 25;
 export const LINK_HIGH_AT = 50;
 
 const URL_RE = /\b((?:https?:\/\/|www\.)[^\s<>"']+|(?:[a-z0-9-]+\.)+(?:com|my|net|org|info|xyz|top|click|icu|vip|cyou|buzz|rest|monster|sbs|cfd|live|online|site|ly|gd|cc|id|at|asia|fr|su|link|app|shop|io|co|lol|mom|bond|win|de)(?:\.[a-z]{2})?(?:\/[^\s<>"']*)?)/gi;
+
+// Country packs list more website endings (.uk, .sg, .gov ...). The list is fixed data, never user input.
+const tldCache = new Map();
+function urlPattern(tlds) {
+  if (!tlds) return URL_RE;
+  const key = tlds.join('|');
+  if (!tldCache.has(key)) {
+    tldCache.set(key, new RegExp(`\\b((?:https?:\\/\\/|www\\.)[^\\s<>"']+|(?:[a-z0-9-]+\\.)+(?:${key})(?![a-z0-9-])(?:\\/[^\\s<>"']*)?)`, 'gi'));
+  }
+  return tldCache.get(key);
+}
 
 export function parseLink(raw) {
   let s = String(raw ?? '').trim().replace(/[.,!?)\]]+$/, '');
@@ -31,9 +42,9 @@ export function parseLink(raw) {
   }
 }
 
-export function extractLinks(text) {
+export function extractLinks(text, tlds) {
   const out = [];
-  for (const m of String(text ?? '').matchAll(URL_RE)) {
+  for (const m of String(text ?? '').matchAll(urlPattern(tlds))) {
     const l = parseLink(m[0]);
     if (l) out.push(l);
   }
@@ -61,6 +72,9 @@ function distance(a, b) {
 
 const PATH_BAIT = /(login|log-in|signin|verify|verification|update|claim|redeem|bayar|payment|semak|tuntut|secure|account|akaun|pengesahan|kemaskini|reward|bantuan|refund)/;
 
+// Words that make an ambiguous brand name suspicious: "chase-login.com" yes, "chase-the-sun.com" no.
+const BAIT_PART = /^(log-?in|signin|secure|security|verify|verification|support|help|helpdesk|account|accounts|alert|alerts|bank|banking|online|update|refund|refunds|rebate|claim|pay|payment|payments|bill|billing|delivery|parcel|package|tracking|track|redelivery|toll|tolls|fine|fines|notice|rewards?|points|service|services|gov|auth|confirm|customer|team)$/;
+
 // Facts about one parsed link. K = knowledge.json
 export function linkFacts(link, K) {
   const { official, brandTokens, typoTargets, shorteners, riskyTlds } = K.domains;
@@ -78,15 +92,17 @@ export function linkFacts(link, K) {
   const brandHit = isOfficial ? null : brandTokens.find((raw) => {
     const b = raw.replace(/-$/, '');
     return parts.some((t) => t === b || (b.length >= 5 && (t.startsWith(b) || t.endsWith(b))));
-  }) || null;
+  }) || (K.domains.cautiousTokens || []).find((b) =>
+    parts.includes(b) && (/\.com-/.test(host) || parts.slice(0, -1).some((t) => t !== b && BAIT_PART.test(t)))) || null;
   let typoOf = null;
   if (!isOfficial && !brandHit) {
     for (const t of tokens) {
-      const near = typoTargets.find((target) => target.length >= 5 && t !== target && distance(t, target) <= 2);
+      const near = typoTargets.find((target) => target.length >= 5 && t !== target && distance(t, target) <= (K.domains.strictTypos && target.length < 9 ? 1 : 2));
       if (near) { typoOf = near; break; }
     }
   }
-  const govClaim = !endsWithDomain(host, 'gov.my') && /(^|[.-])(gov|kerajaan|govt|kementerian)([.-]|$)|gov-my|govmy/.test(host);
+  const govClaim = !(K.domains.govSuffixes || ['gov.my']).some((d) => endsWithDomain(host, d))
+    && /(^|[.-])(gov|kerajaan|govt|kementerian)([.-]|$)|gov-my|govmy/.test(host);
 
   return {
     official: isOfficial,

@@ -1,0 +1,68 @@
+{
+ "code": "int",
+ "updated": "2026-12-27",
+ "phone": {
+  "code": "0",
+  "length": 99,
+  "pattern": "(?:\\+|\\b00)\\d[\\d -]{7,14}\\d\\b|\\b0\\d(?:[- ]?\\d){7,10}\\b"
+ },
+ "words": {},
+ "domains": {},
+ "help": {
+  "label": null,
+  "href": null,
+  "share": "Call your bank on the number on your card",
+  "hotline": {
+   "en": "Already sent money or shared a code? Call your bank now, using the number on the back of your card. Then report it to your local police.",
+   "ms": "Sudah hantar wang atau beri kod? Telefon bank anda sekarang guna nombor di belakang kad anda. Kemudian lapor kepada polis tempatan."
+  },
+  "step": {
+   "en": "Report it to the police or consumer agency in your country.",
+   "ms": "Laporkan kepada polis atau agensi pengguna di negara anda."
+  },
+  "source": "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed"
+ },
+ "linkExamples": [
+  [
+   "paypal-secure-login.com",
+   "PayPal"
+  ],
+  [
+   "whtasapp-a.com",
+   "WhatsApp?"
+  ],
+  [
+   "https://bit.ly/3xYz",
+   "bit.ly"
+  ],
+  [
+   "https://www.paypal.com",
+   "PayPal (real)"
+  ]
+ ],
+ "samples": [
+  {
+   "id": "int_netflix",
+   "expect": "high",
+   "label": {
+    "en": "Netflix payment",
+    "ms": "Bayaran Netflix"
+   },
+   "text": "Netflix: Your payment was declined and your membership is on hold. Update your payment details here: https://netflix-billing-help.com",
+   "basedOn": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ]
+  }
+ ],
+ "safeExamples": [],
+ "updates": [
+  {
+   "date": "2026-12-27",
+   "en": "World list added: scam tricks that work the same way in every country, checked against English messages.",
+   "ms": "Senarai dunia ditambah: helah penipuan yang sama di setiap negara, disemak dengan mesej bahasa Inggeris.",
+   "sources": [
+    "https://www.scamwatch.gov.au/types-of-scams/text-or-sms-scams"
+   ]
+  }
+ ]
+}

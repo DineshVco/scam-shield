@@ -1,7 +1,7 @@
-// Scam Shield. Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
+// Sus or Safe (formerly Scam Shield). Copyright (c) 2026 Dinesh Kumar (Nash), https://github.com/DineshVco/scam-shield
 // Released under the PolyForm Noncommercial License 1.0.0 (see LICENSE). No commercial use. If you copy or reuse this code, keep this notice.
 
-// Scam Shield message engine.
+// Sus or Safe message engine.
 // Runs fully offline (in the browser or in Node). No network calls, nothing stored.
 //
 // The scam knowledge (word patterns, rules, official websites, examples) lives in
@@ -56,10 +56,21 @@ function hits(re, text) {
 const PHONE_RE = /(?:\+?6?0\d{1,2}|\b03|\b1[38]00)[- ]?\d{2,4}[- ]?\d{3,4}\b/g;
 const digits = (s) => s.replace(/\D/g, '').replace(/^6(?=0)/, '');
 
-function linkConditions(links, phones, K) {
-  const official = new Set((K.domains.officialPhones || []).map(digits));
+// Phone numbers look different in every country. A country pack can bring its own pattern and
+// country code (see country.js). Without them, the Malaysian format above is used.
+function phoneTools(K) {
+  if (!K.phone) return { re: PHONE_RE, digits };
+  const cc = new RegExp(`^(?:\\+|00)${K.phone.code}|^${K.phone.code}(?=\\d{${K.phone.length}}$)`);
   return {
-    unofficial_phone: phones.filter((p) => !official.has(digits(p))),
+    re: new RegExp(K.phone.pattern, 'g'),
+    digits: (s) => s.replace(/[^\d+]/g, '').replace(cc, '').replace(/^0/, ''),
+  };
+}
+
+function linkConditions(links, phones, K, digitsOf) {
+  const official = new Set((K.domains.officialPhones || []).map(digitsOf));
+  return {
+    unofficial_phone: phones.filter((p) => !official.has(digitsOf(p))),
     fake_brand: links.filter((l) => l.facts.brandHit || l.facts.typoOf || l.facts.govClaim).map((l) => l.host),
     shortener: links.filter((l) => l.facts.shortener).map((l) => l.host),
     odd: links.filter((l) => l.facts.ip || l.facts.punycode || l.facts.riskyTld || l.facts.userinfo).map((l) => l.host),
@@ -70,6 +81,7 @@ function linkConditions(links, phones, K) {
 export function createEngine(K) {
   const P = {};
   for (const [name, src] of Object.entries(K.patterns)) P[name] = new RegExp(src, 'u');
+  const phone = phoneTools(K);
 
   function ruleMatch(rule, t, conds) {
     const w = rule.when || {};
@@ -94,9 +106,9 @@ export function createEngine(K) {
   function analyze(message) {
     const t0 = normalize(message);
     const t = deobfuscate(t0);
-    const links = extractLinks(t0).map((l) => ({ ...l, facts: linkFacts(l, K) }));
-    const phones = t0.match(PHONE_RE) || [];
-    const conds = linkConditions(links, phones, K);
+    const links = extractLinks(t0, K.domains.linkTlds).map((l) => ({ ...l, facts: linkFacts(l, K) }));
+    const phones = t0.match(phone.re) || [];
+    const conds = linkConditions(links, phones, K, phone.digits);
 
     const findings = [];
     for (const rule of K.rules) {
