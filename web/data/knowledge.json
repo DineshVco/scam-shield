@@ -1,11 +1,11 @@
 {
  "version": 2,
- "updated": "2026-12-27",
+ "updated": "2026-12-30",
  "patterns": {
   "secretCode": "\\b(otp|tac|pin (number|nombor|kad|card|bank)|nombor pin|kod pin|kata laluan (bank|akaun|perbankan|maybank2u|m2u|ewallet)|(banking|bank|account|akaun|login|maybank2u|m2u|ewallet|online banking) (password|kata laluan)|your password|kata laluan anda|kod pengesahan|kod keselamatan|verification code|security code|(kod|code) 6 digit|6[- ]digit (code|kod)|kod 6-digit|(code|kod) (we|kami|yang) (just )?(sent|hantar|dihantar))\\b",
   "askVerb": "\\b(beri|berikan|bagi|hantar|hantarkan|send|share|kongsi|kongsikan|forward|reply|balas|sebut|sebutkan|tell me|provide|key in|masukkan|isi|type|bacakan|read out)\\b",
   "dontShare": "\\b(jangan|tidak boleh|do not|don't|never|jgn)\\s+(\\w+\\s+){0,2}(kongsi|kongsikan|beri|berikan|dedahkan|share|disclose|reveal|bagi|beritahu|give)\\b",
-  "authority": "\\b(polis|police|pdrm|mcmc|skmm|kementerian komunikasi|ministry of communications|bukit aman|balai polis|inspektor|inspector|sarjan|lhdn|lembaga hasil|bank negara|bnm|sprm|macc|mahkamah|court|kastam|customs|imigresen|immigration|jpj|kkm|pegawai penyiasat|investigating officer|pejabat peguam|majistret|magistrate)\\b",
+  "authority": "\\b(polis|police|pdrm|mcmc|skmm|kementerian komunikasi|ministry of communications|bukit aman|balai polis|inspektor|inspector|sarjan|lhdn|lembaga hasil|bank negara|bnm|sprm|macc|mahkamah|court|kastam|customs|imigresen|immigration|jpj|kkm|pegawai penyiasat|investigating officer|pejabat peguam|majistret|magistrate|jabatan audit negara|audit negara|national audit department)\\b",
   "threat": "\\b(waran tangkap|arrest warrant|warrant|ditangkap|ditahan|akan ditahan|tindakan undang[- ]undang|legal action|kes saman|waran|pengubahan wang haram|money laundering|akaun (anda )?(akan )?(dibekukan|disekat|digantung|ditutup)|account (will be |has been |is )?(frozen|blocked|suspended|closed|deactivated)|dibekukan|disekat|blacklist|senarai hitam|kes jenayah|tindakan mahkamah|court action|dibawa ke mahkamah|deleted|dipadam|will be terminated|akan dipotong|bekalan (akan )?dipotong|ditamatkan|locked|dikunci|deactivated|digantung|criminal case|linked to a( \\w+){0,2} case|dikaitkan dengan( \\w+){0,2} kes|talian (telefon )?(anda )?(akan )?(dipotong|diputuskan|ditamatkan)|line will be (cut|disconnected|terminated)|terlibat dalam kes)\\b",
   "urgency": "\\b(segera|dengan segera|secepat mungkin|urgent|urgently|immediately|right now|sekarang juga|dalam (masa )?\\d+ (jam|minit|hari)|within \\d+ (hours?|minutes?|days?)|hari ini sahaja|today only|peluang terakhir|last chance|final notice|notis terakhir|amaran terakhir|before it expires|sebelum tamat|expires? (today|tonight|soon))\\b",
   "moneyVerb": "\\b(transfer|pindahkan|pindah wang|bayar|bayaran|pay|payment|deposit|masukkan (wang|duit)|bank in|bank-in|yuran|fee|caj|charges?|topup|top up|tambah nilai)\\b",
@@ -53,7 +53,7 @@
   "feeWord": "\\b(clearance|customs|kastam|insurance|insurans|fee|fees|caj|duti|duty|cukai|tax|yuran|bayaran pendahuluan|processing)\\b",
   "topupWord": "\\b(top ?up|tambah nilai|deposit|isi semula|recharge|bayar (dulu|dahulu))\\b",
   "taskWord": "\\b(tasks?|tugasan|vip|misi|missions?|unlock|komisen|commission|level \\d|order (task|tugasan)|rate|rating|review)\\b",
-  "dailyReturn": "\\b\\d{1,4} ?% (setiap hari|sehari|per day|daily|a day|setiap minggu|seminggu|per week|weekly|dalam \\d+ (hari|days?)|in \\d+ days?)\\b|\\b\\d{2,4} ?% (return|pulangan|untung|profit)[^.]{0,20}\\b(\\d+ (hari|days?)|seminggu|a week)\\b",
+  "dailyReturn": "\\b\\d{1,4} ?% (setiap hari|sehari|per day|daily|a day|setiap minggu|seminggu|per week|weekly|dalam \\d+ (hari|days?)|in \\d+ days?)\\b|\\b\\d{2,4} ?% (return|pulangan|untung|profit)[^.]{0,20}\\b(\\d+ (hari|days?)|seminggu|a week)\\b|\\b(pulangan|returns?|untung|profit|keuntungan|dividen|dividend)\\b[^.]{0,30}\\b\\d{2,3} ?% (sebulan|setiap bulan|per month|monthly|a month)\\b",
   "loanBait": "\\b(pinjaman (peribadi|segera|mudah|tanpa)|personal loan|loan approved|lulus dalam \\d+|tanpa dokumen|no documents?|tanpa ctos|without ctos)\\b",
   "moneyAsk": "\\b(transfer|pindahkan|bayar|tolong bayar|pinjam|loan me|lend me|send me|hantar duit|bank in|top ?up|belanja dulu)\\b",
   "accountWord": "\\b(akaun|account|lesen|license|kad|card|storage|bil|bill|service|perkhidmatan|bekalan|whatsapp|icloud|instagram|facebook)\\b",
@@ -64,6 +64,8 @@
   "sendBack": "\\b((can|could) you( please)?|please|pls|boleh (tak )?(tolong )?|tolong|sila|mohon) (transfer|send|return|pulangkan|hantar|bank in|refund)\\b[^.?!]{0,30}\\b(back|balik|semula|pulangkan)?|\\bboleh tolong pulangkan\\b|\\btolong pulangkan\\b",
   "clickAction": "\\b(login|log in|log masuk|sign in|verify|sahkan|update|kemas ?kini|claim|tuntut|redeem|tebus|semak|check (your|now)|klik|click|tap|bayar|pay|activate|aktifkan|reactivate|confirm|daftar|register|isi|unlock|mohon|apply|jelaskan|dijelaskan|settle|enter|masukkan|complete|lengkapkan|survey|kaji selidik)\\b",
   "cashOut": "\\b(withdraw(al|als)?|in cash|cash withdrawals?|secara tunai|wang tunai|keluarkan( semua)? (wang|simpanan|duit))\\b",
+  "atmCardAsk": "\\b(serah|serahkan|beri|berikan|bagi|hantar|hantarkan|confirm|sahkan|provide|give|hand over|send|share|kongsi|kongsikan|key in|masukkan|sebut|sebutkan|tell me)\\b[^.?!]{0,40}\\b(kad atm|atm card|kad debit|debit card|pin atm|atm pin|pin kad|card pin|(and|dan|&|atau|or) pin|pin (anda|your|number|nombor))\\b",
+  "noAtmAdvice": "\\b(tidak pernah|never|jangan|jgn|do not|don't|tidak akan|will not|won't)\\s+(\\w+\\s+){0,3}(minta|meminta|ask|asks|serah|serahkan|beri|berikan|bagi|share|give|kongsi|kongsikan|hand)\\b",
   "handOver": "\\b(hand (it |them |the cash |the money )?(over )?to|hand (it |them )?over|serahkan|serah kepada|pass (it )?to our|our (officer|agent|staff) will (collect|meet|come)|pegawai kami akan (ambil|datang|jumpa))\\b",
   "probeWord": "\\b(for (the purpose of )?(investigation|verification)|verification of (your )?(funds|money|savings|financial sources?)|verify (your )?(funds|savings)|untuk (tujuan )?(siasatan|pengesahan)|pengesahan sumber (kewangan|wang|dana))\\b",
   "noCashAdvice": "\\b(jangan|jgn|do not|don't|never|tidak pernah|tidak akan|will never|tidak)\\s+(\\w+\\s+){0,3}(keluarkan|withdraw|serahkan|serah|hand|beri|give)\\b",
@@ -818,16 +820,17 @@
    },
    "text": {
     "en": [
-     "Promises a % return every day or week",
-     "No legal investment pays a fixed percentage every day or week. This is the sign of a fake investment scheme."
+     "Promises a % return every day, week or month",
+     "No legal investment pays a fixed percentage every day, week or month. This is the sign of a fake investment scheme, even when it uses a real fund name like ASNB."
     ],
     "ms": [
-     "Janji pulangan % setiap hari atau minggu",
-     "Tiada pelaburan sah yang bayar peratus tetap setiap hari atau minggu. Ini tanda skim pelaburan palsu."
+     "Janji pulangan % setiap hari, minggu atau bulan",
+     "Tiada pelaburan sah yang bayar peratus tetap setiap hari, minggu atau bulan. Ini tanda skim pelaburan palsu, walaupun ia guna nama dana sebenar seperti ASNB."
     ]
    },
    "sources": [
-    "https://www.thevibes.com/articles/news/125452/woman-loses-rm119599-in-fake-investment-scam-promising-rm15k-returns-within-two-hours"
+    "https://www.thevibes.com/articles/news/125452/woman-loses-rm119599-in-fake-investment-scam-promising-rm15k-returns-within-two-hours",
+    "https://www.tvsarawak.my/2026/12/29/pesara-rugi-rm137000-diperdaya-pelaburan-tidak-wujud/"
    ],
    "added": "2026-12-18"
   },
@@ -960,6 +963,34 @@
     "https://gsmglobalnews.com/article/d20261219-sub13711-johorscam1.html"
    ],
    "added": "2026-12-20"
+  },
+  {
+   "id": "official_atm_card",
+   "weight": 45,
+   "when": {
+    "all": [
+     "authority",
+     "atmCardAsk"
+    ],
+    "none": [
+     "noAtmAdvice"
+    ]
+   },
+   "text": {
+    "en": [
+     "An \"officer\" asks for your ATM card or PIN",
+     "Scammers posing as police or National Audit Department officers ask you to hand over your ATM card or give your PIN for an \"investigation\" or \"audit check\". No government agency ever asks for these. Hang up and call 997."
+    ],
+    "ms": [
+     "\"Pegawai\" minta kad ATM atau PIN anda",
+     "Penipu yang menyamar polis atau pegawai Jabatan Audit Negara suruh anda serahkan kad ATM atau beri PIN untuk \"siasatan\" atau \"pengesahan audit\". Tiada agensi kerajaan yang minta semua ini. Letak telefon dan hubungi 997."
+    ]
+   },
+   "sources": [
+    "https://www.thestar.com.my/news/true-or-not/2026/12/23/quickcheck-are-scammers-posing-as-national-audit-department-officers",
+    "https://www.malaymail.com/news/malaysia/2026/12/25/johor-retiree-loses-rm494000-after-scammer-claims-he-is-under-police-investigation/248419"
+   ],
+   "added": "2026-12-30"
   },
   {
    "id": "off_platform_cheap",
@@ -1696,9 +1727,37 @@
     "https://newswav.com/article/psa-received-a-pdrm-sms-offering-50-discount-on-your-saman-it-s-a-scam-A2612_nsMc4T",
     "https://fuzz.my/20261225213245369"
    ]
+  },
+  {
+   "id": "audit_dept_atm",
+   "expect": "high",
+   "label": {
+    "en": "Fake National Audit Dept officer",
+    "ms": "Pegawai Jabatan Audit Negara palsu"
+   },
+   "text": "Selamat pagi, saya pegawai Jabatan Audit Negara. Kami sedang jalankan pengesahan audit ke atas akaun bank anda kerana dikaitkan dengan satu kes siasatan. Sila serahkan kad ATM anda kepada wakil kami esok dan berikan PIN anda untuk tujuan semakan.",
+   "basedOn": [
+    "https://www.thestar.com.my/news/true-or-not/2026/12/23/quickcheck-are-scammers-posing-as-national-audit-department-officers",
+    "https://www.malaymail.com/news/malaysia/2026/12/25/johor-retiree-loses-rm494000-after-scammer-claims-he-is-under-police-investigation/248419"
+   ]
+  },
+  {
+   "id": "fake_asnb_monthly",
+   "expect": "high",
+   "label": {
+    "en": "Fake ASNB monthly returns",
+    "ms": "Pulangan bulanan ASNB palsu"
+   },
+   "text": "Tawaran pelaburan ASNB eksklusif! Pulangan 6% hingga 17% sebulan dijamin. Join group WhatsApp kami dan pindah modal ke akaun ejen.",
+   "basedOn": [
+    "https://www.tvsarawak.my/2026/12/29/pesara-rugi-rm137000-diperdaya-pelaburan-tidak-wujud/"
+   ]
   }
  ],
  "safeExamples": [
+  "Jabatan Audit Negara tidak pernah minta kad ATM atau PIN anda. Jangan berikan kepada sesiapa.",
+  "Polis: hilang kad ATM? Buat laporan di balai polis berdekatan dan sekat kad anda melalui bank.",
+  "Dividen ASNB tahun ini 5.5%. Untung sikit je, tapi selamat. Semak dalam app myASNB.",
   "RM0.00 Maybank2u: Your TAC for fund transfer is 482913. Do NOT share this TAC with anyone. Valid for 3 mins.",
   "CIMB: Kod TAC anda ialah 774421. Jangan kongsi kod ini dengan sesiapa.",
   "Your Shopee order #2412ABC has been shipped. Track it in the Shopee app.",
@@ -1731,6 +1790,17 @@
   "Polis nasihat jangan buat urusan PM tepi. Beli dan bayar terus dalam aplikasi Shopee supaya ada perlindungan pembeli."
  ],
  "updates": [
+  {
+   "date": "2026-12-30",
+   "en": "Added a warning for fake \"officers\" (police or National Audit Department) who ask you to hand over your ATM card or give your PIN for an \"audit check\" (a Johor retiree lost RM494,000 this way). Monthly return promises like \"17% sebulan\", used in fake ASNB investment groups, are now caught too. Checked fake SMS about extra RM300 SARA payouts before the 31 December expiry: already caught.",
+   "ms": "Tambah amaran untuk \"pegawai\" palsu (polis atau Jabatan Audit Negara) yang suruh anda serahkan kad ATM atau beri PIN untuk \"pengesahan audit\" (seorang pesara di Johor rugi RM494,000 begini). Janji pulangan bulanan seperti \"17% sebulan\", yang diguna dalam kumpulan pelaburan ASNB palsu, kini dikesan juga. Semak SMS palsu tambahan RM300 SARA sebelum tamat 31 Disember: sudah dikesan.",
+   "sources": [
+    "https://www.thestar.com.my/news/true-or-not/2026/12/23/quickcheck-are-scammers-posing-as-national-audit-department-officers",
+    "https://www.malaymail.com/news/malaysia/2026/12/25/johor-retiree-loses-rm494000-after-scammer-claims-he-is-under-police-investigation/248419",
+    "https://www.tvsarawak.my/2026/12/29/pesara-rugi-rm137000-diperdaya-pelaburan-tidak-wujud/",
+    "https://www.therakyatpost.com/news/malaysia/2026/12/29/rm200-million-in-unspent-mykad-aid-faces-31-december-expiry/"
+   ]
+  },
   {
    "date": "2026-12-27",
    "en": "Added warnings for \"PM tepi\" online shopping scams: sellers who move the deal to private chat with too-cheap prices or ask you to transfer first (Bukit Aman CCID says 19,262 e-commerce scam cases in Jan-Nov 2026). Checked the new fake PDRM \"50% summons discount\" SMS: it is already caught.",
